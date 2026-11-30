@@ -11,12 +11,12 @@
   "author": "Σύνταξη more Drama",
   "displayDate": "4/12/2026 – 3/1/2027",
   "cover": {
-    "src": "/media/programma-oneiroupolis-drama-kentriki-skini.webp",
-    "alt": "Η κεντρική σκηνή της Ονειρούπολης στην Πλατεία Ελευθερίας το βράδυ",
+    "src": "/media/oneiroupoli-drama-eikonografisi-xorio.webp",
+    "alt": "Εικονογράφηση της Ονειρούπολης: φωτισμένα σπιτάκια, τρενάκι και καρουζέλ πίσω από την πύλη της",
     "width": 1600,
-    "height": 1067,
-    "caption": "[ΦΩΤΟ ΕΞΩΦΥΛΛΟΥ] Κεντρική σκηνή ή φωτισμένα σπιτάκια, με κόσμο.",
-    "placeholder": true
+    "height": 900,
+    "caption": "Η Ονειρούπολη όπως τη φανταζόμαστε. Εικονογράφηση: Stefania. [ΕΠΙΒΕΒΑΙΩΣΗ: πλήρες όνομα για το credit]",
+    "placeholder": false
   },
   "blocks": [
     {
@@ -63,6 +63,17 @@
         {
           "type": "heading",
           "text": "Κάθε μέρα στην Ονειρούπολη"
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/oneiroupoli-drama-karousel.webp",
+            "alt": "Εικονογράφηση σε polaroid: παιδιά κάνουν βόλτα σε φωτισμένο καρουζέλ με αλογάκια",
+            "width": 1293,
+            "height": 1217,
+            "caption": "Βόλτα στο καρουζέλ της Ονειρούπολης. Εικονογράφηση: Stefania. [ΕΠΙΒΕΒΑΙΩΣΗ: πλήρες όνομα για το credit] [ΕΠΙΒΕΒΑΙΩΣΗ: υπάρχει καρουζέλ φέτος; Δεν το αναφέρει το επίσημο πρόγραμμα]",
+            "placeholder": false
+          }
         },
         {
           "type": "list",
