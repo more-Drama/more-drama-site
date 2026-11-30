@@ -56,6 +56,13 @@ function inline(text: string) {
     .replace(/\[([^\]]+)\]\(LINK\)/g, '$1 [LINK]')
     .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, '<a href="$2">$1</a>')
     // Εκκρεμότητες της σύνταξης ([ΕΠΙΒΕΒΑΙΩΣΗ…], [LINK…], [ΦΩΤΟ…]) φαίνονται τονισμένες στην προεπισκόπηση.
+    // {{rating:4.4}} → χειρόγραφη βαθμολογία Google με αστεράκια· {{rating:?}} = εκκρεμεί.
+    .replace(/\{\{rating:([0-9.,?]+)\}\}/g, (_m, v: string) => {
+      const n = parseFloat(v.replace(',', '.'));
+      if (isNaN(n)) return '<span class="handRating pending" aria-label="Βαθμολογία Google: εκκρεμεί"><span class="stars">☆☆☆☆☆</span> ;/5 <small>Google</small></span>'.replace(';', '?');
+      const full = Math.round(n);
+      return `<span class="handRating" aria-label="Βαθμολογία Google ${n.toString().replace('.', ',')} στα 5"><span class="stars">${'★'.repeat(full)}${'☆'.repeat(5 - full)}</span> ${n.toString().replace('.', ',')}/5 <small>Google</small></span>`;
+    })
     .replace(/\[((?:ΕΠΙΒΕΒΑΙΩΣΗ|LINK|ΦΩΤΟ|ΣΗΜΕΙΩΣΗ|ΑΠΟΣΠΑΣΜΑ|ΒΙΝΤΕΟ|ΟΝΟΜΑ)[^\]]*)\]/g, '<mark class="todo">$1</mark>');
 }
 function placeholderHtml(image: Story['cover']) {

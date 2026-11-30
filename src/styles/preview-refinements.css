@@ -395,3 +395,9 @@ label span, button span:not(.linkArrow) { font-family: inherit !important; }
 .agendaFull li.parallel{opacity:.92}
 .agendaFull li.parallel small{font-style:italic}
 @media(max-width:640px){.agendaNow li,.agendaFull li{grid-template-columns:74px 1fr;gap:10px;font-size:14px}}
+
+/* Χειρόγραφη βαθμολογία Google σε λίστες (π.χ. παιδότοποι) */
+.handRating{display:inline-block;font-family:GB-Stefania,Georgia,serif;font-size:1.15em;color:#b0413e;transform:rotate(-2deg);margin-left:.35em;white-space:nowrap}
+.handRating .stars{color:#d4a017;letter-spacing:1px}
+.handRating small{font-size:.7em;color:#6b5a4a}
+.handRating.pending{opacity:.55}
