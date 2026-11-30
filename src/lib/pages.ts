@@ -151,8 +151,27 @@ function blocksHtml(story: Story) {
   }).join('');
 }
 
+// Πραγματικά άρθρα (όχι demo), με τη σειρά του `order`. Από εδώ γεμίζουν η αρχική, οι 5 κόσμοι,
+// οι σελίδες των κόσμων και οι Οδηγοί. Τα παλιά εικονικά άρθρα της μακέτας δεν εμφανίζονται πουθενά.
+type World = 'people' | 'finds' | 'lifestyle' | 'culture' | 'connection';
+const WORLD_NAMES: Record<World, string> = { people: 'more People', finds: 'more Finds', lifestyle: 'more Lifestyle', culture: 'more Culture', connection: 'more Connection' };
+const worldOf = (s: Story): World => s.world ?? (s.category === 'people' ? 'people' : 'culture');
+export const storyUrl = (s: Story) => s.category === 'people' ? `/people/${s.slug}/` : s.rootUrl ? `/${s.slug}/` : `/culture/${s.slug}/`;
+async function realStories() {
+  return (await getCollection('stories', entry => !entry.data.demo)).map(entry => entry.data)
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title, 'el'));
+}
+const MOOD_NAMES: Record<string, string> = { kids: 'Με παιδιά', wine: 'Για κρασί', coffee: 'Για καφέ', shops: 'Για ψώνια', rain: 'Με βροχή', free: 'Δωρεάν' };
+// Η φράση στο πάνω μέρος κάθε κόσμου. Μόνο φράσεις από τα δικά μας κείμενα· αν λείπει, η φράση αφαιρείται.
+const WORLD_QUOTES: Partial<Record<World, string>> = {
+  culture: '«Στη Δράμα, οι γιορτές ξεκινούν από το νερό. Με ένα καραβάκι και μια ευχή.»',
+  connection: '«Στη Δράμα έχουμε πολύ δράμα. Ήρθε η ώρα για περισσότερη Δράμα.»',
+};
+const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου ετοιμάζονται. Μέχρι τότε, δες τις ιστορίες στους άλλους κόσμους.';
+
 export async function preparePage(key: string, story: Story) {
   const html = templates[`../templates/MORE-DRAMA-${key}.html`];
+  const stories = await realStories();
   const $ = load(html);
   const isPeople = story.category === 'people';
   const href = isPeople ? `/people/${story.slug}/` : '/people/vasiliki-idrytria-more-drama/';
@@ -165,6 +184,16 @@ export async function preparePage(key: string, story: Story) {
       const script = $(el);
       script.html((script.html() || '').replace("r.querySelector('.clear44').hidden=!selected", "r.querySelector('.clear44').hidden=false"));
     });
+    // «Οι προτάσεις μας»: τα πραγματικά άρθρα, με τις διαθέσεις τους (πεδίο moods).
+    const guided = stories.filter(s => s.moods?.length);
+    const cols: string[][] = [[], [], []];
+    guided.forEach((s, i) => cols[i % 3].push(`<article class="story44" data-moods="${s.moods!.join(' ')}"><a href="${storyUrl(s)}">${imageHtml(s.cover)}<small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])}</small><h3>${escape(s.title)} ↗</h3></a><p>${escape(s.cardIntro)}</p></article>`));
+    $('#guides43 .grid44').html(cols.map(c => `<div class="gcol">${c.join('')}</div>`).join(''));
+    // Διάθεση χωρίς άρθρο: σημείωμα ότι ο οδηγός ετοιμάζεται, αντί για εικονικό περιεχόμενο.
+    for (const mood of Object.keys(MOOD_NAMES)) {
+      if (guided.some(s => s.moods!.includes(mood as never))) continue;
+      $(`#guides43 .tip44[data-tip="${mood}"]`).html(`<h3>${MOOD_NAMES[mood]}: έρχεται σύντομα</h3><p>Ο οδηγός ${MOOD_NAMES[mood].toLowerCase()} ετοιμάζεται. Μέχρι τότε, δες όλες τις προτάσεις μας ή την ατζέντα της πόλης.</p>`).addClass('soon44');
+    }
     const upcoming = allEvents.filter(e => e.date >= athensToday()).slice(0, 4)
       .map(e => { const p = eventParts(e); return [e.date, `${p.day.padStart(2, '0')}/${p.month}`, e.title]; });
     $('#guides43 .gindex > .gwrap').append(`<section class="guideAgenda" aria-labelledby="guideAgendaTitle"><div class="guideAgendaHead"><h2 id="guideAgendaTitle"><em>more</em> Events</h2><a href="/preview/events/">Δες την ατζέντα ↗</a></div><ol>${upcoming.map(([date, label, title]) => `<li><time datetime="${date}">${label}</time><span>${escape(title)}</span></li>`).join('')}</ol></section>`);
@@ -187,16 +216,37 @@ export async function preparePage(key: string, story: Story) {
       feature.find('.copy h2').after(`<p>${escape(story.cardIntro)}</p>`);
       feature.find('a.read').attr('aria-label', `Διάβασε περισσότερα: ${story.title}`);
     }
+    // Τα θέματα κάτω από το «more people»: μόνο πραγματικά άρθρα, μοιρασμένα σε τρεις στήλες.
+    const pieces = stories.filter(s => worldOf(s) !== 'people');
+    const seen = new Set<World>();
+    const piece = (s: Story) => {
+      const w = worldOf(s);
+      const id = seen.has(w) ? '' : ` id="${w}"`;
+      seen.add(w);
+      return `<article${id} class="piece">${imageHtml(s.cover)}<div class="copy"><div class="kicker">${WORLD_NAMES[w]}</div><h2><a class="read" href="${storyUrl(s)}">${escape(s.title)}</a></h2><p>${escape(s.cardIntro)}</p></div></article>`;
+    };
+    const columns: string[][] = [[], [], []];
+    pieces.forEach((s, i) => columns[i % 3].push(piece(s)));
+    $('.magGrid').html(columns.map(c => `<div class="newsColumn">${c.join('')}</div>`).join(''));
+    // Ο παλιός «αναγνώστης» της μακέτας μένει κενός: τα θέματα ανοίγουν πλέον στις κανονικές τους σελίδες.
+    $('#worldIssue .reading small').text('');
+    $('script').each((_, el) => {
+      const code = $(el).html() || '';
+      if (!code.includes("const root=document.getElementById('worldIssue')")) return;
+      $(el).html(code.replace(/texts=\[[\s\S]*?\],pref=/, 'texts=[],pref=').replace(/texts\.push\([\s\S]*?\);let current/, 'let current'));
+    });
+    $('#worldIssue p.credit').text('Ιδιωτική μακέτα · Ορεινό εξώφυλλο: AI.');
     $('#issuePitch').wrap('<details class="worldContact"></details>');
     $('.worldContact').prepend('<summary>Επικοινώνησε μαζί μας ↗</summary>');
   }
-  // Every page: the search index lists the real events from src/data/events.json.
+  // Every page: the search index lists the real articles and the real events from src/data/events.json.
+  const storySearch = stories.map(s => JSON.stringify([s.title, storyUrl(s)])).join(', ');
   $('script').each((_, el) => {
     const code = $(el).html() || '';
     if (!code.includes('for(const [label,href] of [')) return;
     $(el).html(code
       .replace(/\["[^"]*", "\/preview\/events\/\?view=month#event-\d+"\], /g, '')
-      .replace('for(const [label,href] of [', `for(const [label,href] of [${eventSearch ? eventSearch + ', ' : ''}`));
+      .replace('for(const [label,href] of [', `for(const [label,href] of [${storySearch ? storySearch + ', ' : ''}${eventSearch ? eventSearch + ', ' : ''}`));
   });
   if (key === 'events') {
     const pane = $('.listPane');
@@ -259,24 +309,26 @@ export async function preparePage(key: string, story: Story) {
     if (story.credit) $('.leadJ').after(`<p class="creditJ">${escape(story.credit)}</p>`);
     if (story.disclaimer) $('.noteJ').text(story.disclaimer); else $('.noteJ').remove();
   }
-  if (key === 'more-culture') {
-    const culture = (await getCollection('stories', entry => entry.data.category === 'culture'))
-      .map(entry => entry.data)
-      .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-    const url = (s: Story) => s.rootUrl ? `/${s.slug}/` : `/culture/${s.slug}/`;
-    const card = (s: Story) => `<figure class="panel36"><a class="findThumb" href="${url(s)}" aria-label="${escape(s.title)}">${imageHtml(s.cover)}</a><figcaption><small>${escape(s.kicker || 'Culture')}</small><h3><a href="${url(s)}">${escape(s.title)} ↗</a></h3><p>${escape(s.cardIntro)}</p></figcaption></figure>`;
-    const [lead] = culture;
+  const worldPage = ({ 'more-finds': 'finds', 'more-lifestyle': 'lifestyle', 'more-culture': 'culture', 'more-connection': 'connection' } as Record<string, World>)[key];
+  if (worldPage) {
+    const list = stories.filter(s => worldOf(s) === worldPage);
+    const card = (s: Story) => `<figure class="panel36"><a class="findThumb" href="${storyUrl(s)}" aria-label="${escape(s.title)}">${imageHtml(s.cover)}</a><figcaption><small>${escape(s.kicker || WORLD_NAMES[worldPage])}</small><h3><a href="${storyUrl(s)}">${escape(s.title)} ↗</a></h3><p>${escape(s.cardIntro)}</p></figcaption></figure>`;
+    const split = $('.split36').first();
+    split.next('.findCredit').remove();
+    const [lead] = list;
     if (lead) {
-      const split = $('.split36').first();
-      split.find('.splitcopy small').text(`Στο προσκήνιο · ${lead.kicker || 'Culture'}`);
+      split.find('.splitcopy small').text(`Στο προσκήνιο · ${lead.kicker || WORLD_NAMES[worldPage]}`);
       split.find('.splitcopy h2').text(lead.title);
       split.find('.splitcopy p').text(lead.cardIntro);
-      split.find('.readStory').attr('href', url(lead));
+      split.find('.readStory').attr('href', storyUrl(lead));
       split.find('figure > img').replaceWith(imageHtml(lead.cover));
-      split.next('.findCredit').remove();
+      $('.topics .findsGrid').replaceWith(`<div class="cultureGrid">${list.map(card).join('')}</div>`);
+    } else {
+      split.remove();
+      $('.topics .findsGrid').replaceWith(`<p class="worldSoon">${COMING_SOON}</p>`);
     }
-    $('.topics .findsGrid').replaceWith(`<div class="cultureGrid">${culture.map(card).join('')}</div>`);
-    $('.pull37 blockquote').text('«Στη Δράμα, οι γιορτές ξεκινούν από το νερό. Με ένα καραβάκι και μια ευχή.»');
+    const quote = WORLD_QUOTES[worldPage];
+    if (quote) $('.pull37 blockquote').text(quote); else $('.pull37').remove();
   }
   if (key === 'more-people') {
     description = 'Γνώρισε τους ανθρώπους της Δράμας μέσα από συνεντεύξεις, πορτρέτα και ιστορίες του more People.';
@@ -294,7 +346,21 @@ export async function preparePage(key: string, story: Story) {
   }
   if (key === 'home') {
     $('.hero .cta').text('Αυτό το Σαββατοκύριακο ↓');
-    $('.cutwater').replaceWith('<figure class="cutwaterStory"><div class="waterCrop"><img src="/media/a53f6a79b1e8596c.webp" alt="Η αυλή του Ύδραμα δίπλα στο νερό" loading="lazy"></div><figcaption><small>Καφές και βόλτα</small><h3>Η αυλή του Ύδραμα</h3><p>Μια στάση δίπλα στο νερό, στην αυλή της Αγίας Βαρβάρας.</p></figcaption></figure>');
+    // «Νέες περιπλανήσεις»: τρία πραγματικά άρθρα, πρώτα όσα έχουν ήδη φωτογραφία.
+    const others = stories.filter(s => worldOf(s) !== 'people');
+    const wander = [...others.filter(s => !s.cover.placeholder), ...others.filter(s => s.cover.placeholder)].slice(0, 3);
+    const wanderCaption = (s: Story) => `<figcaption><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])}</small><h3><a href="${storyUrl(s)}">${escape(s.title)}</a></h3><p>${escape(s.cardIntro)}</p></figcaption>`;
+    const wanderImage = (s: Story) => `<a href="${storyUrl(s)}" tabindex="-1" aria-hidden="true">${imageHtml(s.cover).replace('<img ', '<img class="wanderphoto" ')}</a>`;
+    ['.cutnight', '.cuttable'].forEach((sel, i) => {
+      const s = wander[i];
+      if (s) $(sel).html(wanderImage(s) + wanderCaption(s)); else $(sel).remove();
+    });
+    if (wander[2]) $('.cutwater').replaceWith(`<figure class="cutwaterStory"><div class="waterCrop">${wanderImage(wander[2])}</div>${wanderCaption(wander[2])}</figure>`);
+    else $('.cutwater').remove();
+    // «more to Explore»: όλα τα πραγματικά άρθρα, ως κανονικοί σύνδεσμοι.
+    $('#latest-blog .rail').html(stories.map(s => `<li><a class="readCard" href="${storyUrl(s)}"><span class="picture">${imageHtml(s.cover)}</span><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])} · ${escape(s.displayDate)}</small><strong>${escape(s.title)}</strong></a></li>`).join(''));
+    $('#reader .storyText').remove();
+    $('footer').first().html('<a href="/preview/partners/">Συνεργασίες</a> · Ιδιωτική μακέτα · Τα φωτογραφικά κοντινά των διαθέσεων δημιουργήθηκαν με AI. Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Agia_Varvara_Park_and_Saint_Barbara_Church_in_Drama.jpg">Мико / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Περικοπή και σκίαση.');
     $('body').append('<script src="/wanderings-type.js"></script><script src="/home-type.js"></script>');
     const tip = $('#community form.tip');
     tip.children('label:not(.checkrow), textarea, input').wrapAll('<div class="tipFields"></div>');
@@ -309,7 +375,8 @@ export async function preparePage(key: string, story: Story) {
     });
     $('script').each((_, el) => {
       const code = $(el).html() || '';
-      $(el).html(code.replace(/for\(const mood of document\.querySelectorAll\('\.mood'\)\).*?;\n/, ''));
+      $(el).html(code.replace(/for\(const mood of document\.querySelectorAll\('\.mood'\)\).*?;\n/, '')
+        .replace(/for\(const card of document\.querySelectorAll\('\.readCard'\)\)card\.onclick=.*?;\n/, ''));
     });
     $('#stories > .wrap > h2 > a').attr('aria-label', 'more People, more Stories.');
     $('#stories > .wrap > h2 em').text('People, more Stories.');
@@ -318,15 +385,9 @@ export async function preparePage(key: string, story: Story) {
     $('#stories .feature p').text(story.cardIntro);
     $('#stories .feature small').text(story.displayDate);
     $('#stories .portrait > figcaption').text(story.cover.caption || story.kicker || '');
-    $('.readCard[data-story="0"] strong,.storyText[data-id="0"] h3').text(story.title);
-    // These source previews use CSS photographs in the home feature and carousel.
+    // The MORE People feature uses a CSS photograph.
     $('head').append(`<style>.picture.artisan{background-image:url("${escape(story.cover.src)}")!important}</style>`);
     $('.picture.artisan[role="img"]').attr('aria-label', story.cover.alt);
-    // The reader preview of the MORE People card shows the current interview, not the old mock-up.
-    const reader = $('.storyText').filter((_, el) => $(el).find('.picture.artisan').length > 0).first();
-    reader.find('p').remove();
-    reader.find('small').text(`Άνθρωποι · ${story.displayDate}`);
-    reader.find('h3').text(story.title).after(`<p>${escape(story.intro)}</p>`);
   }
   $('img').each((_, el) => {
     const img = $(el);

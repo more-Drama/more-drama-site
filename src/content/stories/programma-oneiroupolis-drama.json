@@ -2,6 +2,11 @@
   "slug": "programma-oneiroupolis-drama",
   "status": "draft",
   "category": "culture",
+  "world": "culture",
+  "moods": [
+    "kids",
+    "free"
+  ],
   "kicker": "Πρόγραμμα · Γιορτές",
   "order": 1.5,
   "title": "Πρόγραμμα Ονειρούπολης 2026–2027",
