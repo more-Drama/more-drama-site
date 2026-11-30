@@ -11,12 +11,12 @@
   "author": "Σύνταξη more Drama",
   "displayDate": "4/12/2026 – 3/1/2027",
   "cover": {
-    "src": "/media/oneiroupoli-dorean-draseis-eikonografisi.webp",
-    "alt": "Εικονογράφηση: οικογένεια περνά την πύλη της Ονειρούπολης με την πινακίδα «Είσοδος ελεύθερη»",
+    "src": "/media/oneiroupoli-dorean-draseis-xartis.webp",
+    "alt": "Εικονογραφημένος χάρτης της Ονειρούπολης με τις δωρεάν δράσεις: σπιτάκια, κεντρική σκηνή και τρενάκι",
     "width": 1600,
     "height": 900,
-    "caption": "[ΕΙΚΟΝΟΓΡΑΦΗΣΗ ΕΞΩΦΥΛΛΟΥ] 16:9, ίδιο ύφος με την εικονογράφηση του προγράμματος.",
-    "placeholder": true
+    "caption": "Ο χάρτης των δωρεάν δράσεων. Εικονογράφηση: Stefania.",
+    "placeholder": false
   },
   "blocks": [
     {
@@ -44,23 +44,34 @@
           "text": "Τα σπιτάκια: όλη μέρα, κάθε μέρα"
         },
         {
-          "type": "image",
-          "image": {
-            "width": 1600,
-            "height": 1067,
-            "caption": "[ΕΙΚΟΝΟΓΡΑΦΗΣΗ] Ταχυδρομείο, γράμμα στον Άη Βασίλη (polaroid, ίδιο ύφος).",
-            "placeholder": true,
-            "src": "/media/oneiroupoli-dorean-draseis-taxydromeio-gramma.webp",
-            "alt": "Εικονογράφηση: παιδί γράφει γράμμα στον Άη Βασίλη στο Ταχυδρομείο της Ονειρούπολης"
-          }
-        },
-        {
           "type": "paragraph",
           "text": "Η καρδιά της Ονειρούπολης είναι τα σπιτάκια. Το πρώτο που συναντάς μπαίνοντας είναι το Κέντρο Ενημέρωσης, και αξίζει να σταματήσεις εκεί για να ρωτήσεις τι τρέχει σήμερα."
         },
         {
           "type": "paragraph",
           "text": "**Για τους πιο μικρούς**"
+        },
+        {
+          "type": "image",
+          "image": {
+            "width": 1254,
+            "height": 1254,
+            "caption": "Γράμμα στον Άη Βασίλη, από το Ταχυδρομείο. Εικονογράφηση: Stefania.",
+            "placeholder": false,
+            "src": "/media/oneiroupoli-dorean-draseis-gramma-agio-vasili.webp",
+            "alt": "Εικονογράφηση σε polaroid: δύο παιδιά ρίχνουν γράμμα για τον Άη Βασίλη σε κόκκινο γραμματοκιβώτιο"
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "width": 1293,
+            "height": 1217,
+            "caption": "Αναμνήσεις: η φωτογραφία με τον Άη Βασίλη. Εικονογράφηση: Stefania.",
+            "placeholder": false,
+            "src": "/media/oneiroupoli-drama-fotografia-agios-vasilis.webp",
+            "alt": "Εικονογράφηση σε polaroid: δύο παιδιά βγάζουν φωτογραφία με τον Άη Βασίλη στο σπιτάκι του"
+          }
         },
         {
           "type": "list",
@@ -74,18 +85,40 @@
           ]
         },
         {
+          "type": "image",
+          "image": {
+            "width": 1286,
+            "height": 1223,
+            "caption": "Μικροί ζαχαροπλάστες. Εικονογράφηση: Stefania.",
+            "placeholder": false,
+            "src": "/media/oneiroupoli-dorean-draseis-zaxaroplasteio.webp",
+            "alt": "Εικονογράφηση σε polaroid: δύο παιδιά πλάθουν και κόβουν χριστουγεννιάτικα μπισκότα"
+          }
+        },
+        {
           "type": "paragraph",
           "text": "**Για μικρούς επιστήμονες**"
         },
         {
           "type": "image",
           "image": {
-            "width": 1600,
-            "height": 1067,
-            "caption": "[ΕΙΚΟΝΟΓΡΑΦΗΣΗ] Πειράματα και ρομποτική (polaroid, ίδιο ύφος).",
-            "placeholder": true,
-            "src": "/media/oneiroupoli-dorean-draseis-peiramata-robotiki.webp",
-            "alt": "Εικονογράφηση: παιδιά με ποδιές κάνουν πειράματα και φτιάχνουν ρομπότ στην Ονειρούπολη"
+            "width": 1254,
+            "height": 1254,
+            "caption": "Μικροί επιστήμονες στο σπιτάκι Πειραμάτων. Εικονογράφηση: Stefania.",
+            "placeholder": false,
+            "src": "/media/oneiroupoli-dorean-draseis-peiramata.webp",
+            "alt": "Εικονογράφηση σε polaroid: δύο παιδιά με προστατευτικά γυαλιά κάνουν πειράματα με φιαλίδια"
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "width": 1254,
+            "height": 1254,
+            "caption": "Ρομποτική. Εικονογράφηση: Stefania.",
+            "placeholder": false,
+            "src": "/media/oneiroupoli-dorean-draseis-robotiki.webp",
+            "alt": "Εικονογράφηση σε polaroid: δύο παιδιά συναρμολογούν ένα μικρό ρομπότ"
           }
         },
         {
@@ -129,6 +162,17 @@
           "text": "Βόλτα με το τρενάκι"
         },
         {
+          "type": "image",
+          "image": {
+            "width": 1286,
+            "height": 1223,
+            "caption": "Τσαφ τσουφ, το τρένο του ονείρου περνά. Εικονογράφηση: Stefania.",
+            "placeholder": false,
+            "src": "/media/oneiroupoli-drama-trenaki.webp",
+            "alt": "Εικονογράφηση σε polaroid: παιδιά χαιρετούν από το χριστουγεννιάτικο τρενάκι"
+          }
+        },
+        {
           "type": "paragraph",
           "text": "Το πρόγραμμα το λέει ξεκάθαρα: η βόλτα με το τρενάκι της Ονειρούπολης είναι «εντελώς δωρεάν». Για πολλά παιδιά της Δράμας είναι το πρώτο πράγμα που θυμούνται από την Ονειρούπολη. [ΕΠΙΒΕΒΑΙΩΣΗ: από πού ξεκινά, διαδρομή και ώρες]"
         },
@@ -144,17 +188,6 @@
         {
           "type": "heading",
           "text": "Κεράσματα και δώρα που δεν κοστίζουν"
-        },
-        {
-          "type": "image",
-          "image": {
-            "width": 1600,
-            "height": 1067,
-            "caption": "[ΕΙΚΟΝΟΓΡΑΦΗΣΗ] Κεράσματα και βασιλοπιτάκια (polaroid, ίδιο ύφος).",
-            "placeholder": true,
-            "src": "/media/oneiroupoli-dorean-draseis-vasilopitakia-protoxronia.webp",
-            "alt": "Εικονογράφηση: παιδιά κρατούν βασιλοπιτάκια μπροστά στην κεντρική σκηνή της Ονειρούπολης την Πρωτοχρονιά"
-          }
         },
         {
           "type": "list",
@@ -190,12 +223,12 @@
         {
           "type": "image",
           "image": {
-            "width": 1600,
-            "height": 1067,
-            "caption": "[ΕΙΚΟΝΟΓΡΑΦΗΣΗ] Συναυλία στην κεντρική σκηνή (polaroid, ίδιο ύφος).",
-            "placeholder": true,
-            "src": "/media/oneiroupoli-dorean-draseis-synavlia-kentriki-skini.webp",
-            "alt": "Εικονογράφηση: κόσμος με σκούφους μπροστά στη φωτισμένη κεντρική σκηνή της Ονειρούπολης"
+            "width": 1254,
+            "height": 1254,
+            "caption": "Συναυλίες για όλη την οικογένεια. Εικονογράφηση: Stefania.",
+            "placeholder": false,
+            "src": "/media/oneiroupoli-dorean-draseis-synavlies.webp",
+            "alt": "Εικονογράφηση σε polaroid: οικογένειες με σκουφιά παρακολουθούν συναυλία στην κεντρική σκηνή της Ονειρούπολης"
           }
         },
         {
@@ -344,5 +377,5 @@
     "description": "Σπιτάκια, τρενάκι, συναυλίες, παραμύθια και δώρα για παιδιά. Όλα όσα κάνεις δωρεάν στην Ονειρούπολη Δράμας, από 4/12/2026 ως 3/1/2027.",
     "keyword": "Ονειρούπολη δωρεάν"
   },
-  "disclaimer": "Προσχέδιο για εσωτερική προεπισκόπηση. Τα κουτιά δείχνουν πού θα μπουν εικονογραφήσεις."
+  "disclaimer": "Προσχέδιο για εσωτερική προεπισκόπηση."
 }
