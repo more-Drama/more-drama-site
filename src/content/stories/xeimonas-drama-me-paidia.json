@@ -384,12 +384,12 @@
         {
           "type": "image",
           "image": {
-            "width": 1600,
-            "height": 1067,
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή φωτογραφία με άδεια χρήσης.",
-            "placeholder": true,
-            "src": "/media/oneiroupoli-drama-paidia.webp",
-            "alt": "Παιδιά ανάμεσα στα φωτισμένα σπιτάκια της Ονειρούπολης στον Δημοτικό Κήπο"
+            "width": 1320,
+            "height": 1760,
+            "caption": "Μια μικρή επίσκεψη στο σπιτάκι του Άη Βασίλη, στην Ονειρούπολη. Φωτογραφία: more Drama",
+            "src": "/media/oneiroupoli-drama-agios-vasilis-paidi.webp",
+            "alt": "Κοριτσάκι με κόκκινα ρούχα και πουά κορδέλα δίπλα στον Άη Βασίλη, στο σπιτάκι του στην Ονειρούπολη της Δράμας",
+            "natural": true
           }
         },
         {
