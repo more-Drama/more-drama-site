@@ -71,12 +71,11 @@
         {
           "type": "image",
           "image": {
-            "width": 1600,
-            "height": 1067,
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή φωτογραφία με άδεια χρήσης.",
-            "placeholder": true,
-            "src": "/media/sidironero-drama-xeimonas-xorio.webp",
-            "alt": "Πέτρινα σπίτια στο Σιδηρόνερο Δράμας ένα χειμωνιάτικο πρωινό"
+            "width": 1280,
+            "height": 720,
+            "caption": "Το δάσος της Ελατιάς στο χιόνι και την ομίχλη. Φωτογραφία: KostasGiannakis / Wikimedia Commons, άδεια CC BY-SA 4.0",
+            "src": "/media/dasos-elatias-drama-xioni-omichli.webp",
+            "alt": "Έλατα μέσα στην ομίχλη και χιονισμένο ξέφωτο στο δάσος της Ελατιάς, στα ορεινά της Δράμας"
           }
         },
         {
@@ -339,12 +338,11 @@
         {
           "type": "image",
           "image": {
-            "width": 1600,
-            "height": 1067,
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή φωτογραφία με άδεια χρήσης.",
-            "placeholder": true,
-            "src": "/media/vivliothiki-dramas-paidiko-tmima.webp",
-            "alt": "Παιδί διαλέγει βιβλίο στο παιδικό τμήμα της Δημόσιας Κεντρικής Βιβλιοθήκης Δράμας"
+            "width": 1280,
+            "height": 960,
+            "caption": "Το κτίριο της Δημόσιας Κεντρικής Βιβλιοθήκης Δράμας. Φωτογραφία: Geotiger18 / Wikimedia Commons, άδεια CC BY-SA 4.0",
+            "src": "/media/dimosia-kentriki-vivliothiki-dramas-ktirio.webp",
+            "alt": "Το κτίριο με τα κόκκινα τούβλα της Δημόσιας Κεντρικής Βιβλιοθήκης Δράμας"
           }
         },
         {
