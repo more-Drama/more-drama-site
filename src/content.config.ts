@@ -19,6 +19,11 @@ const stories = defineCollection({
     status: z.enum(['draft', 'published']),
     category: z.enum(['people', 'culture']),
     kicker: z.string().optional(),
+    // Ο κόσμος όπου εμφανίζεται το άρθρο (κάρτες στην αρχική, στους 5 κόσμους και στη σελίδα του κόσμου).
+    // Δεν αλλάζει το URL. Χωρίς τιμή: people → people, culture → culture.
+    world: z.enum(['people', 'finds', 'lifestyle', 'culture', 'connection']).optional(),
+    // Διαθέσεις των Οδηγών όπου εμφανίζεται το άρθρο.
+    moods: z.array(z.enum(['kids', 'wine', 'coffee', 'shops', 'rain', 'free'])).optional(),
     order: z.number().optional(),
     // true = το άρθρο ζει στη ρίζα (/<slug>/) αντί για /culture/<slug>/.
     rootUrl: z.boolean().optional(),

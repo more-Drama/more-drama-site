@@ -2,6 +2,11 @@
   "slug": "xeimonas-drama-me-paidia",
   "status": "draft",
   "category": "culture",
+  "world": "lifestyle",
+  "moods": [
+    "kids",
+    "rain"
+  ],
   "kicker": "Οδηγός · Με παιδιά",
   "order": 3,
   "cardIntro": "Χωριά, σπήλαιο, χιόνι, μουσεία και κλειστοί παιδότοποι. Εννιά ιδέες για να βγείτε από το σπίτι ακόμα και όταν κάνει κρύο.",
