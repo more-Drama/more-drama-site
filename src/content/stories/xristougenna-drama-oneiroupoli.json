@@ -66,6 +66,17 @@
           "text": "Όλο το πρόγραμμα, μέρα με τη μέρα: [Πρόγραμμα Ονειρούπολης 2026–2027](/culture/programma-oneiroupolis-drama/)."
         },
         {
+          "type": "image",
+          "image": {
+            "src": "/media/programma-oneiroupolis-2026-2027-exofyllo.webp",
+            "alt": "Το εξώφυλλο του επίσημου προγράμματος της Ονειρούπολης Δράμας 2026–2027, 4 Δεκεμβρίου 2026 έως 3 Ιανουαρίου 2027",
+            "width": 1300,
+            "height": 1300,
+            "caption": "Το εξώφυλλο του επίσημου προγράμματος. Πηγή: Δήμος Δράμας.",
+            "placeholder": false
+          }
+        },
+        {
           "type": "paragraph",
           "text": "Το επίσημο πρόγραμμα της Ονειρούπολης μπορείτε να το βρείτε [εδώ](https://dimos-dramas.gr/programma-oneiroupolis-2026-2027)."
         }
