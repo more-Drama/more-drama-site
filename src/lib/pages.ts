@@ -148,7 +148,7 @@ export async function preparePage(key: string, story: Story) {
   const html = templates[`../templates/MORE-DRAMA-${key}.html`];
   const $ = load(html);
   const isPeople = story.category === 'people';
-  const href = isPeople ? `/people/${story.slug}/` : '/people/i-poli-sta-cheria-tis/';
+  const href = isPeople ? `/people/${story.slug}/` : '/people/vasiliki-idrytria-more-drama/';
   if (key === 'guides') {
     $('.gmheading h2').text('Τι να κάνεις στη Δράμα;');
     $('.clear44').removeAttr('hidden').text('Κάνε κλικ εδώ για να δεις όλες τις επιλογές της πόλης')
@@ -172,6 +172,14 @@ export async function preparePage(key: string, story: Story) {
       const destination = destinations[($(el).attr('href') || '').slice(1)];
       if (destination) $(el).attr('href', destination);
     });
+    if (isPeople) {
+      const feature = $('#people');
+      feature.find('img').first().replaceWith(imageHtml(story.cover));
+      feature.find('h2').first().text(story.title);
+      feature.find('.copy > p').remove();
+      feature.find('.copy h2').after(`<p>${escape(story.cardIntro)}</p>`);
+      feature.find('a.read').attr('aria-label', `Διάβασε περισσότερα: ${story.title}`);
+    }
     $('#issuePitch').wrap('<details class="worldContact"></details>');
     $('.worldContact').prepend('<summary>Επικοινώνησε μαζί μας ↗</summary>');
   }
@@ -307,6 +315,11 @@ export async function preparePage(key: string, story: Story) {
     // These source previews use CSS photographs in the home feature and carousel.
     $('head').append(`<style>.picture.artisan{background-image:url("${escape(story.cover.src)}")!important}</style>`);
     $('.picture.artisan[role="img"]').attr('aria-label', story.cover.alt);
+    // The reader preview of the MORE People card shows the current interview, not the old mock-up.
+    const reader = $('.storyText').filter((_, el) => $(el).find('.picture.artisan').length > 0).first();
+    reader.find('p').remove();
+    reader.find('small').text(`Άνθρωποι · ${story.displayDate}`);
+    reader.find('h3').text(story.title).after(`<p>${escape(story.intro)}</p>`);
   }
   $('img').each((_, el) => {
     const img = $(el);
@@ -348,6 +361,10 @@ export async function preparePage(key: string, story: Story) {
     if (node.type === 'text' && node.data.includes('↗')) {
       $(node).replaceWith(escape(node.data).replaceAll('↗', '<span class="linkArrow" aria-hidden="true">↗</span>'));
     }
+  });
+  $('script').each((_, el) => {
+    const code = $(el).html() || '';
+    if (code.includes('/people/i-poli-sta-cheria-tis/')) $(el).html(code.replaceAll('/people/i-poli-sta-cheria-tis/', isPeople ? `/people/${story.slug}/` : '/people/vasiliki-idrytria-more-drama/'));
   });
   const styles = $('style').map((_, el) => $(el).html()).get().join('\n');
   $('style,title,meta,link[rel="canonical"]').remove();

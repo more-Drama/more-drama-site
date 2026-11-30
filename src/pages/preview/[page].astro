@@ -7,7 +7,7 @@ export function getStaticPaths() {
     params: { page: route.split('/')[2] },
   }));
 }
-const story = await getEntry('stories', 'kyriaki');
-if (!story) throw new Error('Η συνέντευξη της Κυριακής λείπει.');
+const story = await getEntry('stories', 'vasiliki');
+if (!story) throw new Error('Η συνέντευξη της Βασιλικής λείπει.');
 ---
 <Preview template={Astro.params.page!} story={story} />
