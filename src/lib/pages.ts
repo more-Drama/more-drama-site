@@ -72,7 +72,8 @@ function placeholderHtml(image: Story['cover']) {
 function imageHtml(image: Story['cover'], lazy = true) {
   if (image.placeholder) return placeholderHtml(image);
   const focus = image.focus ? ` style="object-position:${escape(image.focus)}"` : '';
-  return `<img src="${escape(image.src)}" alt="${escape(image.alt)}" width="${image.width}" height="${image.height}"${focus} ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
+  const natural = image.natural ? ' class="naturalPhoto"' : '';
+  return `<img${natural} src="${escape(image.src)}" alt="${escape(image.alt)}" width="${image.width}" height="${image.height}"${focus} ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
 }
 const PAPERCLIP = '<svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M21 22V60a8 8 0 0 1-16 0V14a6 6 0 0 1 12 0v42a3 3 0 0 1-6 0V22" fill="none" stroke="#8a9296" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function recipeHtml(block: Story['blocks'][number]) {

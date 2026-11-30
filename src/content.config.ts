@@ -11,6 +11,8 @@ const image = z.object({
   focus: z.string().optional(),
   // true = η φωτογραφία δεν υπάρχει ακόμα· το src είναι το προγραμματισμένο SEO όνομα αρχείου.
   placeholder: z.boolean().optional(),
+  // true = δείχνει ολόκληρη τη φωτογραφία, χωρίς κόψιμο από τη διάταξη.
+  natural: z.boolean().optional(),
 });
 const stories = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/stories', generateId: ({ entry }) => entry.replace(/\.json$/, '') }),

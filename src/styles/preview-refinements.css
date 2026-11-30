@@ -420,3 +420,6 @@ a.readCard { text-decoration: none; }
 #worldIssue .magGrid .newsColumn:nth-child(2) article.piece img { height: auto; aspect-ratio: 1.84; }
 .topics .worldSoon { grid-column: 1 / -1; justify-self: center; display: block; width: min(88%, 640px); }
 @media (max-width: 640px) { .cutwaterStory figcaption p { display: none; } }
+
+/* Φωτογραφίες που δείχνονται ολόκληρες, χωρίς κόψιμο */
+img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
