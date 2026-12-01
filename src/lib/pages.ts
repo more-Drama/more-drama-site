@@ -138,6 +138,8 @@ function blocksHtml(story: Story) {
         continue;
       } else if (item.type === 'agenda') {
         text.push(agendaHtml(item.view));
+      } else if (item.type === 'moments') {
+        text.push(`<div class="moments">${item.items.map(m => `<details class="moment"><summary><time${m.date ? ` datetime="${escape(m.date)}"` : ''}><b>${escape(m.day)}</b>${m.month ? `<i>${escape(m.month)}</i>` : ''}${m.weekday ? `<small>${escape(m.weekday)}</small>` : ''}</time><span><strong>${escape(m.title)}</strong>${m.meta ? `<small>${escape(m.meta)}</small>` : ''}</span></summary><p>${inline(m.text)}</p></details>`).join('')}</div>`);
       } else if (item.type === 'link') {
         text.push(`<p class="answer"><a href="${escape(item.href)}">${escape(item.text)} ↗</a></p>`);
       } else if (item.type === 'image') {
@@ -152,7 +154,8 @@ function blocksHtml(story: Story) {
     // Πολλές φωτογραφίες στο ίδιο κομμάτι: μπαίνουν μαζί σε μία στήλη, για να μη σπάει το πλέγμα.
     const pics = pictures.length > 1 ? `<div class="figStack">${pictures.join('')}</div>` : pictures.join('');
     const content = block.layout === 'closing' ? pics + copy : copy + pics;
-    return `<div class="${block.layout}">${content}</div>`;
+    const classes = [block.layout, block.side === 'left' ? 'photoLeft' : '', block.wide ? 'wide' : ''].filter(Boolean).join(' ');
+    return `<div class="${classes}">${content}</div>`;
   }).join('');
 }
 
