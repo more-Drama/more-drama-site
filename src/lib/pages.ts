@@ -150,11 +150,25 @@ function blocksHtml(story: Story) {
         text.push(`<${tag} class="${className}">${item.type === 'heading' ? escape(item.text) : inline(item.text)}</${tag}>`);
       }
     }
-    const copy = text.length ? `<div>${text.join('')}</div>` : '';
+    let copy = text.length ? `<div>${text.join('')}</div>` : '';
+    if (block.cards) {
+      // Το πρώτο h2 είναι ο τίτλος της ενότητας. Κάθε επόμενο h2 γίνεται h3 και ανοίγει κάρτα.
+      const head: string[] = [];
+      const cards: string[][] = [];
+      let seenTitle = false;
+      for (const html of text) {
+        if (html.startsWith('<h2')) {
+          if (!seenTitle) { seenTitle = true; head.push(html); continue; }
+          cards.push([html.replace(/^<h2/, '<h3').replace(/<\/h2>$/, '</h3>')]);
+        } else if (cards.length) cards[cards.length - 1].push(html);
+        else head.push(html);
+      }
+      copy = `<div>${head.join('')}<div class="cardGrid">${cards.map(c => `<section class="card">${c.join('')}</section>`).join('')}</div></div>`;
+    }
     // Πολλές φωτογραφίες στο ίδιο κομμάτι: μπαίνουν μαζί σε μία στήλη, για να μη σπάει το πλέγμα.
     const pics = pictures.length > 1 ? `<div class="figStack">${pictures.join('')}</div>` : pictures.join('');
     const content = block.layout === 'closing' ? pics + copy : copy + pics;
-    const classes = [block.layout, block.side === 'left' ? 'photoLeft' : '', block.wide ? 'wide' : ''].filter(Boolean).join(' ');
+    const classes = [block.layout, block.side === 'left' ? 'photoLeft' : '', block.wide || block.cards ? 'wide' : '', block.cards ? 'cards' : ''].filter(Boolean).join(' ');
     return `<div class="${classes}">${content}</div>`;
   }).join('');
 }
