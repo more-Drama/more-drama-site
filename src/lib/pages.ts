@@ -155,7 +155,9 @@ function blocksHtml(story: Story) {
       } else {
         const tag = item.type === 'heading' ? 'h2' : item.type === 'quote' ? 'blockquote' : 'p';
         const className = item.type === 'quote' ? 'hand' : item.type === 'paragraph' ? 'answer' : '';
-        text.push(`<${tag} class="${className}">${item.type === 'heading' ? escape(item.text) : inline(item.text)}</${tag}>`);
+        // Ετικέτες όπως «Ιδανικό για:» ή «Σημαντικό:» στην αρχή παραγράφου γράφονται χειρόγραφα.
+        const body = item.type === 'heading' ? escape(item.text) : inline(item.text).replace(/^<strong>([^<]{1,40}:)<\/strong>/, '<strong class="handNote">$1</strong>');
+        text.push(`<${tag} class="${className}">${body}</${tag}>`);
       }
     }
     if (pictures.length < 2) for (let i = text.length - 1; i >= 0; i--) if (text[i].startsWith('<figure class="flowFig"')) text.splice(i, 1);
@@ -331,7 +333,11 @@ export async function preparePage(key: string, story: Story) {
     description = story.seo.description;
     $('.journal h1').text(story.title);
     $('.signature').text(story.signature);
-    $('.leadJ').text(story.intro);
+    // Η πρώτη πρόταση της εισαγωγής γράφεται στη χειρόγραφη Stefania· το υπόλοιπο μένει κανονικό.
+    const leadMatch = story.intro.match(/^(.+?[.!;…])\s+(\S.*)$/s);
+    $('.leadJ').html(leadMatch
+      ? `<span class="leadHand">${escape(leadMatch[1])}</span> <span class="leadRest">${escape(leadMatch[2])}</span>`
+      : `<span class="leadHand">${escape(story.intro)}</span>`);
     $('.folioJ span').text(story.displayDate);
     $('.coverJ > img').replaceWith(imageHtml(story.cover, false));
     $('.opening,.contactSheet,.closing,.recipe').remove();

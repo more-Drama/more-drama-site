@@ -513,3 +513,9 @@ img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:co
 @media (min-width: 900px){
   .journal .pageJ .leadJ{max-width:none!important;font-size:clamp(22px,2.1vw,30px)!important;line-height:1.3!important;letter-spacing:-.02em!important}
 }
+
+/* Handwritten (GB-Stefania) touches inside articles */
+.journal .leadJ .leadHand{display:block;font:400 clamp(30px,3.6vw,50px)/1.15 GB-Stefania,Georgia,serif;color:#b0413e;letter-spacing:0;transform:rotate(-1.5deg);transform-origin:left center;margin:0 0 .45em}
+.journal .leadJ .leadHand:only-child{margin:0}
+.journal .answer strong.handNote,.journal p strong.handNote{font-family:GB-Stefania,Georgia,serif!important;font-weight:400!important;font-size:1.55em;line-height:1;color:#b0413e;letter-spacing:0;display:inline-block;transform:rotate(-2deg);margin-right:.15em}
+@media (max-width: 899px){.journal .leadJ .leadHand{font-size:30px}}
