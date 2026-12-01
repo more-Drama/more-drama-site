@@ -143,13 +143,17 @@ function blocksHtml(story: Story) {
       } else if (item.type === 'link') {
         text.push(`<p class="answer"><a href="${escape(item.href)}">${escape(item.text)} ↗</a></p>`);
       } else if (item.type === 'image') {
-        pictures.push(`<figure>${imageHtml(item.image)}<figcaption>${escape(item.image.caption)}</figcaption>${item.image.text ? `<p class="imageStory">${escape(item.image.text)}</p>` : ''}</figure>`);
+        const fig = `${imageHtml(item.image)}<figcaption>${escape(item.image.caption)}</figcaption>${item.image.text ? `<p class="imageStory">${escape(item.image.text)}</p>` : ''}</figure>`;
+        pictures.push(`<figure>${fig}`);
+        // Στο κινητό οι φωτογραφίες ενός κομματιού μπαίνουν εκεί που είναι στο κείμενο, όχι όλες μαζί στο τέλος.
+        text.push(`<figure class="flowFig">${fig}`);
       } else {
         const tag = item.type === 'heading' ? 'h2' : item.type === 'quote' ? 'blockquote' : 'p';
         const className = item.type === 'quote' ? 'hand' : item.type === 'paragraph' ? 'answer' : '';
         text.push(`<${tag} class="${className}">${item.type === 'heading' ? escape(item.text) : inline(item.text)}</${tag}>`);
       }
     }
+    if (pictures.length < 2) for (let i = text.length - 1; i >= 0; i--) if (text[i].startsWith('<figure class="flowFig"')) text.splice(i, 1);
     let copy = text.length ? `<div>${text.join('')}</div>` : '';
     if (block.cards) {
       // Το πρώτο h2 είναι ο τίτλος της ενότητας. Κάθε επόμενο h2 γίνεται h3 και ανοίγει κάρτα.
