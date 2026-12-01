@@ -320,7 +320,6 @@ label span, button span:not(.linkArrow) { font-family: inherit !important; }
 /* Desktop: ισορροπία όταν το κείμενο είναι μακρύτερο από τη φωτογραφία ή όταν δεν υπάρχει φωτογραφία */
 @media(min-width:900px){
   .journal .opening:has(figure){align-items:start}
-  .journal .opening:has(figure)>figure{position:sticky;top:96px}
   .journal .opening:not(:has(figure)){grid-template-columns:1fr}
   .journal .opening:not(:has(figure, .agendaNow, .agendaFull, table, ul, ol))>div{column-count:2;column-gap:8%}
   .journal .opening:not(:has(figure, .agendaNow, .agendaFull, table, ul, ol))>div>h2{column-span:all;margin-bottom:.6em}
