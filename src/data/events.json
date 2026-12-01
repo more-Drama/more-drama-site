@@ -111,5 +111,22 @@
     "verify": "Ηλικίες, κόστος και εγγραφές.",
     "christmas": true,
     "time": "14:00–17:00"
+  },
+  {
+    "id": "christmas-beer-fest-2026-12-18",
+    "date": "2026-12-18",
+    "time": "18:00–21:00",
+    "title": "Christmas Beer Fest",
+    "place": "Μικρή σκηνή (FoodCourt), Ονειρούπολη",
+    "price": "Υπό επιβεβαίωση",
+    "organizer": "Ονειρούπολη Δράμας, με τη δραμινή ζυθοποιία Johnnie’s Beer",
+    "desc": "Το πρώτο Christmas Beer Fest της Ονειρούπολης, στη μικρή σκηνή του FoodCourt, με μπύρες από τη δραμινή ζυθοποιία Johnnie’s Beer.",
+    "source": "Επίσημο πρόγραμμα Ονειρούπολης 2026–2027",
+    "verify": "Τιμές, και αν η είσοδος είναι ελεύθερη.",
+    "christmas": true,
+    "article": {
+      "title": "Ονειρούπολη Δράμας 2026: όλα όσα κάνεις δωρεάν",
+      "href": "/culture/oneiroupoli-drama-dorean-draseis/"
+    }
   }
 ]
