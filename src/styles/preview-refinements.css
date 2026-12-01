@@ -498,3 +498,10 @@ img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:co
 .journal .opening.cards .card h3{font-family:Georgia,serif;font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:400}
 .journal .opening.cards .card p{font-size:15.5px}
 @media(min-width:1100px){.journal .opening.cards .card:last-child:nth-child(3n+2){grid-column:span 2}}
+
+/* Πολλές φωτογραφίες σε ένα κομμάτι: στο desktop στη στήλη (figStack), στο κινητό μέσα στο κείμενο. */
+.journal .flowFig{display:none}
+@media(max-width:640px){
+  .journal .opening:has(.figStack) .flowFig{display:block;margin:28px 0}
+  .journal .opening>.figStack{display:none}
+}

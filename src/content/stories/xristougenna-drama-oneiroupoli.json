@@ -185,6 +185,17 @@
           "text": "Πηγή ωραρίου: [Χρήσιμες Πληροφορίες](https://oneiroupolidramas.com/chrisimes-plirofories/) της Ονειρούπολης."
         },
         {
+          "type": "image",
+          "image": {
+            "src": "/media/oneiroupoli-drama-trenaki.webp",
+            "alt": "Εικονογράφηση: το τρενάκι της Ονειρούπολης περνά ανάμεσα από τα σπιτάκια",
+            "caption": "Τσαφ τσουφ, το τρένο του ονείρου περνά. Εικονογράφηση: more Drama.",
+            "width": 1286,
+            "height": 1223,
+            "placeholder": false
+          }
+        },
+        {
           "type": "paragraph",
           "text": "**Ξεχωρίζουμε από το πρόγραμμα:**"
         },
@@ -200,6 +211,17 @@
           ]
         },
         {
+          "type": "image",
+          "image": {
+            "src": "/media/oneiroupoli-drama-karousel.webp",
+            "alt": "Εικονογράφηση: παιδιά κάνουν βόλτα στο καρουζέλ της Ονειρούπολης",
+            "caption": "Βόλτα στο καρουζέλ της Ονειρούπολης. Εικονογράφηση: more Drama.",
+            "width": 1293,
+            "height": 1217,
+            "placeholder": false
+          }
+        },
+        {
           "type": "paragraph",
           "text": "**Πληροφορίες:** 25210 27036 · oneiroupoli@dimosdramas.gr"
         },
@@ -212,23 +234,23 @@
           "text": "**Tip για το αυτοκίνητο:** Δωρεάν στάθμευση υπάρχει στο Διοικητήριο (Ηπείρου 41). Δωρεάν στάθμευση υπάρχει επίσης στο σούπερ μάρκετ Γουντσίδης (Αναστασίου Μακρή 43) και στην Ανάπλαση (Διοικητηρίου και Χελμού), σύμφωνα με τη σελίδα [Χρήσιμες Πληροφορίες](https://oneiroupolidramas.com/chrisimes-plirofories/) της Ονειρούπολης."
         },
         {
+          "type": "image",
+          "image": {
+            "src": "/media/oneiroupoli-drama-pagodromio.webp",
+            "alt": "Εικονογράφηση: παιδιά κάνουν πατινάζ στο παγοδρόμιο της Ονειρούπολης",
+            "caption": "Παγοδρόμιο. Εικονογράφηση: more Drama.",
+            "width": 1254,
+            "height": 1254,
+            "placeholder": false
+          }
+        },
+        {
           "type": "paragraph",
           "text": "**Σημαντικό:** Το πρόγραμμα αλλάζει κάθε μέρα. Δες τι γίνεται τη μέρα που θα πας στο [πρόγραμμα της Ονειρούπολης](/culture/programma-oneiroupolis-drama/)."
         },
         {
           "type": "paragraph",
           "text": "Αν έρχεσαι με παιδιά, ρίξε μια ματιά και στις [9 ιδέες για τον χειμώνα στη Δράμα με παιδιά](/culture/xeimonas-drama-me-paidia/)."
-        },
-        {
-          "type": "image",
-          "image": {
-            "src": "/media/oneiroupoli-drama-trenaki.webp",
-            "alt": "Εικονογράφηση: το τρενάκι της Ονειρούπολης περνά ανάμεσα από τα σπιτάκια",
-            "caption": "Τσαφ τσουφ, το τρένο του ονείρου περνά. Εικονογράφηση: more Drama.",
-            "width": 1286,
-            "height": 1223,
-            "placeholder": false
-          }
         }
       ]
     },
