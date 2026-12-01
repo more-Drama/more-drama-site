@@ -71,11 +71,12 @@
         {
           "type": "image",
           "image": {
-            "width": 1280,
-            "height": 720,
-            "caption": "Το δάσος της Ελατιάς στο χιόνι και την ομίχλη. Φωτογραφία: KostasGiannakis / Wikimedia Commons, άδεια CC BY-SA 4.0",
-            "src": "/media/dasos-elatias-drama-xioni-omichli.webp",
-            "alt": "Έλατα μέσα στην ομίχλη και χιονισμένο ξέφωτο στο δάσος της Ελατιάς, στα ορεινά της Δράμας"
+            "width": 1128,
+            "height": 1394,
+            "caption": "Στάση στο κιόσκι, με θέα στην κοιλάδα του Νέστου. Φωτογραφία: more Drama",
+            "src": "/media/oikogeneia-kioski-thea-koilada-nestou-rodopi.webp",
+            "alt": "Μητέρα με δύο παιδιά κάτω από ξύλινο κιόσκι κοιτάζουν τον Νέστο να κυλά ανάμεσα στα βουνά της Ροδόπης",
+            "natural": true
           }
         },
         {
