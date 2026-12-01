@@ -317,7 +317,17 @@ label span, button span:not(.linkArrow) { font-family: inherit !important; }
 .journal .creditJ{font-size:14px;letter-spacing:.02em;opacity:.75;margin:-6px 0 0}
 .journal ul.answer,.journal ol.answer{padding-left:1.25em}
 .journal ul.answer li,.journal ol.answer li{margin:.35em 0}
-.journal .opening:not(:has(figure)){grid-template-columns:minmax(0,760px)}
+/* Desktop: ισορροπία όταν το κείμενο είναι μακρύτερο από τη φωτογραφία ή όταν δεν υπάρχει φωτογραφία */
+@media(min-width:900px){
+  .journal .opening:has(figure){align-items:start}
+  .journal .opening:has(figure)>figure{position:sticky;top:96px}
+  .journal .opening:not(:has(figure)){grid-template-columns:1fr}
+  .journal .opening:not(:has(figure))>div{column-count:2;column-gap:8%}
+  .journal .opening:not(:has(figure))>div>h2{column-span:all;margin-bottom:.6em}
+  .journal .opening:not(:has(figure))>div>*{break-inside:avoid}
+  .journal .opening:not(:has(figure))>div>h2+*{margin-top:0}
+}
+@media(max-width:899px){.journal .opening:not(:has(figure)){grid-template-columns:minmax(0,760px)}}
 /* Recipe notebook: squared paper, handwritten recipe, clipped photo */
 .journal .recipe{margin:clamp(40px,7vw,96px) auto;max-width:980px}
 .journal .recipe h2{font:normal clamp(23px,2.8vw,38px)/1.14 Georgia,serif;margin:0 0 14px}
