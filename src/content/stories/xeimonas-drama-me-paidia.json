@@ -71,11 +71,12 @@
         {
           "type": "image",
           "image": {
-            "width": 1280,
-            "height": 720,
-            "caption": "Το δάσος της Ελατιάς στο χιόνι και την ομίχλη. Φωτογραφία: KostasGiannakis / Wikimedia Commons, άδεια CC BY-SA 4.0",
-            "src": "/media/dasos-elatias-drama-xioni-omichli.webp",
-            "alt": "Έλατα μέσα στην ομίχλη και χιονισμένο ξέφωτο στο δάσος της Ελατιάς, στα ορεινά της Δράμας"
+            "width": 1128,
+            "height": 1394,
+            "caption": "Στάση στο κιόσκι, με θέα στην κοιλάδα του Νέστου. Φωτογραφία: more Drama",
+            "src": "/media/oikogeneia-kioski-thea-koilada-nestou-rodopi.webp",
+            "alt": "Μητέρα με δύο παιδιά κάτω από ξύλινο κιόσκι κοιτάζουν τον Νέστο να κυλά ανάμεσα στα βουνά της Ροδόπης",
+            "natural": true
           }
         },
         {
@@ -421,12 +422,11 @@
         {
           "type": "image",
           "image": {
-            "width": 1600,
-            "height": 1067,
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή φωτογραφία με άδεια χρήσης.",
-            "placeholder": true,
-            "src": "/media/kleistos-paidotopos-drama.webp",
-            "alt": "Παιδιά παίζουν σε κλειστό παιδότοπο στη Δράμα"
+            "width": 1280,
+            "height": 853,
+            "caption": "Φωτογραφία: Shixart1985 / Wikimedia Commons, άδεια CC BY 2.0",
+            "src": "/media/kleistos-paidotopos-tsoulithres-paidi.webp",
+            "alt": "Παιδί ξυπόλυτο στην κορυφή μιας κίτρινης τσουλήθρας σε κλειστό παιδότοπο"
           }
         },
         {
@@ -435,17 +435,17 @@
         },
         {
           "type": "paragraph",
-          "text": "Συγκεντρώσαμε τους παιδότοπους της Δράμας με κλειστό χώρο. Η λίστα δεν είναι διαφήμιση· δίπλα σε κάθε έναν βάλαμε τη βαθμολογία του στο Google, για να κρίνεις κι εσύ."
+          "text": "Συγκεντρώσαμε τους παιδότοπους της Δράμας με κλειστό χώρο. Η λίστα δεν είναι διαφήμιση. Τους βάλαμε σε σειρά με βάση τη βαθμολογία τους στο Google και το πόσες κριτικές έχουν, ώστε ένα 4,7 από 200 κριτικές να μετράει περισσότερο από ένα 4,7 από 10. Η βαθμολογία είναι δίπλα σε κάθε έναν, για να κρίνεις κι εσύ."
         },
         {
           "type": "list",
           "items": [
-            "**Campus Club**, πάροδος Βρασίδα, Δράμα. Παιδότοπος με εσωτερικό χώρο, καφετέρια και γήπεδα. {{rating:4.5|334}} [Instagram](https://www.instagram.com/campusclubdrama/)",
             "**Smile Παιδότοπος 5x5**, Νέα Αμισός. Καφέ με χώρο για παιδιά και τζάκι, για πιο χουχουλιάρικα απογεύματα. {{rating:4.7|224}} [Facebook](https://www.facebook.com/smilecafedrama/)",
-            "**Hotel Αλέξανδρος**, 1ο χλμ. Δοξάτου–Φτελιάς, Δοξάτο. Εσωτερικός παιδότοπος στο ξενοδοχείο. {{rating:4.3|427}} [ΕΠΙΒΕΒΑΙΩΣΗ: παιδότοπος ανοιχτός και σε μη πελάτες· η βαθμολογία αφορά το ξενοδοχείο] [Site](https://alexandros-hotel.com/)",
-            "**Piccola Plaza**, Εφέδρων Αξιωματικών 19, Δράμα. {{rating:3.6|79}} [Instagram](https://www.instagram.com/piccolaplaza/)",
+            "**ETO Sport**, Μικροχώρι. Καφετέρια με παιδότοπο σε εσωτερικό χώρο. {{rating:4.5|373}} [Facebook](https://www.facebook.com/Eto-Sport-354523941385166/)",
+            "**Campus Club**, πάροδος Βρασίδα, Δράμα. Παιδότοπος με εσωτερικό χώρο, καφετέρια και γήπεδα. {{rating:4.5|334}} [Instagram](https://www.instagram.com/campusclubdrama/)",
             "**Prestige Coffee**, Ζαλόγγου, Δοξάτο, δίπλα στον Γουντσίδη. Καφέ με παιδότοπο σε εσωτερικό χώρο. {{rating:4.5|63}} [Instagram](https://www.instagram.com/prestige_cafe_/)",
-            "**ETO Sport**, Μικροχώρι. Καφετέρια με παιδότοπο σε εσωτερικό χώρο. {{rating:4.5|373}} [Facebook](https://www.facebook.com/Eto-Sport-354523941385166/)"
+            "**Hotel Αλέξανδρος**, 1ο χλμ. Δοξάτου–Φτελιάς, Δοξάτο. Εσωτερικός παιδότοπος στο ξενοδοχείο. {{rating:4.3|427}} [ΕΠΙΒΕΒΑΙΩΣΗ: παιδότοπος ανοιχτός και σε μη πελάτες· η βαθμολογία αφορά το ξενοδοχείο] [Site](https://alexandros-hotel.com/)",
+            "**Piccola Plaza**, Εφέδρων Αξιωματικών 19, Δράμα. {{rating:3.6|79}} [Instagram](https://www.instagram.com/piccolaplaza/)"
           ]
         },
         {

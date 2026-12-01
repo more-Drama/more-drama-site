@@ -41,12 +41,21 @@ const stories = defineCollection({
     cover: image,
     blocks: z.array(z.object({
       layout: z.enum(['opening', 'contactSheet', 'closing', 'recipe']),
+      // Στο desktop: 'left' βάζει τη φωτογραφία αριστερά (στο κινητό μένει κείμενο και από κάτω φωτογραφία).
+      side: z.enum(['left', 'right']).optional(),
+      // true = το κείμενο πιάνει όλο το πλάτος του άρθρου.
+      wide: z.boolean().optional(),
       items: z.array(z.discriminatedUnion('type', [
         z.object({ type: z.literal('image'), image }),
         z.object({ type: z.enum(['heading', 'paragraph', 'quote']), text: z.string() }),
         z.object({ type: z.literal('list'), ordered: z.boolean().default(false), items: z.array(z.string()).min(1) }),
         z.object({ type: z.literal('link'), text: z.string(), href: z.string() }),
         z.object({ type: z.literal('agenda'), view: z.enum(['now', 'full']) }),
+        // Ατζέντα με post-it ημερομηνίας (όπως στη σελίδα events), με λεπτομέρειες που ανοίγουν.
+        z.object({ type: z.literal('moments'), items: z.array(z.object({
+          date: z.string().optional(), day: z.string(), month: z.string().optional(), weekday: z.string().optional(),
+          title: z.string(), meta: z.string().optional(), text: z.string(),
+        })).min(1) }),
         z.object({ type: z.literal('recipe'), title: z.string(), ingredients: z.array(z.string()).min(1), steps: z.array(z.string()).min(1) }),
       ])),
     })),
