@@ -149,7 +149,9 @@ function blocksHtml(story: Story) {
       }
     }
     const copy = text.length ? `<div>${text.join('')}</div>` : '';
-    const content = block.layout === 'closing' ? pictures.join('') + copy : copy + pictures.join('');
+    // Πολλές φωτογραφίες στο ίδιο κομμάτι: μπαίνουν μαζί σε μία στήλη, για να μη σπάει το πλέγμα.
+    const pics = pictures.length > 1 ? `<div class="figStack">${pictures.join('')}</div>` : pictures.join('');
+    const content = block.layout === 'closing' ? pics + copy : copy + pics;
     return `<div class="${block.layout}">${content}</div>`;
   }).join('');
 }
