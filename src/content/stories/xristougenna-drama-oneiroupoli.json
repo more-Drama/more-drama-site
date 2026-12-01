@@ -148,11 +148,11 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/oneiroupoli-drama-agios-vasilis-paidi.webp",
+            "src": "/media/oneiroupoli-drama-agios-vasilis-paidi-polaroid.webp",
             "alt": "Παιδί στο σπιτάκι του Άη Βασίλη στην Ονειρούπολη της Δράμας",
-            "caption": "Μια μικρή επίσκεψη στο σπιτάκι του Άη Βασίλη, στην Ονειρούπολη. Φωτογραφία: more Drama",
-            "width": 1320,
-            "height": 1760,
+            "caption": "Μια μικρή επίσκεψη στο σπιτάκι του Άη Βασίλη, στην Ονειρούπολη. Φωτογραφία: Βασιλική Θεοδωρίδου",
+            "width": 1162,
+            "height": 1353,
             "placeholder": false
           }
         }
@@ -264,11 +264,11 @@
         {
           "type": "image",
           "image": {
-            "width": 1024,
-            "height": 1536,
+            "width": 1162,
+            "height": 1353,
             "caption": "Φωτογραφία: Νικολέτα Θεοδωρίδου",
             "placeholder": false,
-            "src": "/media/karavakia-limni-agias-varvaras-drama.webp",
+            "src": "/media/karavakia-limni-agias-varvaras-drama-polaroid.webp",
             "alt": "Φωτισμένα καραβάκια με ευχές στη λίμνη της Αγίας Βαρβάρας στη Δράμα"
           }
         },
