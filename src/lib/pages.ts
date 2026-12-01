@@ -109,7 +109,12 @@ function agendaRows(view: string): AgendaRow[] {
   const today = athensToday();
   const rows: AgendaRow[] = program.map(p => ({ date: p.date, time: p.time, title: p.title || '', place: p.place, text: p.text, star: p.highlight, parallel: p.parallel }));
   if (view !== 'full') {
-    for (const e of manual.filter(e => e.christmas)) rows.push({ date: e.date, time: e.time || '', title: e.title, place: e.place, text: '', href: `/preview/event/?id=${e.id}`, star: true });
+    for (const e of manual.filter(e => e.christmas)) {
+      // Αν η ίδια εκδήλωση υπάρχει ήδη στο επίσημο πρόγραμμα, δεν τη διπλασιάζουμε: απλώς γίνεται link.
+      const same = rows.find(r => r.date === e.date && r.time === (e.time || ''));
+      if (same) { same.href = `/preview/event/?id=${e.id}`; same.star = true; if (!same.title) same.title = e.title; continue; }
+      rows.push({ date: e.date, time: e.time || '', title: e.title, place: e.place, text: '', href: `/preview/event/?id=${e.id}`, star: true });
+    }
   } else {
     for (const e of manual.filter(e => e.christmas && !program.some(p => p.date === e.date && p.time === e.time))) rows.push({ date: e.date, time: e.time || '', title: e.title, place: e.place, text: e.desc, href: `/preview/event/?id=${e.id}`, parallel: true });
   }

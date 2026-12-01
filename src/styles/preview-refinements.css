@@ -505,3 +505,6 @@ img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:co
   .journal .opening:has(.figStack) .flowFig{display:block;margin:28px 0}
   .journal .opening>.figStack{display:none}
 }
+/* Links μέσα στο χριστουγεννιάτικο κουτί: στο χρώμα του αστεριού, για να διαβάζονται στο σκούρο πράσινο */
+.journal .agendaNow a,.agendaNow a,.agendaNow a:visited{color:#e8706b!important;text-decoration-color:rgba(232,112,107,.6)!important}
+.agendaNow a:hover{color:#f39a95!important}
