@@ -321,7 +321,9 @@ export async function preparePage(key: string, story: Story) {
   let description = 'Άνθρωποι, ιστορίες και διαδρομές στη Δράμα από το more Drama.';
   if (key === 'story') {
     $('.journal').addClass(isPeople ? 'peopleStory' : 'cultureStory').attr('data-journal', story.category);
-    $('.coverInner > small').html(isPeople ? '<em>more</em> People' : '<em>more</em> Culture');
+    // Σειρά του more People (π.χ. NO DRAMA) δίπλα στον κόσμο.
+    const series = isPeople && story.kicker && !/^more people$/i.test(story.kicker) ? ` · ${escape(story.kicker)}` : '';
+    $('.coverInner > small').html((isPeople ? '<em>more</em> People' : '<em>more</em> Culture') + series);
     if (!isPeople) {
       $('.storyPitch').remove();
       $('.discoverMore').attr('href', '/preview/more-culture/');
