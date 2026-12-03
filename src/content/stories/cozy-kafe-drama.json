@@ -63,9 +63,20 @@
           "image": {
             "src": "/media/tarta-kafe-drama-saloni-vivliothiki.webp",
             "alt": "Το σαλόνι στον πάνω όροφο της τARTα στη Δράμα, με καναπέδες και βιβλιοθήκη",
-            "caption": "[ΦΩΤΟ] Ο πάνω όροφος με τη βιβλιοθήκη. Δική μας λήψη ή από την τARTα με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "caption": "Το σαλόνι πάνω",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/tarta-drama-glyko-tsai.webp",
+            "alt": "Γλυκό και φλιτζάνι τσάι σε τραπέζι της τARTα στη Δράμα",
+            "caption": "Τσάι και κάτι γλυκό",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -93,7 +104,8 @@
           "type": "paragraph",
           "text": "**Ιδανικό για:** Ένα απόγευμα με βιβλίο ή μια κουβέντα που δεν θέλεις να τελειώσει. Και αν μετά θες σινεμά και πίτσα, η διαδρομή του [βροχερού απογεύματος](/culture/vrochero-apogevma-sti-drama/) ξεκινά ακριβώς από εδώ."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -105,11 +117,22 @@
         {
           "type": "image",
           "image": {
+            "src": "/media/belluga-drama-esoteriko-touvlo.webp",
+            "alt": "Εσωτερικό του Belluga στη Δράμα με τοίχο από τούβλο και λάμπες",
+            "caption": "Τούβλο και ζεστό φως",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
             "src": "/media/belluga-coffees-cocktails-drama.webp",
-            "alt": "Καφές και cocktail σε τραπέζι του Belluga στην Ελ. Βενιζέλου της Δράμας",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από το Belluga με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Καφές και cocktail στον πάγκο του Belluga στη Δράμα",
+            "caption": "Coffee first, cocktails later",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -126,7 +149,8 @@
           "text": "**Πού:** Ελ. Βενιζέλου 17. {{rating:4.8|143}} [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
       ],
-      "side": "left"
+      "side": "left",
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -139,10 +163,21 @@
           "type": "image",
           "image": {
             "src": "/media/bonjour-friends-family-drama-zesti-sokolata.webp",
-            "alt": "Ζεστή σοκολάτα και γλυκό στο Bonjour Friends and Family στη Δράμα",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από το Bonjour με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Ζεστή σοκολάτα με σαντιγί στο Bonjour Friends and Family στη Δράμα",
+            "caption": "Η ζεστή σοκολάτα",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/bonjour-drama-trapezi-flitzani.webp",
+            "alt": "Τραπέζι με φλιτζάνι και λουλούδια στο Bonjour στη Δράμα",
+            "caption": "Πρωινό που τραβάει",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -162,7 +197,8 @@
           "type": "paragraph",
           "text": "**Ιδανικό για:** Πρωινό ραντεβού που τραβάει μέχρι το μεσημέρι."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -176,9 +212,20 @@
           "image": {
             "src": "/media/cafe-archontiko-stoa-bekou-drama.webp",
             "alt": "Το Cafe Αρχοντικό μέσα στη Στοά Μπέκου στην Πλατεία Ελευθερίας της Δράμας",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη μέσα στη Στοά.",
-            "width": 1600,
-            "height": 1067,
+            "caption": "Μέσα στη Στοά",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/cafe-archontiko-drama-espresso-mpougatsa.webp",
+            "alt": "Espresso και ζεστή μπουγάτσα στο Cafe Αρχοντικό στη Δράμα",
+            "caption": "Espresso και μπουγάτσα",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -199,7 +246,8 @@
           "text": "**Ιδανικό για:** Καφέ και κάτι ζεστό στο χέρι πριν ή μετά τα ψώνια στο κέντρο."
         }
       ],
-      "side": "left"
+      "side": "left",
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -212,10 +260,21 @@
           "type": "image",
           "image": {
             "src": "/media/la-vigne-aya-hotel-drama-kafe.webp",
-            "alt": "Ο εσωτερικός χώρος του La Vigne στο ισόγειο του AYA Hotel στην Αγία Βαρβάρα της Δράμας",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από το AYA με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Ο εσωτερικός χώρος του La Vigne στο AYA Hotel στη Δράμα, με τον τοίχο-κάβα",
+            "caption": "Ο τοίχος με τα κρασιά",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/la-vigne-drama-kafes-parathyro.webp",
+            "alt": "Φλιτζάνι καφέ δίπλα στο παράθυρο στο La Vigne στη Δράμα",
+            "caption": "Καφές στο παράθυρο",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -235,7 +294,8 @@
           "type": "paragraph",
           "text": "**Ιδανικό για:** Δουλειά με laptop ή ήσυχη κουβέντα για δύο."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -248,10 +308,21 @@
           "type": "image",
           "image": {
             "src": "/media/agathangelu-drama-kafe-brunch.webp",
-            "alt": "Ο χώρος του Agathangelu στη Δράμα με τραπέζια για brunch και καφέ",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από το Agathangelu με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Ο πάγκος του Agathangelu στη Δράμα με ράφια με κρασιά",
+            "caption": "Ο πάγκος",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/agathangelu-drama-espresso.webp",
+            "alt": "Δύο espresso σε τραπέζι του Agathangelu στη Δράμα",
+            "caption": "Δύο espresso",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -268,7 +339,8 @@
           "text": "**Πού:** Γεωργίου Σταύρου 19. {{rating:4.5|734}} [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο] [Instagram](https://www.instagram.com/agathangelu_/)"
         }
       ],
-      "side": "left"
+      "side": "left",
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -281,10 +353,21 @@
           "type": "image",
           "image": {
             "src": "/media/nama-agia-varvara-drama-thea-piges.webp",
-            "alt": "Θέα από το τζάμι του Nama στις πηγές της Αγίας Βαρβάρας στη Δράμα τον χειμώνα",
-            "caption": "[ΦΩΤΟ] Η θέα στο νερό από μέσα. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Θέα από το Nama στις πηγές της Αγίας Βαρβάρας στη Δράμα τον χειμώνα",
+            "caption": "Η θέα στις πηγές",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/nama-drama-rofima-nero.webp",
+            "alt": "Ζεστό ρόφημα δίπλα στο νερό στο Nama στην Αγία Βαρβάρα της Δράμας",
+            "caption": "Δίπλα στο νερό",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -300,7 +383,8 @@
           "type": "paragraph",
           "text": "**Πού:** Ορφέως 8, Αγία Βαρβάρα. {{rating:4.4|101}} [Instagram](https://www.instagram.com/nama_bistrobar/)"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",

@@ -78,9 +78,20 @@
           "image": {
             "src": "/media/tarta-kafe-drama-saloni-vivliothiki.webp",
             "alt": "Το σαλόνι στον πάνω όροφο της τARTα στη Δράμα, με καναπέδες και βιβλιοθήκη",
-            "caption": "[ΦΩΤΟ] Ο πάνω όροφος με τη βιβλιοθήκη. Δική μας λήψη ή από την τARTα με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "caption": "Το σαλόνι πάνω",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/tarta-drama-glyko-tsai.webp",
+            "alt": "Γλυκό και φλιτζάνι τσάι σε τραπέζι της τARTα στη Δράμα",
+            "caption": "Τσάι και κάτι γλυκό",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -104,7 +115,8 @@
           "type": "paragraph",
           "text": "**Ωράριο:** Τρίτη με Παρασκευή 10:00–14:00 και 17:30–21:30, Σάββατο και Κυριακή 10:00–22:00. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο] [Instagram](https://www.instagram.com/tartacoffee/)"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -119,9 +131,9 @@
           "image": {
             "src": "/media/kinimatografos-olympia-drama-vrochi.webp",
             "alt": "Η είσοδος του κινηματογράφου Ολύμπια στην Ελ. Βενιζέλου της Δράμας, ένα βροχερό απόγευμα",
-            "caption": "[ΦΩΤΟ] Η πρόσοψη του Ολύμπια με βροχή. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
+            "caption": "Ολύμπια, με βροχή",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -137,7 +149,8 @@
           "type": "paragraph",
           "text": "{{rating:4.0|388}} Το πρόγραμμα της εβδομάδας ανεβαίνει στη σελίδα του στο Facebook. [ΕΠΙΒΕΒΑΙΩΣΗ: link σελίδας και ώρες προβολών]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -150,10 +163,21 @@
           "type": "image",
           "image": {
             "src": "/media/vitello-trattoria-drama-pitsa-krasi.webp",
-            "alt": "Πίτσα και ποτήρια κόκκινο κρασί σε τραπέζι της Vitello Trattoria στη Δράμα",
-            "caption": "[ΦΩΤΟ] Ο εσωτερικός χώρος ή ένα τραπέζι με πίτσα και κρασί. Δική μας λήψη ή από τη Vitello με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Πίτσα και κόκκινο κρασί σε τραπέζι της Vitello Trattoria στη Δράμα",
+            "caption": "Πίτσα και κόκκινο",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/vitello-trattoria-drama-xylofournos.webp",
+            "alt": "Ο ξυλόφουρνος της Vitello Trattoria στη Δράμα",
+            "caption": "Ο ξυλόφουρνος",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -173,7 +197,8 @@
           "type": "paragraph",
           "text": "**Ωράριο:** Τρίτη με Σάββατο 18:00–01:00, Κυριακή 13:00–01:00. Δέχεται κρατήσεις. [Instagram](https://www.instagram.com/vitellotrattoria/)"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",

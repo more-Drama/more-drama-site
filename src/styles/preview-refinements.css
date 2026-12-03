@@ -519,3 +519,15 @@ img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:co
 .journal .leadJ .leadHand:only-child{margin:0}
 .journal .answer strong.handNote,.journal p strong.handNote{font-family:GB-Stefania,Georgia,serif!important;font-weight:400!important;font-size:1.55em;line-height:1;color:#b0413e;letter-spacing:0;display:inline-block;transform:rotate(-2deg);margin-right:.15em}
 @media (max-width: 899px){.journal .leadJ .leadHand{font-size:30px}}
+
+/* Polaroid (block.polaroids): λευκό πλαίσιο, ελαφριά κλίση, η δεύτερη πέφτει λίγο πάνω στην πρώτη (Βασιλική, 3/12) */
+.journal .opening .polaroids{justify-self:end;align-self:start;width:min(100%,440px);padding:8px 0 18px}
+.journal .opening.photoLeft .polaroids{justify-self:start}
+.journal .polaroids figure{width:74%;margin:0;background:#fff;padding:12px 12px 10px;box-shadow:0 10px 26px rgba(43,43,43,.18),0 1px 3px rgba(43,43,43,.12);transform:rotate(-3deg);position:relative}
+.journal .polaroids figure:nth-child(2){margin:-30% 0 0 auto;transform:rotate(4deg);z-index:1}
+.journal .polaroids figure:nth-child(3){margin:-26% 0 0 6%;transform:rotate(-1.5deg);z-index:2}
+.journal .polaroids figure img,.journal .polaroids .imgPlaceholder{display:block;width:100%;height:auto;aspect-ratio:1/1!important;object-fit:cover;max-height:none}
+.journal .polaroids .imgPlaceholder{padding:12px;font-size:12px}
+.journal .polaroids .imgPlaceholder p{display:none}
+.journal .polaroids figcaption{font:20px/1.2 GB-Stefania,Georgia,serif!important;color:#2b2b2b;margin:10px 2px 2px;min-height:1.25em;text-align:center}
+@media(max-width:640px){.journal .opening .polaroids{justify-self:center;width:min(92%,380px);margin:8px 0 12px}}

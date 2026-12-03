@@ -75,10 +75,21 @@
           "type": "image",
           "image": {
             "src": "/media/hydrama-wine-warehouse-drama-oinognosia.webp",
-            "alt": "Το Wine Warehouse του Hydrama Grand Hotel στη Δράμα με τα μηχανήματα οινογευσίας",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από το Hydrama με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Τα μηχανήματα οινογευσίας του Wine Warehouse στο Hydrama Grand Hotel στη Δράμα",
+            "caption": "Διαλέγεις ετικέτα",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/hydrama-wine-warehouse-drama-potiri.webp",
+            "alt": "Ποτήρι που γεμίζει από το μηχάνημα οινογευσίας στο Hydrama στη Δράμα",
+            "caption": "Λίγο από το καθένα",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -98,7 +109,8 @@
           "type": "paragraph",
           "text": "**Πού:** Αγίας Βαρβάρας 11. {{rating:4.8|3.174}} (η βαθμολογία αφορά το ξενοδοχείο) [Site](https://www.hydramagrandhotel.gr/wine-dine/wine-warehouse/)"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -111,10 +123,10 @@
           "type": "image",
           "image": {
             "src": "/media/la-vigne-wine-bar-aya-drama.webp",
-            "alt": "Ποτήρια κρασί στο La Vigne Wine Bar του AYA Hotel στη Δράμα",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από το AYA με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Δύο ποτήρια κρασί στο La Vigne Wine Bar του AYA Hotel στη Δράμα",
+            "caption": "Ένα ήσυχο ποτήρι",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -131,7 +143,8 @@
           "text": "**Πού:** Αγίας Βαρβάρας 10. {{rating:4.8|14}} [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο] [Instagram](https://www.instagram.com/la_vigne.winebar/)"
         }
       ],
-      "side": "left"
+      "side": "left",
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -144,10 +157,10 @@
           "type": "image",
           "image": {
             "src": "/media/nama-wine-bar-agia-varvara-drama.webp",
-            "alt": "Ποτήρι κρασί με θέα στις πηγές της Αγίας Βαρβάρας από το Nama στη Δράμα",
-            "caption": "[ΦΩΤΟ] Κρασί και νερό το σούρουπο. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Ποτήρι κρασί με θέα στο νερό της Αγίας Βαρβάρας από το Nama στη Δράμα",
+            "caption": "A glass with a view",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -163,7 +176,8 @@
           "type": "paragraph",
           "text": "**Πού:** Ορφέως 8, Αγία Βαρβάρα. {{rating:4.4|101}} Ανοιχτό μέχρι αργά. [Instagram](https://www.instagram.com/nama_bistrobar/)"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -176,10 +190,21 @@
           "type": "image",
           "image": {
             "src": "/media/vitello-trattoria-drama-pitsa-krasi.webp",
-            "alt": "Πίτσα και ποτήρια κόκκινο κρασί σε τραπέζι της Vitello Trattoria στη Δράμα",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από τη Vitello με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Πίτσα και κόκκινο κρασί σε τραπέζι της Vitello Trattoria στη Δράμα",
+            "caption": "Πίτσα και κόκκινο",
+            "width": 1200,
+            "height": 1200,
+            "placeholder": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/vitello-trattoria-drama-xylofournos.webp",
+            "alt": "Ο ξυλόφουρνος της Vitello Trattoria στη Δράμα",
+            "caption": "Ο ξυλόφουρνος",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -196,7 +221,8 @@
           "text": "**Πού:** Ελ. Βενιζέλου 47. {{rating:?}} **Ωράριο:** Τρίτη με Σάββατο 18:00–01:00, Κυριακή 13:00–01:00. Δέχεται κρατήσεις. [Instagram](https://www.instagram.com/vitellotrattoria/)"
         }
       ],
-      "side": "left"
+      "side": "left",
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -262,9 +288,9 @@
           "image": {
             "src": "/media/oenops-oinopoieio-kokkinogeia-drama.webp",
             "alt": "Οινογευσία με τοπικά προϊόντα στο οινοποιείο Oenops στην Κοκκινόγεια Δράμας",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από την Oenops με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "caption": "Οινογευσία στην Κοκκινόγεια",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -284,7 +310,8 @@
           "type": "paragraph",
           "text": "*Με την Oenops συνεργάζεται η Social Media Jungle, που αναπτύσσει το more Drama. Τη βάλαμε στη λίστα με τα ίδια κριτήρια και στη θέση της βαθμολογίας της.*"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -297,10 +324,10 @@
           "type": "image",
           "image": {
             "src": "/media/oinogenesis-oinopoieio-adriani-drama.webp",
-            "alt": "Το κτίριο του οινοποιείου Οινογένεσις στην Αδριανή Δράμας με θέα στους αμπελώνες",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από την Οινογένεσις με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Το κτίριο του οινοποιείου Οινογένεσις στην Αδριανή Δράμας με τα αμπέλια",
+            "caption": "Το αρχοντικό στα αμπέλια",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -317,7 +344,8 @@
           "text": "**Πού:** Επαρχιακή οδός Δοξάτου–Αδριανής. {{rating:4.9|287}} [Site](https://oenogenesis.gr/)"
         }
       ],
-      "side": "left"
+      "side": "left",
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -331,9 +359,9 @@
           "image": {
             "src": "/media/ktima-nikou-lazaridi-agora-drama-kelari.webp",
             "alt": "Το κελάρι του Κτήματος Νίκου Λαζαρίδη στην Αγορά Δράμας",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από το οινοποιείο με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "caption": "Το κελάρι",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -349,7 +377,8 @@
           "type": "paragraph",
           "text": "**Πού:** Αγορά Δράμας. {{rating:4.9|278}} [Site](https://chateau-lazaridi.com/)"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -362,10 +391,10 @@
           "type": "image",
           "image": {
             "src": "/media/ktima-kosta-lazaridi-adriani-drama.webp",
-            "alt": "Το Κτήμα Κώστα Λαζαρίδη στην Αδριανή Δράμας με γλυπτά στον χώρο του οινοποιείου",
-            "caption": "[ΦΩΤΟ] Δική μας λήψη ή από το κτήμα με άδεια.",
-            "width": 1600,
-            "height": 1067,
+            "alt": "Βαρέλια και γλυπτά στο Κτήμα Κώστα Λαζαρίδη στην Αδριανή Δράμας",
+            "caption": "Ανάμεσα στα βαρέλια",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -382,7 +411,8 @@
           "text": "**Πού:** Επαρχιακή οδός Πλαταμώνα–Αδριανής 47, Αδριανή. {{rating:4.9|272}} [Site](https://estates-costalazaridi.gr/)"
         }
       ],
-      "side": "left"
+      "side": "left",
+      "polaroids": true
     },
     {
       "layout": "opening",
