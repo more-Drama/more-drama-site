@@ -1,0 +1,34 @@
+# Πρόγραμμα Ολύμπια: τραβά το εβδομαδιαίο πρόγραμμα του κινηματογράφου από το freecinema.gr
+# και, αν άλλαξε, κάνει commit το src/data/olympia.json στο main. Το commit ξεκινά το build του site,
+# οπότε το κουτί «Αυτό το Σαββατοκύριακο στο Ολύμπια» ενημερώνεται μόνο του.
+# Τρέχει κάθε μέρα (11:00 και 17:00 ώρα Ελλάδας τον χειμώνα), γιατί το νέο πρόγραμμα βγαίνει Πέμπτη
+# αλλά μπορεί να αλλάξει και μέσα στην εβδομάδα. Χειροκίνητα: Actions → Πρόγραμμα Ολύμπια → Run workflow.
+name: Πρόγραμμα Ολύμπια
+on:
+  schedule:
+    - cron: '0 9,15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: olympia
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/update-olympia.mjs
+      - name: Commit αν άλλαξε το πρόγραμμα
+        run: |
+          if git diff --quiet src/data/olympia.json; then echo "Καμία αλλαγή"; exit 0; fi
+          git config user.name "more-drama-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/olympia.json
+          git commit -m "Πρόγραμμα Ολύμπια: ενημέρωση εβδομάδας $(jq -r .weekStart src/data/olympia.json)"
+          git push origin HEAD:main

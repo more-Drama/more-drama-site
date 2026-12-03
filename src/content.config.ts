@@ -53,6 +53,8 @@ const stories = defineCollection({
         z.object({ type: z.literal('list'), ordered: z.boolean().default(false), items: z.array(z.string()).min(1) }),
         z.object({ type: z.literal('link'), text: z.string(), href: z.string() }),
         z.object({ type: z.literal('agenda'), view: z.enum(['now', 'full']) }),
+        // Κουτί «Αυτό το Σαββατοκύριακο στο Ολύμπια», από το src/data/olympia.json (ενημερώνεται αυτόματα).
+        z.object({ type: z.literal('cinema') }),
         // Ατζέντα με post-it ημερομηνίας (όπως στη σελίδα events), με λεπτομέρειες που ανοίγουν.
         z.object({ type: z.literal('moments'), items: z.array(z.object({
           date: z.string().optional(), day: z.string(), month: z.string().optional(), weekday: z.string().optional(),
