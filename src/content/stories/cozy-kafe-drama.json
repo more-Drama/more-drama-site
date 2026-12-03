@@ -112,33 +112,33 @@
       "items": [
         {
           "type": "heading",
-          "text": "2. Belluga: από τον καφέ στο cocktail"
+          "text": "2. Belluga: καφές, και μετά ένα κρασάκι"
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/belluga-drama-esoteriko-touvlo.webp",
-            "alt": "Εσωτερικό του Belluga στη Δράμα με τοίχο από τούβλο και λάμπες",
+            "src": "/media/belluga-drama-toixos-kadra-lampes.webp",
+            "alt": "Εικονογράφηση: τοίχος από τούβλο με κάδρα και λάμπες στο Belluga στη Δράμα",
             "caption": "Τούβλο και ζεστό φως",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "width": 1093,
+            "height": 1439,
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/belluga-coffees-cocktails-drama.webp",
-            "alt": "Καφές και cocktail στον πάγκο του Belluga στη Δράμα",
-            "caption": "Coffee first, cocktails later",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/belluga-drama-bar-krasi.webp",
+            "alt": "Εικονογράφηση: ζευγάρι τσουγκρίζει ποτήρια κρασί στο μπαρ του Belluga στη Δράμα",
+            "caption": "Και ένα κρασάκι",
+            "width": 1097,
+            "height": 1434,
+            "natural": true
           }
         },
         {
           "type": "paragraph",
-          "text": "Το Belluga είναι για όσους δεν ξέρουν αν θέλουν καφέ ή ποτό. Ξεκινάς με έναν καλό καφέ, και όταν πέσει το σκοτάδι η ίδια καρέκλα γίνεται θέση για cocktail."
+          "text": "Το Belluga είναι για όσους δεν ξέρουν αν θέλουν καφέ ή κάτι άλλο. Ξεκινάς με έναν καλό καφέ, και όταν αρχίσει να σκοτεινιάζει η ίδια καρέκλα γίνεται θέση για ένα χαλαρό απογευματινό ποτήρι κρασί ή ένα cocktail."
         },
         {
           "type": "paragraph",
