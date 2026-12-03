@@ -74,23 +74,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/hydrama-wine-warehouse-drama-oinognosia.webp",
-            "alt": "Τα μηχανήματα οινογευσίας του Wine Warehouse στο Hydrama Grand Hotel στη Δράμα",
-            "caption": "Διαλέγεις ετικέτα",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/hydrama-wine-warehouse-drama-trapezaria-kava.webp",
+            "alt": "Εικονογράφηση: η τραπεζαρία του Wine Warehouse στο Hydrama της Δράμας, με τις κάβες και τα ψυγεία κρασιού",
+            "caption": "Η κάβα",
+            "width": 1132,
+            "height": 1390,
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/hydrama-wine-warehouse-drama-potiri.webp",
-            "alt": "Ποτήρι που γεμίζει από το μηχάνημα οινογευσίας στο Hydrama στη Δράμα",
-            "caption": "Λίγο από το καθένα",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/hydrama-wine-warehouse-drama-wine-dispenser.webp",
+            "alt": "Εικονογράφηση: γυναίκα γεμίζει ποτήρι από το μηχάνημα οινογευσίας με κάρτα στο Wine Warehouse του Hydrama στη Δράμα",
+            "caption": "Διαλέγεις και σερβίρεσαι",
+            "width": 1534,
+            "height": 1025,
+            "natural": true
           }
         },
         {
