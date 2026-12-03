@@ -76,23 +76,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/tarta-kafe-drama-saloni-vivliothiki.webp",
-            "alt": "Το σαλόνι στον πάνω όροφο της τARTα στη Δράμα, με καναπέδες και βιβλιοθήκη",
-            "caption": "Το σαλόνι πάνω",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/tarta-drama-prosopsi-vrochi.webp",
+            "alt": "Εικονογράφηση: η πρόσοψη της τARTα στην Ελ. Βενιζέλου 64 στη Δράμα με χριστουγεννιάτικα φωτάκια και μια κοπέλα με ομπρέλα στη βροχή",
+            "caption": "Ελ. Βενιζέλου 64, με βροχή",
+            "width": 1079,
+            "height": 1457,
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/tarta-drama-glyko-tsai.webp",
-            "alt": "Γλυκό και φλιτζάνι τσάι σε τραπέζι της τARTα στη Δράμα",
-            "caption": "Τσάι και κάτι γλυκό",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/tarta-drama-kafes-keik-xristougenna.webp",
+            "alt": "Εικονογράφηση: φλιτζάνι cappuccino και κομμάτι κέικ στην τARTα στη Δράμα, με τον κίτρινο καναπέ και το χριστουγεννιάτικο δέντρο πίσω",
+            "caption": "Καφές και κέικ",
+            "width": 1150,
+            "height": 1367,
+            "natural": true
           }
         },
         {
