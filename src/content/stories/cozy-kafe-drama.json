@@ -307,23 +307,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/agathangelu-drama-kafe-brunch.webp",
-            "alt": "Ο πάγκος του Agathangelu στη Δράμα με ράφια με κρασιά",
-            "caption": "Ο πάγκος",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/agathangelu-drama-trapezi-kafes-kava.webp",
+            "alt": "Εικονογράφηση: στρογγυλό τραπέζι με καφέ μπροστά στα ράφια με κρασιά στο Agathangelu στη Δράμα",
+            "caption": "Καφές δίπλα στην κάβα",
+            "width": 1092,
+            "height": 1440,
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/agathangelu-drama-espresso.webp",
-            "alt": "Δύο espresso σε τραπέζι του Agathangelu στη Δράμα",
-            "caption": "Δύο espresso",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/agathangelu-drama-kafes-glyko.webp",
+            "alt": "Εικονογράφηση: φλιτζάνι καφέ και γλυκό με κεράσια σε μαρμάρινο τραπέζι στο Agathangelu στη Δράμα",
+            "caption": "Καφές και γλυκό",
+            "width": 951,
+            "height": 1654,
+            "natural": true
           }
         },
         {

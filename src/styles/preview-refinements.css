@@ -533,3 +533,7 @@ img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:co
 @media(max-width:640px){.journal .opening .polaroids{justify-self:center;width:min(92%,380px);margin:8px 0 12px}}
 /* Polaroid με εικόνα που δεν κόβεται (natural:true): κρατά την αναλογία της */
 .journal .polaroids figure img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
+/* Ψηλές εικονογραφήσεις: ίδιο ύψος, στενότερο πλαίσιο, χωρίς κόψιμο */
+.journal .polaroids figure:has(img.naturalPhoto){width:fit-content;max-width:74%}
+.journal .polaroids figure img.naturalPhoto{max-height:400px;width:auto!important;max-width:100%}
+@media(max-width:640px){.journal .polaroids figure img.naturalPhoto{max-height:340px}}
