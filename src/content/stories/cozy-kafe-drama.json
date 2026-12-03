@@ -259,23 +259,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/la-vigne-aya-hotel-drama-kafe.webp",
-            "alt": "Ο εσωτερικός χώρος του La Vigne στο AYA Hotel στη Δράμα, με τον τοίχο-κάβα",
-            "caption": "Ο τοίχος με τα κρασιά",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/la-vigne-aya-drama-esoteriko-kafes.webp",
+            "alt": "Εικονογράφηση: καφές και κουβέντα στο εσωτερικό του La Vigne στο AYA Hotel της Δράμας",
+            "caption": "Για καφέ",
+            "width": 1147,
+            "height": 1371,
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/la-vigne-drama-kafes-parathyro.webp",
-            "alt": "Φλιτζάνι καφέ δίπλα στο παράθυρο στο La Vigne στη Δράμα",
-            "caption": "Καφές στο παράθυρο",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/la-vigne-aya-drama-krasi-plato.webp",
+            "alt": "Εικονογράφηση: δύο ποτήρια λευκό κρασί και πλατό με τυριά και αλλαντικά στο La Vigne του AYA στη Δράμα",
+            "caption": "Κρασί και πλατό",
+            "width": 1127,
+            "height": 1396,
+            "natural": true
           }
         },
         {

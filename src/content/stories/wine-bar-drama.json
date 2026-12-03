@@ -122,12 +122,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/la-vigne-wine-bar-aya-drama.webp",
-            "alt": "Δύο ποτήρια κρασί στο La Vigne Wine Bar του AYA Hotel στη Δράμα",
-            "caption": "Ένα ήσυχο ποτήρι",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/la-vigne-aya-drama-krasi-plato.webp",
+            "alt": "Εικονογράφηση: δύο ποτήρια λευκό κρασί και πλατό με τυριά και αλλαντικά στο La Vigne του AYA στη Δράμα",
+            "caption": "Κρασί και πλατό",
+            "width": 1127,
+            "height": 1396,
+            "natural": true
           }
         },
         {
