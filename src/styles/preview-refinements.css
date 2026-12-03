@@ -537,3 +537,5 @@ img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:co
 .journal .polaroids figure:has(img.naturalPhoto){width:fit-content;max-width:74%}
 .journal .polaroids figure img.naturalPhoto{max-height:400px;width:auto!important;max-width:100%}
 @media(max-width:640px){.journal .polaroids figure img.naturalPhoto{max-height:340px}}
+/* Η λεζάντα της πρώτης polaroid μένει αριστερά, για να μην την κρύβει η δεύτερη. */
+.journal .polaroids figure:first-child:not(:only-child) figcaption{text-align:left;padding-left:4px}

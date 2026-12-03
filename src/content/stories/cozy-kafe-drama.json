@@ -352,23 +352,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/nama-agia-varvara-drama-thea-piges.webp",
-            "alt": "Θέα από το Nama στις πηγές της Αγίας Βαρβάρας στη Δράμα τον χειμώνα",
-            "caption": "Η θέα στις πηγές",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/nama-drama-esoteriko-foinikas-touvlo.webp",
+            "alt": "Εικονογράφηση: το εσωτερικό του Nama στη Δράμα με φοίνικα, τοίχο από τούβλο και τραπέζια",
+            "caption": "Ο φοίνικας",
+            "width": 1095,
+            "height": 1437,
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/nama-drama-rofima-nero.webp",
-            "alt": "Ζεστό ρόφημα δίπλα στο νερό στο Nama στην Αγία Βαρβάρα της Δράμας",
-            "caption": "Δίπλα στο νερό",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/nama-drama-krasia-bar.webp",
+            "alt": "Εικονογράφηση: τρία ποτήρια κρασί, λευκό, ροζέ και κόκκινο, στο μπαρ του Nama στη Δράμα",
+            "caption": "Τρία ποτήρια στο μπαρ",
+            "width": 1006,
+            "height": 1564,
+            "natural": true
           }
         },
         {

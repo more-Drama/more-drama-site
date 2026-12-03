@@ -156,12 +156,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/nama-wine-bar-agia-varvara-drama.webp",
-            "alt": "Ποτήρι κρασί με θέα στο νερό της Αγίας Βαρβάρας από το Nama στη Δράμα",
-            "caption": "A glass with a view",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/nama-drama-krasia-bar.webp",
+            "alt": "Εικονογράφηση: τρία ποτήρια κρασί, λευκό, ροζέ και κόκκινο, στο μπαρ του Nama στη Δράμα",
+            "caption": "Τρία ποτήρια στο μπαρ",
+            "width": 1006,
+            "height": 1564,
+            "natural": true
           }
         },
         {
