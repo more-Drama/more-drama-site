@@ -162,23 +162,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/bonjour-friends-family-drama-zesti-sokolata.webp",
-            "alt": "Ζεστή σοκολάτα με σαντιγί στο Bonjour Friends and Family στη Δράμα",
-            "caption": "Η ζεστή σοκολάτα",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/bonjour-friends-family-drama-prosopsi.webp",
+            "alt": "Εικονογράφηση: η μπλε πρόσοψη του Bonjour Friends and Family στη Δράμα με χριστουγεννιάτικη γιρλάντα και σερβιτόρο με καφέ στην πόρτα",
+            "caption": "Bonjour!",
+            "width": 933,
+            "height": 1686,
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/bonjour-drama-trapezi-flitzani.webp",
-            "alt": "Τραπέζι με φλιτζάνι και λουλούδια στο Bonjour στη Δράμα",
-            "caption": "Πρωινό που τραβάει",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/bonjour-drama-esoteriko-louloudia.webp",
+            "alt": "Εικονογράφηση: λουλούδια, μπλε τοίχοι, καμάρες και γλυκά κάτω από γυάλινες καμπάνες στο Bonjour στη Δράμα",
+            "caption": "Λουλούδια και γλυκά",
+            "width": 924,
+            "height": 1703,
+            "natural": true
           }
         },
         {
