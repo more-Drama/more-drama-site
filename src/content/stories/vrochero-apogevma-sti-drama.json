@@ -76,12 +76,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/tarta-kafe-drama-saloni-vivliothiki.webp",
-            "alt": "Το σαλόνι στον πάνω όροφο της τARTα στη Δράμα, με καναπέδες και βιβλιοθήκη",
-            "caption": "[ΦΩΤΟ] Ο πάνω όροφος με τη βιβλιοθήκη. Δική μας λήψη ή από την τARTα με άδεια.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/tarta-drama-prosopsi-vrochi.webp",
+            "alt": "Εικονογράφηση: η πρόσοψη της τARTα στην Ελ. Βενιζέλου 64 στη Δράμα με χριστουγεννιάτικα φωτάκια και μια κοπέλα με ομπρέλα στη βροχή",
+            "caption": "Ελ. Βενιζέλου 64, με βροχή",
+            "width": 1079,
+            "height": 1457,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/tarta-drama-kafes-keik-xristougenna.webp",
+            "alt": "Εικονογράφηση: φλιτζάνι cappuccino και κομμάτι κέικ στην τARTα στη Δράμα, με τον κίτρινο καναπέ και το χριστουγεννιάτικο δέντρο πίσω",
+            "caption": "Καφές και κέικ",
+            "width": 1150,
+            "height": 1367,
+            "natural": true
           }
         },
         {
@@ -104,7 +115,8 @@
           "type": "paragraph",
           "text": "**Ωράριο:** Τρίτη με Παρασκευή 10:00–14:00 και 17:30–21:30, Σάββατο και Κυριακή 10:00–22:00. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο] [Instagram](https://www.instagram.com/tartacoffee/)"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -119,9 +131,9 @@
           "image": {
             "src": "/media/kinimatografos-olympia-drama-vrochi.webp",
             "alt": "Η είσοδος του κινηματογράφου Ολύμπια στην Ελ. Βενιζέλου της Δράμας, ένα βροχερό απόγευμα",
-            "caption": "[ΦΩΤΟ] Η πρόσοψη του Ολύμπια με βροχή. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
+            "caption": "Ολύμπια, με βροχή",
+            "width": 1200,
+            "height": 1200,
             "placeholder": true
           }
         },
@@ -140,7 +152,8 @@
         {
           "type": "cinema"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -152,12 +165,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/vitello-trattoria-drama-pitsa-krasi.webp",
-            "alt": "Πίτσα και ποτήρια κόκκινο κρασί σε τραπέζι της Vitello Trattoria στη Δράμα",
-            "caption": "[ΦΩΤΟ] Ο εσωτερικός χώρος ή ένα τραπέζι με πίτσα και κρασί. Δική μας λήψη ή από τη Vitello με άδεια.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/vitello-trattoria-drama-trapezi-krasi-pitsa.webp",
+            "alt": "Εικονογράφηση: τραπέζι με κρασί και πίτσα δίπλα στο παράθυρο, ανάμεσα σε τοίχους από τούβλο, στη Vitello Trattoria στη Δράμα",
+            "caption": "Κρασί και πίτσα",
+            "width": 1122,
+            "height": 1402,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/vitello-trattoria-drama-prosopsi-vrady.webp",
+            "alt": "Εικονογράφηση: η πρόσοψη της Vitello Trattoria στην Ελ. Βενιζέλου στη Δράμα το βράδυ, με κόσμο στα ψηλά τραπέζια έξω",
+            "caption": "Ελ. Βενιζέλου 47",
+            "width": 941,
+            "height": 1672,
+            "natural": true
           }
         },
         {
@@ -176,7 +200,8 @@
           "type": "paragraph",
           "text": "**Ωράριο:** Τρίτη με Σάββατο 18:00–01:00, Κυριακή 13:00–01:00. Δέχεται κρατήσεις. [Instagram](https://www.instagram.com/vitellotrattoria/)"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -188,7 +213,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Τα πιο cozy καφέ της πόλης για μέρες με βροχή, με σειρά βαθμολογίας στο Google."
+          "text": "Τα πιο cozy καφέ της πόλης για μέρες με βροχή, με σειρά βαθμολογίας στο Google. Περισσότερα, μαζί με τη La Vigne και το Nama, θα βρεις στον οδηγό μας για τα [cozy καφέ της Δράμας](/culture/cozy-kafe-drama/)."
         },
         {
           "type": "heading",
@@ -250,7 +275,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Για όσους προτιμούν ένα ποτήρι κόκκινο από ένα φλιτζάνι. Και τα τρία είναι δίπλα στις πηγές της Αγίας Βαρβάρας: μένεις στεγνός και δεν χάνεις τη θέα."
+          "text": "Για όσους προτιμούν ένα ποτήρι κόκκινο από ένα φλιτζάνι. Και τα τρία είναι δίπλα στις πηγές της Αγίας Βαρβάρας: μένεις στεγνός και δεν χάνεις τη θέα. Και τα οινοποιεία λίγα λεπτά έξω από την πόλη, στον οδηγό μας [για κρασί στη Δράμα](/culture/wine-bar-drama/)."
         },
         {
           "type": "heading",

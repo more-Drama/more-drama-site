@@ -47,6 +47,8 @@ const stories = defineCollection({
       wide: z.boolean().optional(),
       // Κάθε heading μετά το πρώτο ανοίγει δική του κάρτα (πλέγμα με μικρές ενότητες).
       cards: z.boolean().optional(),
+      // true = οι φωτογραφίες του κομματιού γίνονται polaroid με λευκό πλαίσιο, η μία λίγο πάνω στην άλλη.
+      polaroids: z.boolean().optional(),
       items: z.array(z.discriminatedUnion('type', [
         z.object({ type: z.literal('image'), image }),
         z.object({ type: z.enum(['heading', 'paragraph', 'quote']), text: z.string() }),
