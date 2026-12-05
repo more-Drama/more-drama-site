@@ -417,12 +417,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/cozy-kafe-drama-xeimonas-parathyro.webp",
-            "alt": "Ζεστό φως από τζάμι καφέ στη Δράμα ένα κρύο χειμωνιάτικο απόγευμα",
-            "caption": "[ΦΩΤΟ] Θολό τζάμι και φώτα το σούρουπο. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/cozy-kafe-drama-filoi-ompreles-vroxi.webp",
+            "alt": "Εικονογράφηση: δύο φίλες με ομπρέλες γελούν στη βροχή έξω από φωτισμένο καφέ σε παλιό αρχοντικό της Δράμας",
+            "caption": "Ο χειμώνας είναι για βόλτες με φίλους.",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
