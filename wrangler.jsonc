@@ -4,6 +4,12 @@
   "name": "more-drama",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-19",
+  "previews": {
+    "vars": {
+      "SUPABASE_URL": "https://qgjvdxgcgvlkuwgjlack.supabase.co",
+      "FORMS_ENABLED": "false"
+    }
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
