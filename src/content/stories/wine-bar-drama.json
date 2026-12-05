@@ -357,12 +357,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/ktima-nikou-lazaridi-agora-drama-kelari.webp",
-            "alt": "Το κελάρι του Κτήματος Νίκου Λαζαρίδη στην Αγορά Δράμας",
-            "caption": "Το κελάρι",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/ktima-nikou-lazaridi-agora-drama-oinognosia.webp",
+            "alt": "Εικονογράφηση: οινογνωσία στο Château Nico Lazaridi στην Αγορά Δράμας, με ποτήρια και ετικέτες του κτήματος στο τραπέζι",
+            "caption": "Η οινογνωσία",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
