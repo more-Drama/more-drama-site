@@ -323,12 +323,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/oinogenesis-oinopoieio-adriani-drama.webp",
-            "alt": "Το κτίριο του οινοποιείου Οινογένεσις στην Αδριανή Δράμας με τα αμπέλια",
-            "caption": "Το αρχοντικό στα αμπέλια",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/oinogenesis-oinopoieio-adriani-drama-ktirio.webp",
+            "alt": "Εικονογράφηση: το πέτρινο κτίριο του οινοποιείου Οινογένεσις στην Αδριανή Δράμας, με το βουνό πίσω του",
+            "caption": "Το κτήμα",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
