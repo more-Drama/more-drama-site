@@ -50,10 +50,11 @@ const jsSafe = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c'
 const escape = (text: string) => text.replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
 
-// Inline markup in story text: **έντονα** and [κείμενο](/link/). Everything else is escaped.
+// Inline markup in story text: **έντονα**, *πλάγια* and [κείμενο](/link/). Everything else is escaped.
 function inline(text: string) {
   return escape(text)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=$|[\s).,;:!])/g, '$1<em>$2</em>')
     .replace(/\[([^\]]+)\]\(LINK\)/g, '$1 [LINK]')
     .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, '<a href="$2">$1</a>')
     // Εκκρεμότητες της σύνταξης ([ΕΠΙΒΕΒΑΙΩΣΗ…], [LINK…], [ΦΩΤΟ…]) φαίνονται τονισμένες στην προεπισκόπηση.

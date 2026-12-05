@@ -286,12 +286,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/oenops-oinopoieio-kokkinogeia-drama.webp",
-            "alt": "Οινογευσία με τοπικά προϊόντα στο οινοποιείο Oenops στην Κοκκινόγεια Δράμας",
+            "src": "/media/oenops-oinopoieio-kokkinogeia-drama-oinognosia.webp",
+            "alt": "Εικονογράφηση: κρασιά της Oenops με ποτήρια και πλατό στο μπαρ γευσιγνωσίας του οινοποιείου στην Κοκκινόγεια Δράμας",
             "caption": "Οινογευσία στην Κοκκινόγεια",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
