@@ -123,9 +123,20 @@
           "image": {
             "src": "/media/la-vigne-aya-drama-krasi-plato.webp",
             "alt": "Εικονογράφηση: δύο ποτήρια λευκό κρασί και πλατό με τυριά και αλλαντικά στο La Vigne του AYA στη Δράμα",
-            "caption": "Κρασί και πλατό",
+            "caption": "Το πλατό",
             "width": 1127,
             "height": 1396,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/la-vigne-aya-drama-wine-bar-trapezi.webp",
+            "alt": "Εικονογράφηση: ζευγάρι με δύο ποτήρια λευκό κρασί και πλατό τυριών σε τραπέζι στο La Vigne του AYA στη Δράμα",
+            "caption": "Ένα ήσυχο βράδυ",
+            "width": 1254,
+            "height": 1254,
             "natural": true
           }
         },
