@@ -56,7 +56,7 @@ export async function handleForms(request, env, fetcher = fetch) {
     const saved = await fetcher(`${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/form_requests?on_conflict=id`, {
       method: 'POST', headers: {
         apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+        ...(env.SUPABASE_SERVICE_ROLE_KEY.startsWith('sb_secret_') ? {} : { Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` }),
         'Content-Type': 'application/json', Prefer: 'resolution=ignore-duplicates,return=minimal',
       },
       body: JSON.stringify({ id, source, form_type: newsletterOnly ? 'newsletter' : 'contact', email,

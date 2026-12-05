@@ -15,6 +15,16 @@ test('storage errors never claim success or disclose provider error',async()=>{
  let n=0; const r=await handleForms(req(payload()),env,async()=>++n===1?validToken():new Response('private provider error',{status:500}));
  assert.equal(r.status,503);assert.equal((await r.json()).ok,undefined);
 });
+test('new Supabase secret keys use apikey without a JWT Authorization header',async()=>{
+ let n=0;
+ const r=await handleForms(req(payload()),{...env,SUPABASE_SERVICE_ROLE_KEY:'sb_secret_test'},async(url,options)=>{
+  if(++n===1)return validToken();
+  assert.equal(options.headers.apikey,'sb_secret_test');
+  assert.equal(options.headers.Authorization,undefined);
+  return new Response(null,{status:201});
+ });
+ assert.equal(r.status,200);assert.equal(n,2);
+});
 test('invalid security token cannot reach storage',async()=>{
  let n=0;const r=await handleForms(req(payload()),env,async()=>{n++;return Response.json({success:false});});assert.equal(r.status,403);assert.equal(n,1);
 });
