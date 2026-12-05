@@ -210,23 +210,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/cafe-archontiko-stoa-bekou-drama.webp",
-            "alt": "Το Cafe Αρχοντικό μέσα στη Στοά Μπέκου στην Πλατεία Ελευθερίας της Δράμας",
-            "caption": "Μέσα στη Στοά",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/cafe-archontiko-drama-esoteriko-fyta-lampes.webp",
+            "alt": "Εικονογράφηση: το εσωτερικό του Cafe Αρχοντικό στη Δράμα, με κρεμαστά φυτά και ψάθινα φωτιστικά",
+            "caption": "Μέσα",
+            "width": 1088,
+            "height": 1446,
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/cafe-archontiko-drama-espresso-mpougatsa.webp",
-            "alt": "Espresso και ζεστή μπουγάτσα στο Cafe Αρχοντικό στη Δράμα",
-            "caption": "Espresso και μπουγάτσα",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/cafe-archontiko-drama-prosopsi-vrady.webp",
+            "alt": "Εικονογράφηση: η πρόσοψη του Αρχοντικού στη Δράμα το βράδυ, με την αυλή και τα τραπέζια έξω",
+            "caption": "Το αρχοντικό",
+            "width": 1115,
+            "height": 1410,
+            "natural": true
           }
         },
         {
