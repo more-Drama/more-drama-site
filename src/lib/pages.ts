@@ -50,10 +50,11 @@ const jsSafe = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c'
 const escape = (text: string) => text.replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
 
-// Inline markup in story text: **έντονα** and [κείμενο](/link/). Everything else is escaped.
+// Inline markup in story text: **έντονα**, *πλάγια* and [κείμενο](/link/). Everything else is escaped.
 function inline(text: string) {
   return escape(text)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=$|[\s).,;:!])/g, '$1<em>$2</em>')
     .replace(/\[([^\]]+)\]\(LINK\)/g, '$1 [LINK]')
     .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, '<a href="$2">$1</a>')
     // Εκκρεμότητες της σύνταξης ([ΕΠΙΒΕΒΑΙΩΣΗ…], [LINK…], [ΦΩΤΟ…]) φαίνονται τονισμένες στην προεπισκόπηση.
@@ -176,6 +177,7 @@ function blocksHtml(story: Story) {
       } else if (item.type === 'image') {
         const fig = `${imageHtml(item.image)}<figcaption>${escape(item.image.caption)}</figcaption>${item.image.text ? `<p class="imageStory">${escape(item.image.text)}</p>` : ''}</figure>`;
         pictures.push(`<figure>${fig}`);
+        if (block.polaroids) continue;
         // Στο κινητό οι φωτογραφίες ενός κομματιού μπαίνουν εκεί που είναι στο κείμενο, όχι όλες μαζί στο τέλος.
         text.push(`<figure class="flowFig">${fig}`);
       } else {
@@ -203,7 +205,7 @@ function blocksHtml(story: Story) {
       copy = `<div>${head.join('')}<div class="cardGrid">${cards.map(c => `<section class="card">${c.join('')}</section>`).join('')}</div></div>`;
     }
     // Πολλές φωτογραφίες στο ίδιο κομμάτι: μπαίνουν μαζί σε μία στήλη, για να μη σπάει το πλέγμα.
-    const pics = pictures.length > 1 ? `<div class="figStack">${pictures.join('')}</div>` : pictures.join('');
+    const pics = block.polaroids && pictures.length ? `<div class="polaroids">${pictures.join('')}</div>` : pictures.length > 1 ? `<div class="figStack">${pictures.join('')}</div>` : pictures.join('');
     const content = block.layout === 'closing' ? pics + copy : copy + pics;
     const classes = [block.layout, block.side === 'left' ? 'photoLeft' : '', block.wide || block.cards ? 'wide' : '', block.cards ? 'cards' : ''].filter(Boolean).join(' ');
     return `<div class="${classes}">${content}</div>`;
