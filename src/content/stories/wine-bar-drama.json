@@ -189,23 +189,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/vitello-trattoria-drama-pitsa-krasi.webp",
-            "alt": "Πίτσα και κόκκινο κρασί σε τραπέζι της Vitello Trattoria στη Δράμα",
-            "caption": "Πίτσα και κόκκινο",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/vitello-trattoria-drama-trapezi-krasi-pitsa.webp",
+            "alt": "Εικονογράφηση: τραπέζι με κρασί και πίτσα δίπλα στο παράθυρο, ανάμεσα σε τοίχους από τούβλο, στη Vitello Trattoria στη Δράμα",
+            "caption": "Κρασί και πίτσα",
+            "width": 1122,
+            "height": 1402,
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/vitello-trattoria-drama-xylofournos.webp",
-            "alt": "Ο ξυλόφουρνος της Vitello Trattoria στη Δράμα",
-            "caption": "Ο ξυλόφουρνος",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/vitello-trattoria-drama-prosopsi-vrady.webp",
+            "alt": "Εικονογράφηση: η πρόσοψη της Vitello Trattoria στην Ελ. Βενιζέλου στη Δράμα το βράδυ, με κόσμο στα ψηλά τραπέζια έξω",
+            "caption": "Ελ. Βενιζέλου 47",
+            "width": 941,
+            "height": 1672,
+            "natural": true
           }
         },
         {
