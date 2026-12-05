@@ -286,12 +286,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/oenops-oinopoieio-kokkinogeia-drama.webp",
-            "alt": "Οινογευσία με τοπικά προϊόντα στο οινοποιείο Oenops στην Κοκκινόγεια Δράμας",
+            "src": "/media/oenops-oinopoieio-kokkinogeia-drama-oinognosia.webp",
+            "alt": "Εικονογράφηση: κρασιά της Oenops με ποτήρια και πλατό στο μπαρ γευσιγνωσίας του οινοποιείου στην Κοκκινόγεια Δράμας",
             "caption": "Οινογευσία στην Κοκκινόγεια",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -323,12 +323,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/oinogenesis-oinopoieio-adriani-drama.webp",
-            "alt": "Το κτίριο του οινοποιείου Οινογένεσις στην Αδριανή Δράμας με τα αμπέλια",
-            "caption": "Το αρχοντικό στα αμπέλια",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/oinogenesis-oinopoieio-adriani-drama-ktirio.webp",
+            "alt": "Εικονογράφηση: το πέτρινο κτίριο του οινοποιείου Οινογένεσις στην Αδριανή Δράμας, με το βουνό πίσω του",
+            "caption": "Το κτήμα",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -357,12 +357,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/ktima-nikou-lazaridi-agora-drama-kelari.webp",
-            "alt": "Το κελάρι του Κτήματος Νίκου Λαζαρίδη στην Αγορά Δράμας",
-            "caption": "Το κελάρι",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/ktima-nikou-lazaridi-agora-drama-oinognosia.webp",
+            "alt": "Εικονογράφηση: οινογνωσία στο Château Nico Lazaridi στην Αγορά Δράμας, με ποτήρια και ετικέτες του κτήματος στο τραπέζι",
+            "caption": "Η οινογνωσία",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -390,12 +390,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/ktima-kosta-lazaridi-adriani-drama.webp",
-            "alt": "Βαρέλια και γλυπτά στο Κτήμα Κώστα Λαζαρίδη στην Αδριανή Δράμας",
-            "caption": "Ανάμεσα στα βαρέλια",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/ktima-kosta-lazaridi-adriani-drama-krasia.webp",
+            "alt": "Εικονογράφηση: τα κρασιά του Κτήματος Κώστα Λαζαρίδη σε ξύλινο τραπέζι στο σαλόνι του οινοποιείου στην Αδριανή Δράμας, με πέτρινη σκάλα πίσω",
+            "caption": "Οι ετικέτες",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
