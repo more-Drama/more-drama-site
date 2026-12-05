@@ -390,12 +390,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/ktima-kosta-lazaridi-adriani-drama.webp",
-            "alt": "Βαρέλια και γλυπτά στο Κτήμα Κώστα Λαζαρίδη στην Αδριανή Δράμας",
-            "caption": "Ανάμεσα στα βαρέλια",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/ktima-kosta-lazaridi-adriani-drama-krasia.webp",
+            "alt": "Εικονογράφηση: οι ετικέτες του Κτήματος Κώστα Λαζαρίδη σε ξύλινο τραπέζι στην είσοδο του οινοποιείου στην Αδριανή Δράμας",
+            "caption": "Οι ετικέτες",
+            "width": 1080,
+            "height": 1456,
+            "natural": true
           }
         },
         {
