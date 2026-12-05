@@ -16,6 +16,7 @@ test('all rendered forms preserve named fields and use shared handler',()=>{
    assert.equal($(f).find('[name=terms][required]').length,1,path);
    assert.equal($(f).find('[name=email][required]').length,1,path);
    assert.ok(!$(f).text().includes('δεν αποθηκεύονται'),path);
+   assert.doesNotMatch($(f).find('[name=terms]').closest('label').text(), /τους χρήση|δοκιμαστικής/, path);
   });
  }
  assert.ok(count>=10,`only ${count} forms`);
