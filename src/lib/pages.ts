@@ -476,17 +476,35 @@ export async function preparePage(key: string, story: Story) {
   $('.mast > nav > .findOpen').before('<a class="desk contact-link" href="/preview/partners/">Contact Us</a>');
   $('.mast .mobdrop .findOpen').before('<a href="/preview/partners/">Contact Us</a>');
   if (key === 'partners') {
-    // Until a form backend exists, the form opens the visitor's email app with the message ready.
-    const mailHandler = "f.onsubmit=e=>{e.preventDefault();const lines=[];for(const [k,v] of new FormData(f)){if(typeof v!=='string'||!v||v==='on')continue;const label=(f.elements[k]?.closest('label')?.firstChild?.textContent||k).trim();lines.push(label+': '+v)}location.href='mailto:moredrama.gr@gmail.com?subject='+encodeURIComponent('Συνεργασία με το more Drama')+'&body='+encodeURIComponent(lines.join('\\n'));f.querySelector('output').textContent='Ανοίγει το email σου με το μήνυμα έτοιμο. Πάτα «Αποστολή» για να φτάσει σε εμάς.'}";
-    $('script').each((_, el) => {
-      const code = $(el).html() || '';
-      if (!code.includes("f.onsubmit=e=>{e.preventDefault();f.querySelector('output').textContent='Η δοκιμή ολοκληρώθηκε χωρίς αποστολή.'}")) return;
-      $(el).html(code.replace("f.onsubmit=e=>{e.preventDefault();f.querySelector('output').textContent='Η δοκιμή ολοκληρώθηκε χωρίς αποστολή.'}", mailHandler));
-    });
     $('.partnerContact form').first().after('<p class="partnerMail">Ή γράψε μας απευθείας στο <a href="mailto:moredrama.gr@gmail.com">moredrama.gr@gmail.com</a></p>');
     $('.mast [aria-current="page"]').removeAttr('aria-current');
     $('.mast a[href="/preview/partners/"]').attr('aria-current', 'page');
   }
+  // Preserve the existing layout and map every form control to a stored field.
+  $('form').each((_, el) => {
+    const form = $(el);
+    if (!form.find('input[type="email"]').length) return;
+    form.attr({ 'data-intake': key, method: 'post', action: '/api/forms' });
+    form.find('input[type="email"]').attr('name', 'email');
+    form.find('textarea:not([name])').attr('name', 'message');
+    form.find('select:not([name])').attr('name', 'reason');
+    form.find('[data-company] input:not([name])').attr('name', 'company');
+    form.find('input[type="checkbox"]').each((i, checkbox) => $(checkbox).attr('name', i === 0 ? 'terms' : 'newsletter'));
+    form.find('input:not([type]),input[type="text"]').attr('maxlength', '254');
+    form.find('textarea').attr('maxlength', '6000');
+    form.find('details summary').text('Πώς χρησιμοποιούμε τα στοιχεία σου');
+    form.find('details p').text('Αποθηκεύουμε το email και τα στοιχεία της υποβολής για να διαχειριστούμε το αίτημά σου και να επικοινωνήσουμε μαζί σου. Πρόσβαση έχει η ομάδα του more Drama. Για αίτημα διαγραφής: moredrama.gr@gmail.com. Η επιλογή newsletter καταγράφεται χωριστά και δεν ενεργοποιεί αυτόματα συνδρομή.');
+    form.find('label').each((_, label) => {
+      $(label).contents().each((_, node) => {
+        if (node.type === 'text') node.data = node.data.replace('όρους δοκιμαστικής υποβολής', 'χρήση των στοιχείων μου για τη διαχείριση του αιτήματος').replace('όρους της δοκιμαστικής εγγραφής', 'χρήση του email μου για το αίτημα εγγραφής');
+      });
+    });
+    form.find('small').filter((_, small) => /δοκιμ|μακέτα/i.test($(small).text())).text('Τα στοιχεία αποθηκεύονται ιδιωτικά για τη διαχείριση της υποβολής σου.');
+    if (!form.find('details').length) form.find('button').first().before('<p class="intakeNotice">Αποθηκεύουμε τα στοιχεία σου για να απαντήσουμε στο αίτημά σου. Πρόσβαση έχει η ομάδα του more Drama. Για αίτημα διαγραφής: moredrama.gr@gmail.com.</p>');
+    form.find('output').empty().attr('aria-live', 'polite');
+    form.append('<div data-intake-security></div><noscript>Για αποστολή ενεργοποίησε JavaScript ή γράψε στο moredrama.gr@gmail.com.</noscript>');
+  });
+  if ($('form[data-intake]').length) $('body').append('<script src="/form-intake.js" defer></script>');
   $('.mast .brand').html('<img src="/media/more-drama-logo-white-color.png" width="300" height="50" alt="more Drama" />').attr('aria-label', 'more Drama, αρχική');
   $('head').append('<style>' + refinements + '</style>');
   if (key === 'guides') $('body').append('<script src="/balance-guides.js"></script>');

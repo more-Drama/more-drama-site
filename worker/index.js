@@ -1,3 +1,4 @@
+import { handleForms } from './forms.js';
 // Password gate for the private preview. Fails closed: without PREVIEW_PASSWORD
 // nobody gets in, unless PUBLIC is set to "true" when Vasiliki approves launch.
 const headers = { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' };
@@ -30,6 +31,8 @@ export default {
         });
       }
     }
+    const path = new URL(request.url).pathname;
+    if (path === '/api/forms' || path === '/api/forms/config') return handleForms(request, env);
     return env.ASSETS.fetch(request);
   },
 };

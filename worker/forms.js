@@ -1,0 +1,75 @@
+const allowed = new Set(['email','message','idea','contact','company','phone','location','date','profile','budget','format','subject','reason']);
+const sources = new Set(['home','partners','events','guides','story','worlds','more-people','more-finds','more-lifestyle','more-culture','more-connection']);
+const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+const ready = env => env.FORMS_ENABLED === 'true' && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY;
+export async function handleForms(request, env, fetcher = fetch) {
+  const url = new URL(request.url);
+  if (url.pathname === '/api/forms/config' && request.method === 'GET') {
+    return json({ enabled: Boolean(ready(env)), siteKey: ready(env) ? env.TURNSTILE_SITE_KEY : null });
+  }
+  if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+  if (!ready(env)) return json({ error: 'Η αποστολή δεν είναι διαθέσιμη ακόμη. Δοκίμασε αργότερα.' }, 503);
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'Μη επιτρεπτή προέλευση.' }, 403);
+  if (!request.headers.get('Content-Type')?.startsWith('application/json')) return json({ error: 'Invalid content type' }, 415);
+  let body;
+  try {
+    // Bound streamed bodies too; Content-Length is optional and not trusted.
+    const reader = request.body?.getReader();
+    if (!reader) throw Error();
+    const chunks = []; let size = 0;
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > 24000) { await reader.cancel(); return json({ error: 'Το μήνυμα είναι πολύ μεγάλο.' }, 413); }
+      chunks.push(value);
+    }
+    const bytes = new Uint8Array(size); let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
+    body = JSON.parse(new TextDecoder().decode(bytes));
+  } catch { return json({ error: 'Μη έγκυρα στοιχεία.' }, 400); }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'Μη έγκυρα στοιχεία.' }, 400);
+  const { fields, source, id, token } = body;
+  if (!fields || typeof fields !== 'object' || Array.isArray(fields) || !sources.has(source) ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id || '') ||
+      body.terms !== true || typeof body.newsletter !== 'boolean' || typeof token !== 'string' || token.length > 2048) {
+    return json({ error: 'Έλεγξε τα στοιχεία και τους όρους υποβολής.' }, 400);
+  }
+  const clean = {};
+  for (const [key, value] of Object.entries(fields)) {
+    if (!allowed.has(key) || typeof value !== 'string' || value.length > (['message','idea'].includes(key) ? 6000 : 254)) return json({ error: 'Μη έγκυρο πεδίο.' }, 400);
+    clean[key] = value.trim();
+  }
+  const email = clean.email?.toLowerCase();
+  const newsletterOnly = source === 'events';
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (newsletterOnly ? !body.newsletter : !(clean.message || clean.idea)) ||
+      (source === 'partners' && ['profile','budget','format','contact','location','idea'].some(key => !clean[key]))) {
+    return json({ error: 'Συμπλήρωσε όλα τα απαραίτητα πεδία και έγκυρο email.' }, 400);
+  }
+  try {
+    const verification = await fetcher('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token }), signal: AbortSignal.timeout(10000),
+    });
+    const check = await verification.json();
+    if (!verification.ok || !check.success || check.hostname !== url.hostname || check.action !== 'form_submit') return json({ error: 'Επανάλαβε τον έλεγχο ασφαλείας.' }, 403);
+    const saved = await fetcher(`${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/form_requests?on_conflict=id`, {
+      method: 'POST', headers: {
+        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+        'Content-Type': 'application/json', Prefer: 'resolution=ignore-duplicates,return=minimal',
+      },
+      body: JSON.stringify({ id, source, form_type: newsletterOnly ? 'newsletter' : 'contact', email,
+        fields: clean, terms_version: '2026-12-05', newsletter_requested: body.newsletter,
+        newsletter_status: body.newsletter ? 'pending_confirmation' : 'not_requested' }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!saved.ok) throw Error('storage');
+    return json({ ok: true, reference: id, message: newsletterOnly
+      ? 'Το αίτημα εγγραφής αποθηκεύτηκε. Η συνδρομή δεν έχει ενεργοποιηθεί ακόμη.'
+      : 'Το μήνυμά σου αποθηκεύτηκε. Ευχαριστούμε! Θα επικοινωνήσουμε στο email σου.' });
+  } catch {
+    // Never log submission contents or provider responses containing personal data.
+    return json({ error: 'Δεν επιβεβαιώθηκε η αποθήκευση. Τα στοιχεία σου παραμένουν στη φόρμα· δοκίμασε ξανά.' }, 503);
+  }
+}
