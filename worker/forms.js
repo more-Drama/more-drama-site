@@ -4,11 +4,12 @@ const json = (body, status = 200) => Response.json(body, { status, headers: { 'C
 const ready = env => env.FORMS_ENABLED === 'true' && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY;
 export async function handleForms(request, env, fetcher = fetch) {
   const url = new URL(request.url);
+  const enabled = Boolean(ready(env)) && (!env.FORMS_PREVIEW_HOST || url.hostname === env.FORMS_PREVIEW_HOST);
   if (url.pathname === '/api/forms/config' && request.method === 'GET') {
-    return json({ enabled: Boolean(ready(env)), siteKey: ready(env) ? env.TURNSTILE_SITE_KEY : null });
+    return json({ enabled, siteKey: enabled ? env.TURNSTILE_SITE_KEY : null });
   }
   if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
-  if (!ready(env)) return json({ error: 'Η αποστολή δεν είναι διαθέσιμη ακόμη. Δοκίμασε αργότερα.' }, 503);
+  if (!enabled) return json({ error: 'Η αποστολή δεν είναι διαθέσιμη ακόμη. Δοκίμασε αργότερα.' }, 503);
   if (request.headers.get('Origin') !== url.origin) return json({ error: 'Μη επιτρεπτή προέλευση.' }, 403);
   if (!request.headers.get('Content-Type')?.startsWith('application/json')) return json({ error: 'Invalid content type' }, 415);
   let body;

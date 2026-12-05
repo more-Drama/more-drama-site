@@ -5,7 +5,7 @@ const headers = { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': '
 
 export default {
   async fetch(request, env) {
-    if (env.PUBLIC !== 'true') {
+    if (env.FORMS_PREVIEW_HOST || env.PUBLIC !== 'true') {
       const expected = (env.PREVIEW_PASSWORD || '').trim();
       if (!expected) {
         return new Response(

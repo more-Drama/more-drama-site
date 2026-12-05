@@ -6,6 +6,17 @@ const env = { FORMS_ENABLED:'true', SUPABASE_URL:'https://example.supabase.co', 
 const payload = () => ({ id:crypto.randomUUID(),source:'partners',terms:true,newsletter:false,token:'token',fields:{email:'TEST@example.com',profile:'Ιδιώτης',budget:'150–300€',format:'Εκδήλωση',contact:'Test',location:'Δράμα',idea:'Μια εκδήλωση',date:'2027-03-01',phone:'',company:''} });
 const req = (body, origin='https://more-drama.gr') => new Request('https://more-drama.gr/api/forms',{ method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body) });
 const validToken = () => Response.json({success:true,hostname:'more-drama.gr',action:'form_submit'});
+test('preview requires a password and accepts forms only at the configured hostname', async () => {
+ const preview = {...env, FORMS_PREVIEW_HOST:'preview.example.com', PUBLIC:'true'};
+ const config = new Request('https://preview.example.com/api/forms/config');
+ assert.equal((await worker.fetch(config, preview)).status, 503);
+ assert.equal((await worker.fetch(config, {...preview, PREVIEW_PASSWORD:'example'})).status, 401);
+ const auth = new Request(config, {headers:{Authorization:'Basic '+btoa('more:example')}});
+ assert.equal((await (await worker.fetch(auth, {...preview, PREVIEW_PASSWORD:'example'})).json()).enabled, true);
+ const other = new Request('https://more-drama.gr/api/forms/config');
+ assert.deepEqual(await (await handleForms(other, preview)).json(), {enabled:false,siteKey:null});
+ assert.equal((await handleForms(req(payload()), preview)).status, 503);
+});
 test('stores all form fields privately before reporting success', async()=>{
  let stored; let calls=0;
  const result=await handleForms(req(payload()),env,async(url,options)=>{ calls++;if(calls===1)return validToken();stored=JSON.parse(options.body);assert.equal(options.headers.apikey,'server-secret');return new Response(null,{status:201}); });
