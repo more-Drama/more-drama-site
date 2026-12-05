@@ -22,12 +22,11 @@
   },
   "disclaimer": "Προσχέδιο για εσωτερική προεπισκόπηση. Τα κουτιά δείχνουν πού θα μπουν φωτογραφίες· τα [ΕΠΙΒΕΒΑΙΩΣΗ] θέλουν έλεγχο πριν τη δημοσίευση. Βαθμολογίες και σχόλια από το Google, όπως ήταν στις 2/12/2026.",
   "cover": {
-    "src": "/media/cozy-kafe-drama-xeimonas.webp",
-    "alt": "Φλιτζάνι καφέ που αχνίζει δίπλα σε παράθυρο καφέ στη Δράμα ένα χειμωνιάτικο απόγευμα",
-    "caption": "[ΦΩΤΟ ΕΞΩΦΥΛΛΟΥ] Δική μας λήψη: ζεστό ρόφημα και κρύο τζάμι.",
-    "width": 1600,
-    "height": 1067,
-    "placeholder": true
+    "src": "/media/cozy-kafe-drama-polaroid-exofyllo.webp",
+    "alt": "Εικονογράφηση: επτά polaroid με τα cozy καφέ της Δράμας, Belluga, Bonjour, τARTα, Αρχοντικό, Agathangelu, La Vigne και Nama",
+    "caption": "Τα επτά cozy καφέ της λίστας.",
+    "width": 2400,
+    "height": 1600
   },
   "blocks": [
     {
