@@ -2,8 +2,69 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { load } from 'cheerio';
 import { readdirSync, readFileSync } from 'node:fs';
+import { handleForms } from '../worker/forms.js';
 const htmlFiles = readdirSync('dist', { recursive:true }).filter(p=>p.endsWith('.html'));
 const supported = new Set(['email','message','idea','contact','company','phone','location','date','profile','budget','format','subject','reason','terms','newsletter']);
+const env = {
+ FORMS_ENABLED: 'true', FORMS_PREVIEW_HOST: 'preview.example.com',
+ SUPABASE_URL: 'https://database.example.com', SUPABASE_SERVICE_ROLE_KEY: 'test',
+ TURNSTILE_SECRET_KEY: 'test', TURNSTILE_SITE_KEY: 'test',
+};
+
+// Build requests from the generated controls so new forms and field changes
+// must also pass the server checks. Neither provider is contacted here.
+for (const path of htmlFiles) {
+ const $ = load(readFileSync(`dist/${path}`, 'utf8'));
+ for (const el of $('form[data-intake]')) {
+  const form = $(el);
+  test(`form fields and newsletter choice — ${path}`, async () => {
+   const source = form.attr('data-intake');
+   for (const input of form.find('textarea,input:not([type=radio],[type=checkbox])')) {
+    const value = {email:'test@example.com', date:'2027-03-20', phone:'0000000000'}[$(input).attr('name')];
+    $(input).val(value || 'Δοκιμή');
+   }
+   for (const select of form.find('select')) {
+    const options = $(select).find('option:not([disabled])');
+    options.removeAttr('selected').filter((_, o) => Boolean($(o).val())).first().attr('selected', '');
+   }
+   const fields = Object.fromEntries(form.serializeArray().map(({name,value}) => [name,value]));
+   delete fields.terms;
+   delete fields.newsletter;
+   const opt = form.find('[name=newsletter]');
+   assert.equal(opt.is('[checked]'), false);
+   async function check(fields, newsletter, expected) {
+    let stored;
+    const origin = 'https://' + env.FORMS_PREVIEW_HOST;
+    const request = new Request(origin + '/api/forms', {
+     method: 'POST', headers: {'Content-Type':'application/json', Origin:origin},
+     body: JSON.stringify({id:crypto.randomUUID(), source, fields, newsletter, terms:true, token:'test'})
+    });
+    const response = await handleForms(request, env, async (url, init) => {
+     if (url.endsWith('/siteverify')) return Response.json({success:true, action:'form_submit',hostname:env.FORMS_PREVIEW_HOST});
+     stored = JSON.parse(init.body);
+     return new Response(null, {status:201});
+    });
+    assert.equal(response.status, expected);
+    if (expected !== 200) return assert.equal(stored, undefined);
+    assert.deepEqual(stored.fields, fields);
+    assert.equal(stored.email, fields.email);
+    assert.equal(stored.source, source);
+    assert.equal(stored.newsletter_requested, newsletter);
+    assert.equal(stored.newsletter_status, newsletter ? 'pending_confirmation' : 'not_requested');
+   }
+   await check(fields, false, opt.is('[required]') ? 400 : 200);
+   await check(fields, true, opt.length ? 200 : 400);
+   for (const choice of form.find('input[type=radio],option:not([disabled])')) {
+    const value = $(choice).val();
+    const key = $(choice).closest('[name]').attr('name');
+    if (value) await check({...fields, [key]:value}, opt.is('[required]'), 200);
+   }
+   for (const control of form.find('[required]:not([type=checkbox])')) {
+    await check({...fields, [$(control).attr('name')]:''}, opt.is('[required]'), 400);
+   }
+  });
+ }
+}
 test('all rendered forms preserve named fields and use shared handler',()=>{
  let count=0;
  for(const path of htmlFiles){

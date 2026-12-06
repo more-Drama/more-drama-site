@@ -1,5 +1,13 @@
-const allowed = new Set(['email','message','idea','contact','company','phone','location','date','profile','budget','format','subject','reason']);
-const sources = new Set(['home','partners','events','guides','story','worlds','more-people','more-finds','more-lifestyle','more-culture','more-connection']);
+const topic = { required: ['email','message','subject','reason'] };
+const sources = new Map([
+  ['home', { required: ['email','message'], newsletter: true }],
+  ['partners', { required: ['email','profile','budget','format','contact','location','idea'], optional: ['company','phone','date'] }],
+  ['events', { required: ['email'], newsletter: true }],
+  ['guides', { required: ['email','message','reason'] }],
+  ['worlds', { required: ['email','message','reason'], optional: ['company'], newsletter: true }],
+  ['story', { ...topic, newsletter: true }],
+  ...['more-people','more-finds','more-lifestyle','more-culture','more-connection'].map(name => [name, topic]),
+]);
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 const ready = env => env.FORMS_ENABLED === 'true' && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY;
 export async function handleForms(request, env, fetcher = fetch) {
@@ -36,6 +44,9 @@ export async function handleForms(request, env, fetcher = fetch) {
       body.terms !== true || typeof body.newsletter !== 'boolean' || typeof token !== 'string' || token.length > 2048) {
     return json({ error: 'Έλεγξε τα στοιχεία και τους όρους υποβολής.' }, 400);
   }
+  const schema = sources.get(source);
+  if (body.newsletter && !schema.newsletter) return json({ error: 'Η φόρμα δεν περιλαμβάνει επιλογή newsletter.' }, 400);
+  const allowed = new Set([...schema.required, ...(schema.optional || [])]);
   const clean = {};
   for (const [key, value] of Object.entries(fields)) {
     if (!allowed.has(key) || typeof value !== 'string' || value.length > (['message','idea'].includes(key) ? 6000 : 254)) return json({ error: 'Μη έγκυρο πεδίο.' }, 400);
@@ -43,8 +54,8 @@ export async function handleForms(request, env, fetcher = fetch) {
   }
   const email = clean.email?.toLowerCase();
   const newsletterOnly = source === 'events';
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (newsletterOnly ? !body.newsletter : !(clean.message || clean.idea)) ||
-      (source === 'partners' && ['profile','budget','format','contact','location','idea'].some(key => !clean[key]))) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (newsletterOnly && !body.newsletter) ||
+      schema.required.some(key => !clean[key])) {
     return json({ error: 'Συμπλήρωσε όλα τα απαραίτητα πεδία και έγκυρο email.' }, 400);
   }
   try {
