@@ -6,6 +6,42 @@ const env = { FORMS_ENABLED:'true', SUPABASE_URL:'https://example.supabase.co', 
 const payload = () => ({ id:crypto.randomUUID(),source:'partners',terms:true,newsletter:false,token:'token',fields:{email:'TEST@example.com',profile:'Ιδιώτης',budget:'150–300€',format:'Εκδήλωση',contact:'Test',location:'Δράμα',idea:'Μια εκδήλωση',date:'2027-03-01',phone:'',company:''} });
 const req = (body, origin='https://more-drama.gr') => new Request('https://more-drama.gr/api/forms',{ method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body) });
 const validToken = () => Response.json({success:true,hostname:'more-drama.gr',action:'form_submit'});
+for (const mode of ['insert', 'duplicate', 'mail failure', 'db failure']) {
+ test('Gmail notification after storage — ' + mode, async () => {
+  const p = payload(), mails = [], updates = [];
+  const send = async mail => {
+   mails.push(mail);
+   if (mode === 'mail failure') throw Error();
+  };
+  const result = await handleForms(req(p), {...env, FORM_MAIL:{send}}, async (url, options) => {
+   if (url.endsWith('siteverify')) return validToken();
+   if (options.method === 'PATCH') {
+    updates.push(JSON.parse(options.body).notification_status);
+    return new Response(null, { status:204 });
+   }
+   if (mode === 'db failure') return new Response(null, {status:503});
+   return Response.json(mode === 'duplicate' ? [] : [{id:p.id}]);
+  });
+  assert.equal(result.status, mode === 'db failure' ? 503 : 200);
+  if (['duplicate','db failure'].includes(mode)) {
+   assert.equal(mails.length, 0);
+   assert.equal(updates.length, 0);
+   return;
+  }
+  assert.equal(mails.length, 1);
+  assert.equal(mails[0].to, 'moredrama.gr@gmail.com');
+  assert.equal(mails[0].replyTo, p.fields.email.toLowerCase());
+  assert.equal(mails[0].html, undefined);
+  for (const value of Object.values(p.fields)) assert.ok(mails[0].text.includes(value));
+  assert.deepEqual(updates, [mode === 'mail failure' ? 'failed' : 'sent']);
+ });
+}
+test('rejects delimiters and header injection in reply email', async () => {
+ for (const value of ['a,b@example.com', 'a@example.com\r\ncc:other@example.com']) {
+  const p = payload(); p.fields.email = value;
+  assert.equal((await handleForms(req(p),env,()=>assert.fail())).status, 400);
+ }
+});
 test('preview requires a password and accepts forms only at the configured hostname', async () => {
  const preview = {...env, FORMS_PREVIEW_HOST:'preview.example.com', PUBLIC:'true'};
  const config = new Request('https://preview.example.com/api/forms/config');

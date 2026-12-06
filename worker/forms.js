@@ -1,3 +1,4 @@
+import { notify } from './notifications.js';
 const topic = { required: ['email','message','subject','reason'] };
 const sources = new Map([
   ['home', { required: ['email','message'], newsletter: true }],
@@ -10,7 +11,7 @@ const sources = new Map([
 ]);
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 const ready = env => env.FORMS_ENABLED === 'true' && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY;
-export async function handleForms(request, env, fetcher = fetch) {
+export async function handleForms(request, env, fetcher = fetch, ctx) {
   const url = new URL(request.url);
   const enabled = Boolean(ready(env)) && (!env.FORMS_PREVIEW_HOST || url.hostname === env.FORMS_PREVIEW_HOST);
   if (url.pathname === '/api/forms/config' && request.method === 'GET') {
@@ -39,7 +40,7 @@ export async function handleForms(request, env, fetcher = fetch) {
   } catch { return json({ error: 'Μη έγκυρα στοιχεία.' }, 400); }
   if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'Μη έγκυρα στοιχεία.' }, 400);
   const { fields, source, id, token } = body;
-  if (!fields || typeof fields !== 'object' || Array.isArray(fields) || !sources.has(source) ||
+  if (!fields || typeof fields !== 'object' || Array.isArray(fields) || !sources.has(source) || typeof id !== 'string' ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id || '') ||
       body.terms !== true || typeof body.newsletter !== 'boolean' || typeof token !== 'string' || token.length > 2048) {
     return json({ error: 'Έλεγξε τα στοιχεία και τους όρους υποβολής.' }, 400);
@@ -54,7 +55,7 @@ export async function handleForms(request, env, fetcher = fetch) {
   }
   const email = clean.email?.toLowerCase();
   const newsletterOnly = source === 'events';
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (newsletterOnly && !body.newsletter) ||
+  if (!email || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email) || (newsletterOnly && !body.newsletter) ||
       schema.required.some(key => !clean[key])) {
     return json({ error: 'Συμπλήρωσε όλα τα απαραίτητα πεδία και έγκυρο email.' }, 400);
   }
@@ -65,18 +66,30 @@ export async function handleForms(request, env, fetcher = fetch) {
     });
     const check = await verification.json();
     if (!verification.ok || !check.success || check.hostname !== url.hostname || check.action !== 'form_submit') return json({ error: 'Επανάλαβε τον έλεγχο ασφαλείας.' }, 403);
-    const saved = await fetcher(`${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/form_requests?on_conflict=id`, {
-      method: 'POST', headers: {
-        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-        ...(env.SUPABASE_SERVICE_ROLE_KEY.startsWith('sb_secret_') ? {} : { Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` }),
-        'Content-Type': 'application/json', Prefer: 'resolution=ignore-duplicates,return=minimal',
-      },
-      body: JSON.stringify({ id, source, form_type: newsletterOnly ? 'newsletter' : 'contact', email,
-        fields: clean, terms_version: '2026-12-05', newsletter_requested: body.newsletter,
-        newsletter_status: body.newsletter ? 'pending_confirmation' : 'not_requested' }),
+    const table = `${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/form_requests`;
+    const headers = {
+      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+      ...(env.SUPABASE_SERVICE_ROLE_KEY.startsWith('sb_secret_') ? {} : { Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` }),
+      'Content-Type': 'application/json',
+    };
+    const row = { id: id.toLowerCase(), source, form_type: newsletterOnly ? 'newsletter' : 'contact', email,
+      fields: clean, terms_version: '2026-12-06', newsletter_requested: body.newsletter,
+      newsletter_status: body.newsletter ? 'pending_confirmation' : 'not_requested' };
+    const saved = await fetcher(`${table}?select=id&on_conflict=id`, {
+      method: 'POST', headers: { ...headers, Prefer: 'resolution=ignore-duplicates,return=representation' },
+      body: JSON.stringify(row),
       signal: AbortSignal.timeout(10000),
     });
     if (!saved.ok) throw Error('storage');
+    // A conflict returns no inserted rows. Never send on a duplicate request.
+    if (env.FORM_MAIL) {
+      const inserted = await saved.json();
+      if (inserted[0]?.id === row.id) {
+        const task = notify(env, row, table, headers, fetcher);
+        if (ctx) ctx.waitUntil(task);
+        else await task;
+      }
+    }
     return json({ ok: true, reference: id, message: newsletterOnly
       ? 'Το αίτημα εγγραφής αποθηκεύτηκε. Η συνδρομή δεν έχει ενεργοποιηθεί ακόμη.'
       : 'Το μήνυμά σου αποθηκεύτηκε. Ευχαριστούμε! Θα επικοινωνήσουμε στο email σου.' });

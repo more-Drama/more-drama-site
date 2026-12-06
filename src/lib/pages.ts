@@ -495,7 +495,7 @@ export async function preparePage(key: string, story: Story) {
     form.find('input:not([type]),input[type="text"]').attr('maxlength', '254');
     form.find('textarea').attr('maxlength', '6000');
     form.find('details summary').text('Πώς χρησιμοποιούμε τα στοιχεία σου');
-    form.find('details p').text('Αποθηκεύουμε το email και τα στοιχεία της υποβολής για να διαχειριστούμε το αίτημά σου και να επικοινωνήσουμε μαζί σου. Πρόσβαση έχει η ομάδα του more Drama. Για αίτημα διαγραφής: moredrama.gr@gmail.com. Η επιλογή newsletter καταγράφεται χωριστά και δεν ενεργοποιεί αυτόματα συνδρομή.');
+    form.find('details p').text('Αποθηκεύουμε το email και τα στοιχεία της υποβολής για να διαχειριστούμε το αίτημά σου και να επικοινωνήσουμε μαζί σου. Η υποβολή αποθηκεύεται στο Supabase και κοινοποιείται μέσω Cloudflare στο Gmail της ομάδας του more Drama. Για διαγραφή γράψε στο moredrama.gr@gmail.com. Η επιλογή newsletter καταγράφεται χωριστά και δεν ενεργοποιεί αυτόματα συνδρομή.');
     form.find('label').each((_, label) => {
       $(label).contents().each((_, node) => {
         if (node.type === 'text') node.data = node.data
@@ -504,7 +504,7 @@ export async function preparePage(key: string, story: Story) {
       });
     });
     form.find('small').filter((_, small) => /δοκιμ|μακέτα/i.test($(small).text())).text('Τα στοιχεία αποθηκεύονται ιδιωτικά για τη διαχείριση της υποβολής σου.');
-    if (!form.find('details').length) form.find('button').first().before('<p class="intakeNotice">Αποθηκεύουμε τα στοιχεία σου για να απαντήσουμε στο αίτημά σου. Πρόσβαση έχει η ομάδα του more Drama. Για αίτημα διαγραφής: moredrama.gr@gmail.com.</p>');
+    if (!form.find('details').length) form.find('button').first().before('<p class="intakeNotice">Αποθηκεύουμε τα στοιχεία σου για να απαντήσουμε στο αίτημά σου. Η υποβολή αποθηκεύεται στο Supabase και κοινοποιείται μέσω Cloudflare στο Gmail της ομάδας του more Drama. Για διαγραφή γράψε στο moredrama.gr@gmail.com.</p>');
     form.find('output').empty().attr('aria-live', 'polite');
     form.append('<div data-intake-security></div><noscript>Για αποστολή ενεργοποίησε JavaScript ή γράψε στο moredrama.gr@gmail.com.</noscript>');
   });

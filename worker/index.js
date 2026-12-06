@@ -4,7 +4,7 @@ import { handleForms } from './forms.js';
 const headers = { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     if (env.FORMS_PREVIEW_HOST || env.PUBLIC !== 'true') {
       const expected = (env.PREVIEW_PASSWORD || '').trim();
       if (!expected) {
@@ -32,7 +32,7 @@ export default {
       }
     }
     const path = new URL(request.url).pathname;
-    if (path === '/api/forms' || path === '/api/forms/config') return handleForms(request, env);
+    if (path === '/api/forms' || path === '/api/forms/config') return handleForms(request, env, fetch, ctx);
     return env.ASSETS.fetch(request);
   },
 };
