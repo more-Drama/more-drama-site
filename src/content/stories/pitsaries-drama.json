@@ -193,13 +193,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/makaronaki-italian-spot-drama-kouzina.webp",
-            "alt": "Εικονογράφηση: ανοιχτή κουζίνα και πίτσα στο Makaronaki Italian Spot στη Δράμα",
-            "caption": "[ΦΩΤΟ] Makaronaki. Εικονογράφηση more Drama.",
+            "src": "/media/makaronaki-italian-spot-drama-sef-floges.webp",
+            "alt": "Εικονογράφηση: μάγειρας με μαντίλι στο κεφάλι φλαμπάρει τηγάνι με ψηλές φλόγες στην κουζίνα του Makaronaki Italian Spot στη Δράμα",
+            "caption": "Φωτιά στο τηγάνι",
             "width": 1254,
             "height": 1254,
-            "natural": true,
-            "placeholder": true
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/makaronaki-italian-spot-drama-sala-karo.webp",
+            "alt": "Εικονογράφηση: σερβιτόρα στρώνει τραπέζι με καρό τραπεζομάντιλο και παρέα κουβεντιάζει στη σάλα με τον κόκκινο τοίχο στο Makaronaki Italian Spot στη Δράμα",
+            "caption": "Καρό τραπεζομάντιλα",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
