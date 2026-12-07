@@ -30,12 +30,16 @@ export async function notify(env, row, table, headers, fetcher) {
     ].join('\n'),
   };
   let status = 'failed';
+  let failureCode = 'UNKNOWN';
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       await env.FORM_MAIL.send(message);
       status = 'sent';
       break;
     } catch (err) {
+      // Only record a provider error identifier, never raw errors, addresses or message bodies.
+      failureCode = /^E_[A-Z_]{1,60}$/.test(err?.code) ? err.code :
+        String(err?.message || '').match(/\bE_[A-Z_]{1,60}\b/)?.[0] || (err instanceof TypeError ? 'TYPE_ERROR' : 'UNKNOWN');
       if (attempt || !['E_RATE_LIMIT_EXCEEDED','E_INTERNAL_SERVER_ERROR','E_EMAIL_SENDING_NOT_READY'].includes(err?.code)) break;
       await new Promise(resolve => setTimeout(resolve, 1500));
     }
@@ -43,7 +47,8 @@ export async function notify(env, row, table, headers, fetcher) {
   // 'sent' means accepted by the provider. Failure to notify never undoes storage.
   try {
     const result = await fetcher(`${table}?id=eq.${row.id}&notification_status=eq.pending`, {
-      method: 'PATCH', headers, body: JSON.stringify({notification_status:status}),
+      method: 'PATCH', headers, body: JSON.stringify({notification_status:status,
+        ...(status === 'failed' ? {internal_note:'Email Service · ' + failureCode} : {})}),
       signal: AbortSignal.timeout(8000),
     });
     if (!result.ok) throw Error();
