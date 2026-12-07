@@ -473,12 +473,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-sourotiri-dimotikos-kipos.webp",
-            "alt": "Η ταβέρνα Σουρωτήρι μέσα στον Δημοτικό Κήπο της Δράμας",
-            "caption": "[ΦΩΤΟ] Σουρωτήρι, Δημοτικός Κήπος. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/sourotiri-drama-esoteriko-tourkouaz.webp",
+            "alt": "Εικονογράφηση: παρέα σε τραπέζια με τουρκουάζ καρέκλες κάτω από ένα φωτιστικό-σουρωτήρι στην ταβέρνα Σουρωτήρι της Δράμας",
+            "caption": "Το σουρωτήρι που έδωσε το όνομα",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/sourotiri-drama-garidomakaronada-tsipouro.webp",
+            "alt": "Εικονογράφηση: πιατέλα γαριδομακαρονάδα με τσίπουρο και πατάτες σε τραπέζι στη σκιά, στο Σουρωτήρι της Δράμας",
+            "caption": "Η γαριδομακαρονάδα των κριτικών",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -497,7 +508,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Τηλέφωνο: 2521 038090. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
