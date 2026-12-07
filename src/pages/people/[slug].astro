@@ -1,8 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import Preview from '../../layouts/Preview.astro';
+import { publishedStories } from '../../lib/publication';
 export async function getStaticPaths() {
-  return (await getCollection('stories', entry => entry.data.category === 'people')).map(story => ({
+  return (await publishedStories()).filter(entry => entry.data.category === 'people').map(story => ({
     params: { slug: story.data.slug }, props: { story },
   }));
 }

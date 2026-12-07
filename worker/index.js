@@ -1,15 +1,17 @@
+import { handleForms } from './forms.js';
 // Password gate for the private preview. Fails closed: without PREVIEW_PASSWORD
 // nobody gets in, unless PUBLIC is set to "true" when Vasiliki approves launch.
 const headers = { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' };
-const publicNewsletterPaths = new Set(['/newsletter', '/newsletter/', '/media/more-drama-logo-white-color.png']);
+const publicHost = 'more-drama.gr';
+const publicNewsletterPaths = new Set(['/newsletter', '/newsletter/', '/newsletter.js', '/media/more-drama-logo-white-color.png']);
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.hostname === 'more-drama.gr' && ['GET', 'HEAD'].includes(request.method) && publicNewsletterPaths.has(url.pathname)) {
+    if (url.hostname === publicHost && ['GET', 'HEAD'].includes(request.method) && publicNewsletterPaths.has(url.pathname)) {
       return env.ASSETS.fetch(request);
     }
-    if (env.PUBLIC !== 'true') {
+    if (url.hostname !== publicHost || env.FORMS_PREVIEW_HOST || env.PUBLIC !== 'true') {
       const expected = (env.PREVIEW_PASSWORD || '').trim();
       if (!expected) {
         return new Response(
@@ -35,6 +37,7 @@ export default {
         });
       }
     }
+    if (url.pathname === '/api/forms' || url.pathname === '/api/forms/config') return handleForms(request, env, fetch, ctx);
     return env.ASSETS.fetch(request);
   },
 };

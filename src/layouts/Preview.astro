@@ -3,10 +3,10 @@ import { preparePage } from '../lib/pages';
 import type { CollectionEntry } from 'astro:content';
 interface Props {
   template: string;
-  story: CollectionEntry<'stories'>;
+  story?: CollectionEntry<'stories'>;
 }
 const { template, story } = Astro.props;
-const page = await preparePage(template, story.data);
+const page = await preparePage(template, story?.data);
 ---
 <!doctype html>
 <html lang="el">

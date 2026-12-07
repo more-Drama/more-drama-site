@@ -21,21 +21,7 @@
         <p>Το Flodesk αποθηκεύει το email και τη συγκατάθεσή σου για την αποστολή του newsletter του more Drama. Μπορείς να διαγραφείς από τον σύνδεσμο σε κάθε newsletter. Για διαγραφή των στοιχείων σου γράψε στο <a href="mailto:moredrama.gr@gmail.com">moredrama.gr@gmail.com</a>.</p>
       </details>
     </main>
-    <script is:inline>
-      (() => {
-        const formId = '6b16551b0bc7d6da6b2c39d7';
-        const script = document.createElement('script');
-        script.type = 'module';
-        script.src = 'https://assets.flodesk.com/universal.mjs';
-        script.onerror = () => {
-          document.getElementById('newsletter-unavailable').hidden = false;
-        };
-        window.FlodeskObject = 'fd';
-        window.fd ||= function () { (window.fd.q ||= []).push(arguments); };
-        window.fd('form', { formId, containerEl: `#fd-form-${formId}` });
-        document.head.append(script);
-      })();
-    </script>
+    <script is:inline src="/newsletter.js" defer></script>
   </body>
 </html>
 

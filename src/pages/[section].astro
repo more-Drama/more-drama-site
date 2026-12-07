@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Preview from '../layouts/Preview.astro';
+import { publishedStories, sectionTemplates } from '../lib/publication';
+
+interface Props {
+  template: string;
+  story?: CollectionEntry<'stories'>;
+}
+
+export async function getStaticPaths() {
+  const paths = Object.entries(sectionTemplates).map(([section, template]) => ({
+    params: { section }, props: { template } as Props,
+  }));
+  const reserved = new Set([...Object.keys(sectionTemplates), 'people', 'newsletter']);
+  for (const story of (await publishedStories()).filter(({ data }) => data.category === 'culture' && data.rootUrl)) {
+    const section = story.data.slug;
+    if (reserved.has(section)) throw new Error(`Η διαδρομή /${section}/ χρησιμοποιείται ήδη.`);
+    reserved.add(section);
+    paths.push({ params: { section }, props: { template: 'story', story } });
+  }
+  return paths;
+}
+
+const { template, story } = Astro.props;
+---
+<Preview template={template} story={story} />

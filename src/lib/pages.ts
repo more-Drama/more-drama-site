@@ -1,13 +1,12 @@
 import { load } from 'cheerio';
-import { getCollection, type CollectionEntry } from 'astro:content';
 import refinements from '../styles/preview-refinements.css?raw';
 import imageSizes from '../templates/image-sizes.json';
 import eventsData from '../data/events.json';
 import programData from '../data/oneiroupoli-2026.json';
 import olympiaData from '../data/olympia.json';
+import { publishedStories, sectionTemplates, storyUrl, withFinalSectionPaths, type Story } from './publication';
 
 const templates = import.meta.glob('../templates/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-type Story = CollectionEntry<'stories'>['data'];
 
 type EventItem = { id: string; date: string; time?: string; title: string; place: string; price: string; organizer?: string; desc: string; source?: string; verify?: string; christmas?: boolean; article?: { title: string; href: string } };
 const DOW = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'];
@@ -19,7 +18,7 @@ type ProgramItem = { date: string; time: string; place: string; text: string; ti
 export const PROGRAM_URL = '/culture/programma-oneiroupolis-drama/';
 const program = programData as ProgramItem[];
 const slugTime = (t: string) => t.replace(/[^0-9]/g, '').slice(0, 4);
-const manual = eventsData as EventItem[];
+const manual = (eventsData as EventItem[]).filter(event => event.source && !event.verify?.trim());
 const programEvents: EventItem[] = [];
 for (const date of [...new Set(program.filter(p => !p.parallel).map(p => p.date))]) {
   const day = program.filter(p => p.date === date && !p.parallel);
@@ -45,7 +44,7 @@ function eventParts(e: EventItem) {
   return { day: String(d), month: String(m).padStart(2, '0'), dow, long: `${dow} ${d} ${MONTHS[m - 1]}` };
 }
 const athensToday = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Athens' });
-const eventSearch = allEvents.map(e => JSON.stringify([e.title, `/preview/events/?view=month&anchor=${e.date}#event-${e.id}`])).join(', ');
+const eventSearch = allEvents.map(e => JSON.stringify([e.title, `/events/?view=month&anchor=${e.date}#event-${e.id}`])).join(', ');
 const jsSafe = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 const escape = (text: string) => text.replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
@@ -114,11 +113,11 @@ function agendaRows(view: string): AgendaRow[] {
     for (const e of manual.filter(e => e.christmas)) {
       // Αν η ίδια εκδήλωση υπάρχει ήδη στο επίσημο πρόγραμμα, δεν τη διπλασιάζουμε: απλώς γίνεται link.
       const same = rows.find(r => r.date === e.date && r.time === (e.time || ''));
-      if (same) { same.href = `/preview/event/?id=${e.id}`; same.star = true; if (!same.title) same.title = e.title; continue; }
-      rows.push({ date: e.date, time: e.time || '', title: e.title, place: e.place, text: '', href: `/preview/event/?id=${e.id}`, star: true });
+      if (same) { same.href = `/event/?id=${e.id}`; same.star = true; if (!same.title) same.title = e.title; continue; }
+      rows.push({ date: e.date, time: e.time || '', title: e.title, place: e.place, text: '', href: `/event/?id=${e.id}`, star: true });
     }
   } else {
-    for (const e of manual.filter(e => e.christmas && !program.some(p => p.date === e.date && p.time === e.time))) rows.push({ date: e.date, time: e.time || '', title: e.title, place: e.place, text: e.desc, href: `/preview/event/?id=${e.id}`, parallel: true });
+    for (const e of manual.filter(e => e.christmas && !program.some(p => p.date === e.date && p.time === e.time))) rows.push({ date: e.date, time: e.time || '', title: e.title, place: e.place, text: e.desc, href: `/event/?id=${e.id}`, parallel: true });
   }
   return rows.filter(r => r.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
 }
@@ -129,7 +128,7 @@ function agendaHtml(view: string) {
   const row = (r: AgendaRow) => `<li class="${r.star ? 'star' : ''}${r.parallel ? ' parallel' : ''}"><time>${escape(r.time || '')}</time><div>${r.title ? `<strong>${r.href ? `<a href="${escape(r.href)}">${escape(r.title)}</a>` : escape(r.title)}</strong> ` : ''}${r.text ? `<span>${escape(r.text)}</span>` : ''}<small>${escape(r.place)}${r.parallel ? ' · Παράλληλη εκδήλωση' : ''}</small></div></li>`;
   const list = days.map(d => `<section class="agDay" data-date="${d}"><h3>${dayLabel(d)}</h3><ol>${rows.filter(r => r.date === d).map(row).join('')}</ol></section>`).join('');
   if (view === 'full') return `<div class="agendaFull" data-agenda="full">${list}<p class="agEmpty" hidden>Η Ονειρούπολη ολοκληρώθηκε για φέτος. Τα λέμε τον επόμενο χειμώνα!</p></div>`;
-  return `<div class="agendaNow" data-agenda="now"><div class="agHead"><span class="agBow" aria-hidden="true">✦</span><p class="agKicker">Τώρα στην Ονειρούπολη</p><p class="agRange"></p></div>${list}<p class="agMore"><a href="${PROGRAM_URL}">Όλο το πρόγραμμα της Ονειρούπολης ↗</a> · <a href="/preview/events/">Ατζέντα ↗</a></p></div>`;
+  return `<div class="agendaNow" data-agenda="now"><div class="agHead"><span class="agBow" aria-hidden="true">✦</span><p class="agKicker">Τώρα στην Ονειρούπολη</p><p class="agRange"></p></div>${list}<p class="agMore"><a href="${PROGRAM_URL}">Όλο το πρόγραμμα της Ονειρούπολης ↗</a> · <a href="/events/">Ατζέντα ↗</a></p></div>`;
 }
 const AGENDA_SCRIPT = `<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});const add=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};const fmt=d=>{const[y,m,dd]=d.split('-');return +dd+'/'+(+m)};for(const box of document.querySelectorAll('[data-agenda]')){const days=[...box.querySelectorAll('.agDay')];days.forEach(s=>{if(s.dataset.date<t)s.remove()});const left=[...box.querySelectorAll('.agDay')];if(box.dataset.agenda==='full'){if(!left.length)box.querySelector('.agEmpty').hidden=false;continue}if(!left.length){box.remove();continue}const dow=new Date(t+'T12:00:00Z').getUTCDay();let start=t,end=add(t,(7-dow)%7);if(left[0].dataset.date>end){start=left[0].dataset.date;end=add(start,6)}left.forEach(s=>{if(s.dataset.date>end)s.remove()});box.querySelector('.agRange').textContent=(start===t?'Αυτή την εβδομάδα · ':'Ξεκινά σύντομα · ')+fmt(start)+(end!==start?' – '+fmt(end):'')}})()</script>`;
 // Πρόγραμμα κινηματογράφου Ολύμπια. Το src/data/olympia.json ενημερώνεται αυτόματα από το
@@ -217,25 +216,23 @@ function blocksHtml(story: Story) {
 type World = 'people' | 'finds' | 'lifestyle' | 'culture' | 'connection';
 const WORLD_NAMES: Record<World, string> = { people: 'more People', finds: 'more Finds', lifestyle: 'more Lifestyle', culture: 'more Culture', connection: 'more Connection' };
 const worldOf = (s: Story): World => s.world ?? (s.category === 'people' ? 'people' : 'culture');
-export const storyUrl = (s: Story) => s.category === 'people' ? `/people/${s.slug}/` : s.rootUrl ? `/${s.slug}/` : `/culture/${s.slug}/`;
-async function realStories() {
-  return (await getCollection('stories', entry => !entry.data.demo)).map(entry => entry.data)
+async function sortedStories() {
+  return (await publishedStories()).map(entry => entry.data)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title, 'el'));
 }
 const MOOD_NAMES: Record<string, string> = { kids: 'Με παιδιά', wine: 'Για κρασί', coffee: 'Για καφέ', shops: 'Για ψώνια', rain: 'Με βροχή', free: 'Δωρεάν' };
-// Η φράση στο πάνω μέρος κάθε κόσμου. Μόνο φράσεις από τα δικά μας κείμενα· αν λείπει, η φράση αφαιρείται.
-const WORLD_QUOTES: Partial<Record<World, string>> = {
-  culture: '«Στη Δράμα, οι γιορτές ξεκινούν από το νερό. Με ένα καραβάκι και μια ευχή.»',
-  connection: '«Στη Δράμα έχουμε πολύ δράμα. Ήρθε η ώρα για περισσότερη Δράμα.»',
-};
-const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου ετοιμάζονται. Μέχρι τότε, δες τις ιστορίες στους άλλους κόσμους.';
+const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου ετοιμάζονται.';
 
-export async function preparePage(key: string, story: Story) {
+export async function preparePage(key: string, story?: Story) {
   const html = templates[`../templates/MORE-DRAMA-${key}.html`];
-  const stories = await realStories();
-  const $ = load(html);
-  const isPeople = story.category === 'people';
-  const href = isPeople ? `/people/${story.slug}/` : '/people/vasiliki-idrytria-more-drama/';
+  const stories = await sortedStories();
+  const people = stories.filter(entry => entry.category === 'people');
+  const featureStory = people.find(entry => entry.slug === 'vasiliki-idrytria-more-drama') ?? people[0];
+  const storyPaths = new Set(stories.map(storyUrl));
+  const $ = load(withFinalSectionPaths(html));
+  const isPeople = story?.category === 'people';
+  const peopleStory = isPeople ? story : featureStory;
+  const peopleLink = peopleStory ? storyUrl(peopleStory) : '/people/';
   if (key === 'guides') {
     $('.gmheading h2').text('Τι να κάνεις στη Δράμα;');
     $('.clear44').removeAttr('hidden').text('Κάνε κλικ εδώ για να δεις όλες τις επιλογές της πόλης')
@@ -257,25 +254,27 @@ export async function preparePage(key: string, story: Story) {
     }
     const upcoming = allEvents.filter(e => e.date >= athensToday()).slice(0, 4)
       .map(e => { const p = eventParts(e); return [e.date, `${p.day.padStart(2, '0')}/${p.month}`, e.title]; });
-    $('#guides43 .gindex > .gwrap').append(`<section class="guideAgenda" aria-labelledby="guideAgendaTitle"><div class="guideAgendaHead"><h2 id="guideAgendaTitle"><em>more</em> Events</h2><a href="/preview/events/">Δες την ατζέντα ↗</a></div><ol>${upcoming.map(([date, label, title]) => `<li><time datetime="${date}">${label}</time><span>${escape(title)}</span></li>`).join('')}</ol></section>`);
+    $('#guides43 .gindex > .gwrap').append(`<section class="guideAgenda" aria-labelledby="guideAgendaTitle"><div class="guideAgendaHead"><h2 id="guideAgendaTitle"><em>more</em> Events</h2><a href="/events/">Δες την ατζέντα ↗</a></div><ol>${upcoming.map(([date, label, title]) => `<li><time datetime="${date}">${label}</time><span>${escape(title)}</span></li>`).join('')}</ol></section>`);
   }
   if (key === 'worlds') {
     const destinations: Record<string, string> = {
-      people: '/people/', finds: '/preview/more-finds/',
-      lifestyle: '/preview/more-lifestyle/', culture: '/preview/more-culture/',
-      connection: '/preview/more-connection/',
+      people: '/people/', finds: '/finds/',
+      lifestyle: '/lifestyle/', culture: '/culture/',
+      connection: '/connection/',
     };
     $('#worldIssue .overview > nav a').each((_, el) => {
       const destination = destinations[($(el).attr('href') || '').slice(1)];
       if (destination) $(el).attr('href', destination);
     });
-    if (isPeople) {
-      const feature = $('#people');
-      feature.find('img').first().replaceWith(imageHtml(story.cover));
-      feature.find('h2').first().text(story.title);
+    const feature = $('#people');
+    if (featureStory) {
+      feature.find('img').first().replaceWith(imageHtml(featureStory.cover));
+      feature.find('h2').first().text(featureStory.title);
       feature.find('.copy > p').remove();
-      feature.find('.copy h2').after(`<p>${escape(story.cardIntro)}</p>`);
-      feature.find('a.read').attr('aria-label', `Διάβασε περισσότερα: ${story.title}`);
+      feature.find('.copy h2').after(`<p>${escape(featureStory.cardIntro)}</p>`);
+      feature.find('a.read').attr({ href: storyUrl(featureStory), 'aria-label': `Διάβασε περισσότερα: ${featureStory.title}` });
+    } else {
+      feature.remove();
     }
     // Τα θέματα κάτω από το «more people»: μόνο πραγματικά άρθρα, μοιρασμένα σε τρεις στήλες.
     const pieces = stories.filter(s => worldOf(s) !== 'people');
@@ -289,14 +288,8 @@ export async function preparePage(key: string, story: Story) {
     const columns: string[][] = [[], [], []];
     pieces.forEach((s, i) => columns[i % 3].push(piece(s)));
     $('.magGrid').html(columns.map(c => `<div class="newsColumn">${c.join('')}</div>`).join(''));
-    // Ο παλιός «αναγνώστης» της μακέτας μένει κενός: τα θέματα ανοίγουν πλέον στις κανονικές τους σελίδες.
-    $('#worldIssue .reading small').text('');
-    $('script').each((_, el) => {
-      const code = $(el).html() || '';
-      if (!code.includes("const root=document.getElementById('worldIssue')")) return;
-      $(el).html(code.replace(/texts=\[[\s\S]*?\],pref=/, 'texts=[],pref=').replace(/texts\.push\([\s\S]*?\);let current/, 'let current'));
-    });
-    $('#worldIssue p.credit').text('Ιδιωτική μακέτα · Ορεινό εξώφυλλο: AI.');
+    $('#worldIssue .reading').remove();
+    $('#worldIssue p.credit').text('Ορεινό εξώφυλλο: AI.');
     $('#issuePitch').wrap('<details class="worldContact"></details>');
     $('.worldContact').prepend('<summary>Επικοινώνησε μαζί μας ↗</summary>');
   }
@@ -306,7 +299,7 @@ export async function preparePage(key: string, story: Story) {
     const code = $(el).html() || '';
     if (!code.includes('for(const [label,href] of [')) return;
     $(el).html(code
-      .replace(/\["[^"]*", "\/preview\/events\/\?view=month#event-\d+"\], /g, '')
+      .replace(/\["[^"]*", "\/events\/\?view=month#event-\d+"\], /g, '')
       .replace('for(const [label,href] of [', `for(const [label,href] of [${storySearch ? storySearch + ', ' : ''}${eventSearch ? eventSearch + ', ' : ''}`));
   });
   if (key === 'events') {
@@ -315,7 +308,7 @@ export async function preparePage(key: string, story: Story) {
     pane.append(allEvents.map(e => {
       const p = eventParts(e);
       const meta = [e.time, e.place].filter(Boolean).join(' · ');
-      return `<details class="event" id="event-${escape(e.id)}" data-date="${e.date}"><summary><time datetime="${e.date}"><b>${p.day}</b><i>/${p.month}</i><small>${p.dow}</small></time><span><strong>${escape(e.title)}</strong><small>${escape(meta)}</small></span></summary><p>${escape(e.desc)}</p><p><a class="eventLink" data-event="${escape(e.id)}" href="/preview/event/?id=${escape(e.id)}">Δες την εκδήλωση ↗</a>${e.article ? ` · <a class="eventStory" href="${escape(e.article.href)}">Διάβασε την ιστορία: ${escape(e.article.title)} ↗</a>` : ''}</p></details>`;
+      return `<details class="event" id="event-${escape(e.id)}" data-date="${e.date}"><summary><time datetime="${e.date}"><b>${p.day}</b><i>/${p.month}</i><small>${p.dow}</small></time><span><strong>${escape(e.title)}</strong><small>${escape(meta)}</small></span></summary><p>${escape(e.desc)}</p><p><a class="eventLink" data-event="${escape(e.id)}" href="/event/?id=${escape(e.id)}">Δες την εκδήλωση ↗</a>${e.article && storyPaths.has(e.article.href) ? ` · <a class="eventStory" href="${escape(e.article.href)}">Διάβασε την ιστορία: ${escape(e.article.title)} ↗</a>` : ''}</p></details>`;
     }).join(''));
     $('script').each((_, el) => {
       const code = $(el).html() || '';
@@ -328,7 +321,7 @@ export async function preparePage(key: string, story: Story) {
   if (key === 'event') {
     const map = Object.fromEntries(allEvents.map(e => {
       const p = eventParts(e);
-      return [e.id, { id: e.id, day: p.day, date: e.date, dow: p.dow, long: p.long, title: e.title, hour: e.time || 'Υπό επιβεβαίωση', place: e.place, price: e.price, desc: e.desc, organizer: e.organizer || '', article: e.article || null }];
+      return [e.id, { id: e.id, day: p.day, date: e.date, dow: p.dow, long: p.long, title: e.title, hour: e.time || 'Υπό επιβεβαίωση', place: e.place, price: e.price, desc: e.desc, organizer: e.organizer || '', article: e.article && storyPaths.has(e.article.href) ? e.article : null }];
     }));
     $('.detailMeta').text('');
     $('.intro').first().after('<p class="eventStory" hidden><a href="#"></a></p>');
@@ -344,17 +337,17 @@ export async function preparePage(key: string, story: Story) {
         .replace("document.querySelector('.intro').textContent=e.desc", "document.querySelector('.intro').textContent=e.desc;document.querySelector('.detailMeta').textContent=e.organizer?'Διοργάνωση: '+e.organizer:'';const st=document.querySelector('.eventStory');if(st&&e.article){st.hidden=false;const a=st.querySelector('a');a.href=e.article.href;a.textContent='Διάβασε την ιστορία: '+e.article.title+' ↗'}"));
     });
   }
-  $('a[href="/people/i-poli-sta-cheria-tis/"]').attr('href', href);
+  $('a[href="/people/i-poli-sta-cheria-tis/"]').attr('href', peopleLink);
   let title = $('title').text();
   let description = 'Άνθρωποι, ιστορίες και διαδρομές στη Δράμα από το more Drama.';
-  if (key === 'story') {
+  if (key === 'story' && story) {
     $('.journal').addClass(isPeople ? 'peopleStory' : 'cultureStory').attr('data-journal', story.category);
     // Σειρά του more People (π.χ. NO DRAMA) δίπλα στον κόσμο.
     const series = isPeople && story.kicker && !/^more people$/i.test(story.kicker) ? ` · ${escape(story.kicker)}` : '';
     $('.coverInner > small').html((isPeople ? '<em>more</em> People' : '<em>more</em> Culture') + series);
     if (!isPeople) {
       $('.storyPitch').remove();
-      $('.discoverMore').attr('href', '/preview/more-culture/');
+      $('.discoverMore').attr('href', '/culture/');
       $('.discoverMore small').html('<em>more</em> Culture');
       $('.discoverMore strong').text('Ανακάλυψε κι άλλες ιστορίες της πόλης ↗');
     }
@@ -395,24 +388,25 @@ export async function preparePage(key: string, story: Story) {
       split.remove();
       $('.topics .findsGrid').replaceWith(`<p class="worldSoon">${COMING_SOON}</p>`);
     }
-    const quote = WORLD_QUOTES[worldPage];
-    if (quote) $('.pull37 blockquote').text(quote); else $('.pull37').remove();
+    $('.pull37').remove();
   }
   if (key === 'more-people') {
     description = 'Γνώρισε τους ανθρώπους της Δράμας μέσα από συνεντεύξεις, πορτρέτα και ιστορίες του more People.';
-    const people = (await getCollection('stories', entry => entry.data.category === 'people' && !entry.data.demo))
-      .map(entry => entry.data)
-      .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-    const lead = people.find(p => p.slug === story.slug) || people[0] || story;
-    $('.splitcopy small').text(`Στο προσκήνιο · ${lead.kicker || 'more People'}`);
-    $('.splitcopy h2').text(lead.title);
-    $('.splitcopy p').text(lead.cardIntro);
-    $('.split36 .readStory').attr('href', `/people/${lead.slug}/`);
-    $('.split36 figure > img').replaceWith(imageHtml(lead.cover));
     const card = (s: Story) => `<figure class="panel36"><a class="findThumb" href="/people/${s.slug}/" aria-label="${escape(s.title)}">${imageHtml(s.cover)}</a><figcaption><small>${escape(s.kicker || 'more People')}</small><h3><a href="/people/${s.slug}/">${escape(s.title)} ↗</a></h3><p>${escape(s.cardIntro)}</p></figcaption></figure>`;
-    $('.topics .spread').replaceWith(`<div class="cultureGrid">${people.map(card).join('')}</div>`);
+    if (featureStory) {
+      $('.splitcopy small').text(`Στο προσκήνιο · ${featureStory.kicker || 'more People'}`);
+      $('.splitcopy h2').text(featureStory.title);
+      $('.splitcopy p').text(featureStory.cardIntro);
+      $('.split36 .readStory').attr('href', storyUrl(featureStory));
+      $('.split36 figure > img').replaceWith(imageHtml(featureStory.cover));
+      $('.topics .spread').replaceWith(`<div class="cultureGrid">${people.map(card).join('')}</div>`);
+    } else {
+      $('.split36, .peopleEd .pull37').remove();
+      $('.topics .spread').replaceWith('<p class="worldSoon">Οι ιστορίες του more People ετοιμάζονται.</p>');
+    }
   }
   if (key === 'home') {
+    title = 'more Drama | Ιστορίες και εκδηλώσεις στη Δράμα';
     $('.hero .cta').text('Αυτό το Σαββατοκύριακο ↓');
     // «Νέες περιπλανήσεις»: τρία πραγματικά άρθρα, πρώτα όσα έχουν ήδη φωτογραφία.
     const others = stories.filter(s => worldOf(s) !== 'people');
@@ -428,7 +422,7 @@ export async function preparePage(key: string, story: Story) {
     // «more to Explore»: όλα τα πραγματικά άρθρα, ως κανονικοί σύνδεσμοι.
     $('#latest-blog .rail').html(stories.map(s => `<li><a class="readCard" href="${storyUrl(s)}"><span class="picture">${imageHtml(s.cover)}</span><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])} · ${escape(s.displayDate)}</small><strong>${escape(s.title)}</strong></a></li>`).join(''));
     $('#reader .storyText').remove();
-    $('footer').first().html('<a href="/preview/partners/">Συνεργασίες</a> · Ιδιωτική μακέτα · Τα φωτογραφικά κοντινά των διαθέσεων δημιουργήθηκαν με AI. Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Agia_Varvara_Park_and_Saint_Barbara_Church_in_Drama.jpg">Мико / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Περικοπή και σκίαση.');
+    $('footer').first().html('<a href="/contact/">Συνεργασίες</a> · Τα φωτογραφικά κοντινά των διαθέσεων δημιουργήθηκαν με AI. Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Agia_Varvara_Park_and_Saint_Barbara_Church_in_Drama.jpg">Мико / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Περικοπή και σκίαση.');
     $('body').append('<script src="/wanderings-type.js"></script><script src="/home-type.js"></script>');
     const tip = $('#community form.tip');
     tip.children('label:not(.checkrow), textarea, input').wrapAll('<div class="tipFields"></div>');
@@ -439,7 +433,7 @@ export async function preparePage(key: string, story: Story) {
     $('#mood-list .mood').each((i, el) => {
       const item = $(el);
       const label = item.clone().children().remove().end().text().trim();
-      item.replaceWith(`<a class="mood" href="/preview/guides/#${moods[i]}">${item.children('span').toString()}<b class="moodLabel">${escape(label)} ↗</b></a>`);
+      item.replaceWith(`<a class="mood" href="/guides/#${moods[i]}">${item.children('span').toString()}<b class="moodLabel">${escape(label)} ↗</b></a>`);
     });
     $('script').each((_, el) => {
       const code = $(el).html() || '';
@@ -449,13 +443,16 @@ export async function preparePage(key: string, story: Story) {
     $('#stories > .wrap > h2 > a').attr('aria-label', 'more People, more Stories.');
     $('#stories > .wrap > h2 em').text('People, more Stories.');
     description = 'Το more Drama συγκεντρώνει ιστορίες ανθρώπων, οδηγούς πόλης και εκδηλώσεις στη Δράμα.';
-    $('#stories .feature h3').text(story.title);
-    $('#stories .feature p').text(story.cardIntro);
-    $('#stories .feature small').text(story.displayDate);
-    $('#stories .portrait > figcaption').text(story.cover.caption || story.kicker || '');
-    // The MORE People feature uses a CSS photograph.
-    $('head').append(`<style>.picture.artisan{background-image:url("${escape(story.cover.src)}")!important}</style>`);
-    $('.picture.artisan[role="img"]').attr('aria-label', story.cover.alt);
+    if (featureStory) {
+      $('#stories .feature h3').text(featureStory.title);
+      $('#stories .feature p').text(featureStory.cardIntro);
+      $('#stories .feature small').text(featureStory.displayDate);
+      $('#stories .portrait > figcaption').text(featureStory.cover.caption || featureStory.kicker || '');
+      $('head').append(`<style>.picture.artisan{background-image:url("${escape(featureStory.cover.src)}")!important}</style>`);
+      $('.picture.artisan[role="img"]').attr('aria-label', featureStory.cover.alt);
+    } else {
+      $('#stories .spread').replaceWith('<p>Οι ιστορίες του more People ετοιμάζονται.</p>');
+    }
   }
   $('img').each((_, el) => {
     const img = $(el);
@@ -465,30 +462,55 @@ export async function preparePage(key: string, story: Story) {
   });
   // Keep the approved navigation identical across the three migrated entry points.
   if (['home', 'story', 'more-people'].includes(key)) {
-    const shared = load(templates['../templates/MORE-DRAMA-more-people.html']);
+    const shared = load(withFinalSectionPaths(templates['../templates/MORE-DRAMA-more-people.html']));
     $('header').first().replaceWith(shared('header').first().toString());
   }
   $('.mast .deskdrop').each((_, el) => {
     const dropdown = $(el);
-    dropdown.before('<a class="desk worlds-link" href="/preview/worlds/">5 κόσμοι</a>');
+    dropdown.before('<a class="desk worlds-link" href="/worlds/">5 κόσμοι</a>');
     dropdown.children('summary').text('⌄').attr('aria-label', 'Άνοιγμα των πέντε κόσμων');
   });
-  $('.mast a[href="/preview/events/"]').text('Events');
-  $('.mast .fly a[href="/preview/worlds/"]').text('5 κόσμοι');
-  $('.mast > nav > .findOpen').before('<a class="desk contact-link" href="/preview/partners/">Contact Us</a>');
-  $('.mast .mobdrop .findOpen').before('<a href="/preview/partners/">Contact Us</a>');
+  $('.mast a[href="/events/"]').text('Events');
+  $('.mast .fly a[href="/worlds/"]').text('5 κόσμοι');
+  $('.mast > nav > .findOpen').before('<a class="desk contact-link" href="/contact/">Contact Us</a>');
+  $('.mast .mobdrop .findOpen').before('<a href="/contact/">Contact Us</a>');
   if (key === 'partners') {
-    // Until a form backend exists, the form opens the visitor's email app with the message ready.
-    const mailHandler = "f.onsubmit=e=>{e.preventDefault();const lines=[];for(const [k,v] of new FormData(f)){if(typeof v!=='string'||!v||v==='on')continue;const label=(f.elements[k]?.closest('label')?.firstChild?.textContent||k).trim();lines.push(label+': '+v)}location.href='mailto:moredrama.gr@gmail.com?subject='+encodeURIComponent('Συνεργασία με το more Drama')+'&body='+encodeURIComponent(lines.join('\\n'));f.querySelector('output').textContent='Ανοίγει το email σου με το μήνυμα έτοιμο. Πάτα «Αποστολή» για να φτάσει σε εμάς.'}";
-    $('script').each((_, el) => {
-      const code = $(el).html() || '';
-      if (!code.includes("f.onsubmit=e=>{e.preventDefault();f.querySelector('output').textContent='Η δοκιμή ολοκληρώθηκε χωρίς αποστολή.'}")) return;
-      $(el).html(code.replace("f.onsubmit=e=>{e.preventDefault();f.querySelector('output').textContent='Η δοκιμή ολοκληρώθηκε χωρίς αποστολή.'}", mailHandler));
-    });
     $('.partnerContact form').first().after('<p class="partnerMail">Ή γράψε μας απευθείας στο <a href="mailto:moredrama.gr@gmail.com">moredrama.gr@gmail.com</a></p>');
     $('.mast [aria-current="page"]').removeAttr('aria-current');
-    $('.mast a[href="/preview/partners/"]').attr('aria-current', 'page');
+    $('.mast a[href="/contact/"]').attr('aria-current', 'page');
   }
+  // Preserve the existing layout and map every form control to a stored field.
+  $('form').each((_, el) => {
+    const form = $(el);
+    if (!form.find('input[type="email"]').length) return;
+    form.attr({ 'data-intake': key, method: 'post', action: '/api/forms' });
+    form.find('input[type="email"]').attr('name', 'email');
+    form.find('textarea:not([name])').attr('name', 'message');
+    form.find('select:not([name])').attr('name', 'reason');
+    form.find('[data-company] input:not([name])').attr('name', 'company');
+    form.find('input[type="checkbox"]').first().attr('name', 'terms');
+    const newsletterChoice = form.find('input[type="checkbox"]').slice(1);
+    if (newsletterChoice.length) {
+      newsletterChoice.closest('label').remove();
+      form.after('<p><a href="/newsletter/">Εγγραφή στο newsletter του more Drama</a></p>');
+    }
+    form.find('input:not([type]),input[type="text"]').attr('maxlength', '254');
+    form.find('textarea').attr('maxlength', '6000');
+    form.find('details summary').text('Πώς χρησιμοποιούμε τα στοιχεία σου');
+    form.find('details p').text('Αποθηκεύουμε το email και τα στοιχεία της υποβολής για να διαχειριστούμε το αίτημά σου και να επικοινωνήσουμε μαζί σου. Η υποβολή αποθηκεύεται στο Supabase και κοινοποιείται μέσω Cloudflare στο Gmail της ομάδας του more Drama. Για διαγραφή γράψε στο moredrama.gr@gmail.com.');
+    form.find('label').each((_, label) => {
+      $(label).contents().each((_, node) => {
+        if (node.type === 'text') node.data = node.data
+          .replace('τους όρους δοκιμαστικής υποβολής', 'τη χρήση των στοιχείων μου για τη διαχείριση του αιτήματός μου')
+          .replace('τους όρους της δοκιμαστικής εγγραφής', 'τη χρήση του email μου για το αίτημα εγγραφής');
+      });
+    });
+    form.find('small').filter((_, small) => /δοκιμ|μακέτα/i.test($(small).text())).text('Τα στοιχεία αποθηκεύονται ιδιωτικά για τη διαχείριση της υποβολής σου.');
+    if (!form.find('details').length) form.find('button').first().before('<p class="intakeNotice">Αποθηκεύουμε τα στοιχεία σου για να απαντήσουμε στο αίτημά σου. Η υποβολή αποθηκεύεται στο Supabase και κοινοποιείται μέσω Cloudflare στο Gmail της ομάδας του more Drama. Για διαγραφή γράψε στο moredrama.gr@gmail.com.</p>');
+    form.find('output').empty().attr('aria-live', 'polite');
+    form.append('<div data-intake-security></div><noscript>Για αποστολή ενεργοποίησε JavaScript ή γράψε στο moredrama.gr@gmail.com.</noscript>');
+  });
+  if ($('form[data-intake]').length) $('body').append('<script src="/form-intake.js" defer></script>');
   $('.mast .brand').html('<img src="/media/more-drama-logo-white-color.png" width="300" height="50" alt="more Drama" />').attr('aria-label', 'more Drama, αρχική');
   $('head').append('<style>' + refinements + '</style>');
   if (key === 'guides') $('body').append('<script src="/balance-guides.js"></script>');
@@ -500,8 +522,19 @@ export async function preparePage(key: string, story: Story) {
   });
   $('script').each((_, el) => {
     const code = $(el).html() || '';
-    if (code.includes('/people/i-poli-sta-cheria-tis/')) $(el).html(code.replaceAll('/people/i-poli-sta-cheria-tis/', isPeople ? `/people/${story.slug}/` : '/people/vasiliki-idrytria-more-drama/'));
+    if (code.includes('/people/i-poli-sta-cheria-tis/')) $(el).html(code.replaceAll('/people/i-poli-sta-cheria-tis/', peopleLink));
   });
+  const sitePaths = new Set(['/', '/people/', '/newsletter/', ...Object.keys(sectionTemplates).map(slug => `/${slug}/`), ...storyPaths]);
+  $('a[href^="/"], a[href^="https://more-drama.gr/"]').each((_, el) => {
+    const link = $(el);
+    const href = link.attr('href')!;
+    if (href.startsWith('//')) return;
+    const target = new URL(href, 'https://more-drama.gr');
+    if (/^\/(media|fonts)\//.test(target.pathname)) return;
+    const path = target.pathname.endsWith('/') ? target.pathname : `${target.pathname}/`;
+    if (!sitePaths.has(path)) link.replaceWith(link.contents());
+  });
+  $('footer').first().append(' · <a href="/newsletter/">Newsletter</a>');
   const styles = $('style').map((_, el) => $(el).html()).get().join('\n');
   $('style,title,meta,link[rel="canonical"]').remove();
   return { title, description, styles, body: $('body').html() || '' };

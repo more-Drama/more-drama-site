@@ -4,6 +4,18 @@
   "name": "more-drama",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-19",
+  "previews": {
+    "send_email": [{
+      "name": "FORM_MAIL",
+      "destination_address": "moredrama.gr@gmail.com",
+      "allowed_sender_addresses": ["forms@notify.more-drama.gr"]
+    }],
+    "vars": {
+      "SUPABASE_URL": "https://qgjvdxgcgvlkuwgjlack.supabase.co",
+      "FORMS_PREVIEW_HOST": "codex-launch-preparation-more-drama.moredrama-gr.workers.dev",
+      "FORMS_ENABLED": "true"
+    }
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
