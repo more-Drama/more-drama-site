@@ -23,8 +23,8 @@
   "disclaimer": "Προσχέδιο για εσωτερική προεπισκόπηση. Τα κουτιά δείχνουν πού θα μπουν φωτογραφίες· τα [ΕΠΙΒΕΒΑΙΩΣΗ] θέλουν έλεγχο πριν τη δημοσίευση. Βαθμολογίες και σχόλια από το Google, όπως ήταν στις 2/12/2026.",
   "cover": {
     "src": "/media/cozy-kafe-drama-polaroid-trapezi.webp",
-    "alt": "Εικονογράφηση: επτά polaroid με τα cozy καφέ της Δράμας πάνω σε ξύλινο τραπέζι: Belluga, Bonjour, τARTα, Αρχοντικό, Agathangelu, La Vigne και Nama",
-    "caption": "Τα cozy καφέ της λίστας.",
+    "alt": "Εικονογράφηση: οκτώ polaroid με τα cozy καφέ της Δράμας πάνω σε ξύλινο τραπέζι: Belluga, Bonjour, τARTα, Αρχοντικό, Agathangelu, La Vigne, Γλυκό Καφέ και Nama",
+    "caption": "Τα οκτώ cozy καφέ της λίστας.",
     "width": 2400,
     "height": 1600
   },
@@ -352,22 +352,22 @@
           "type": "image",
           "image": {
             "src": "/media/glyko-kafe-drama-esoteriko.webp",
-            "alt": "Εικονογράφηση: το ζεστό εσωτερικό του Γλυκό Καφέ στη Δράμα",
+            "alt": "Εικονογράφηση: ζευγάρι πίνει καφέ μπροστά στον πράσινο τοίχο, δίπλα στο μπαρ του Γλυκό Καφέ στη Δράμα",
             "caption": "Μέσα",
             "width": 1254,
             "height": 1254,
-            "placeholder": true
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
             "src": "/media/glyko-kafe-drama-ellinikos-chovoli.webp",
-            "alt": "Εικονογράφηση: ελληνικός καφές στη χόβολη και γλυκό στο Γλυκό Καφέ στη Δράμα",
-            "caption": "Ελληνικός στη χόβολη",
+            "alt": "Εικονογράφηση: ελληνικός καφές σε σκαλιστό χάλκινο φλιτζάνι με μπρίκι και λουκούμι στο Γλυκό Καφέ στη Δράμα",
+            "caption": "Ελληνικός με λουκούμι",
             "width": 1254,
             "height": 1254,
-            "placeholder": true
+            "natural": true
           }
         },
         {
