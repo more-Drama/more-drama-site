@@ -341,12 +341,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-maintanos-mezedes.webp",
-            "alt": "Μεζέδες στο τραπέζι του Μαϊντανού κοντά στις πηγές της Αγίας Βαρβάρας στη Δράμα",
-            "caption": "[ΦΩΤΟ] Μαϊντανός. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/maintanos-drama-prasinos-toixos-parea.webp",
+            "alt": "Εικονογράφηση: παρέα σε στρογγυλά τραπεζάκια μπροστά σε πράσινο τοίχο με διακοσμητικά πιάτα και κατσαρολάκια στον Μαϊντανό στη Δράμα",
+            "caption": "Ο πράσινος τοίχος με τα πιάτα",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/maintanos-drama-sardeles-tigani.webp",
+            "alt": "Εικονογράφηση: ψητές σαρδέλες με φρέσκο κρεμμυδάκι και αλοιφή σε μαύρο τηγάνι σερβιρίσματος στον Μαϊντανό στη Δράμα",
+            "caption": "Σαρδέλες στο τηγάνι",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -365,7 +376,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Τηλέφωνο: 2521 102240. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
