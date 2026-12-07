@@ -491,12 +491,16 @@ export async function preparePage(key: string, story: Story) {
     form.find('textarea:not([name])').attr('name', 'message');
     form.find('select:not([name])').attr('name', 'reason');
     form.find('[data-company] input:not([name])').attr('name', 'company');
-    form.find('input[type="checkbox"]').each((i, checkbox) => $(checkbox).attr('name', i === 0 ? 'terms' : 'newsletter'));
-    const offersNewsletter = form.find('input[name="newsletter"]').length > 0;
+    form.find('input[type="checkbox"]').first().attr('name', 'terms');
+    const newsletterChoice = form.find('input[type="checkbox"]').slice(1);
+    if (newsletterChoice.length) {
+      newsletterChoice.closest('label').remove();
+      form.after('<p><a href="/preview/events/#newsletter">Εγγραφή στο newsletter του more Drama</a></p>');
+    }
     form.find('input:not([type]),input[type="text"]').attr('maxlength', '254');
     form.find('textarea').attr('maxlength', '6000');
     form.find('details summary').text('Πώς χρησιμοποιούμε τα στοιχεία σου');
-    form.find('details p').text('Αποθηκεύουμε το email και τα στοιχεία της υποβολής για να διαχειριστούμε το αίτημά σου και να επικοινωνήσουμε μαζί σου. Η υποβολή αποθηκεύεται στο Supabase και κοινοποιείται μέσω Cloudflare στο Gmail της ομάδας του more Drama. Για διαγραφή γράψε στο moredrama.gr@gmail.com. Η επιλογή newsletter καταγράφεται χωριστά και δεν ενεργοποιεί αυτόματα συνδρομή.');
+    form.find('details p').text('Αποθηκεύουμε το email και τα στοιχεία της υποβολής για να διαχειριστούμε το αίτημά σου και να επικοινωνήσουμε μαζί σου. Η υποβολή αποθηκεύεται στο Supabase και κοινοποιείται μέσω Cloudflare στο Gmail της ομάδας του more Drama. Για διαγραφή γράψε στο moredrama.gr@gmail.com.');
     form.find('label').each((_, label) => {
       $(label).contents().each((_, node) => {
         if (node.type === 'text') node.data = node.data
@@ -508,14 +512,6 @@ export async function preparePage(key: string, story: Story) {
     if (!form.find('details').length) form.find('button').first().before('<p class="intakeNotice">Αποθηκεύουμε τα στοιχεία σου για να απαντήσουμε στο αίτημά σου. Η υποβολή αποθηκεύεται στο Supabase και κοινοποιείται μέσω Cloudflare στο Gmail της ομάδας του more Drama. Για διαγραφή γράψε στο moredrama.gr@gmail.com.</p>');
     form.find('output').empty().attr('aria-live', 'polite');
     form.append('<div data-intake-security></div><noscript>Για αποστολή ενεργοποίησε JavaScript ή γράψε στο moredrama.gr@gmail.com.</noscript>');
-    if (offersNewsletter) {
-      form.after(`<section data-newsletter-signup hidden aria-label="Ολοκλήρωση εγγραφής στο newsletter">
-        <p>Για να ολοκληρώσεις την εγγραφή στο newsletter, δώσε το email σου στη φόρμα του Flodesk και επιβεβαίωσέ το από τα εισερχόμενά σου.</p>
-        <button type="button">Άνοιξε τη φόρμα εγγραφής</button>
-        <p data-newsletter-status role="status" hidden></p>
-        <div id="fd-form-6b16551b0bc7d6da6b2c39d7"></div>
-      </section>`);
-    }
   });
   if ($('form[data-intake]').length) $('body').append('<script src="/form-intake.js" defer></script>');
   $('.mast .brand').html('<img src="/media/more-drama-logo-white-color.png" width="300" height="50" alt="more Drama" />').attr('aria-label', 'more Drama, αρχική');

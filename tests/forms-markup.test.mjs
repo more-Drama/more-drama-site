@@ -17,7 +17,7 @@ for (const path of htmlFiles) {
  const $ = load(readFileSync(`dist/${path}`, 'utf8'));
  for (const el of $('form[data-intake]')) {
   const form = $(el);
-  test(`form fields and newsletter choice — ${path}`, async () => {
+  test(`contact form fields and separate newsletter link — ${path}`, async () => {
    const source = form.attr('data-intake');
    for (const input of form.find('textarea,input:not([type=radio],[type=checkbox])')) {
     const value = {email:'test@example.com', date:'2027-03-20', phone:'0000000000'}[$(input).attr('name')];
@@ -29,23 +29,16 @@ for (const path of htmlFiles) {
    }
    const fields = Object.fromEntries(form.serializeArray().map(({name,value}) => [name,value]));
    delete fields.terms;
-   delete fields.newsletter;
-   const opt = form.find('[name=newsletter]');
-   assert.equal(opt.is('[checked]'), false);
-   const newsletterStep = form.next('[data-newsletter-signup]');
-   assert.equal(newsletterStep.length, opt.length);
-   if (opt.length) {
-    assert.ok(newsletterStep.is('[hidden]'));
-    assert.equal(newsletterStep.find('button[type="button"]').length, 1);
-    assert.equal(newsletterStep.find('[id^="fd-form-"]').length, 1);
-    assert.equal(newsletterStep.find('script').length, 0);
+   assert.equal(form.find('[name=newsletter]').length, 0);
+   if (['home', 'story', 'worlds'].includes(source)) {
+    assert.equal(form.next().find('a[href="/preview/events/#newsletter"]').length, 1);
    }
-   async function check(fields, newsletter, expected) {
+   async function check(fields, expected) {
     let stored;
     const origin = 'https://' + env.FORMS_PREVIEW_HOST;
     const request = new Request(origin + '/api/forms', {
      method: 'POST', headers: {'Content-Type':'application/json', Origin:origin},
-     body: JSON.stringify({id:crypto.randomUUID(), source, fields, newsletter, terms:true, token:'test'})
+     body: JSON.stringify({id:crypto.randomUUID(), source, fields, newsletter:false, terms:true, token:'test'})
     });
     const response = await handleForms(request, env, async (url, init) => {
      if (url.endsWith('/siteverify')) return Response.json({success:true, action:'form_submit',hostname:env.FORMS_PREVIEW_HOST});
@@ -57,22 +50,33 @@ for (const path of htmlFiles) {
     assert.deepEqual(stored.fields, fields);
     assert.equal(stored.email, fields.email);
     assert.equal(stored.source, source);
-    assert.equal(stored.newsletter_requested, newsletter);
-    assert.equal(stored.newsletter_status, newsletter ? 'pending_confirmation' : 'not_requested');
+    assert.equal(stored.newsletter_requested, false);
+    assert.equal(stored.newsletter_status, 'not_requested');
    }
-   await check(fields, false, opt.is('[required]') ? 400 : 200);
-   await check(fields, true, opt.length ? 200 : 400);
+   await check(fields, 200);
    for (const choice of form.find('input[type=radio],option:not([disabled])')) {
     const value = $(choice).val();
     const key = $(choice).closest('[name]').attr('name');
-    if (value) await check({...fields, [key]:value}, opt.is('[required]'), 200);
+    if (value) await check({...fields, [key]:value}, 200);
    }
    for (const control of form.find('[required]:not([type=checkbox])')) {
-    await check({...fields, [$(control).attr('name')]:''}, opt.is('[required]'), 400);
+    await check({...fields, [$(control).attr('name')]:''}, 400);
    }
   });
  }
 }
+test('only the Events signup embeds Flodesk and sends no newsletter request to the intake Worker', () => {
+ for (const path of htmlFiles) {
+  const $ = load(readFileSync(`dist/${path}`, 'utf8'));
+  const events = path === 'preview/events/index.html';
+  assert.equal($('script[src="/newsletter.js"]').length, Number(events), path);
+  assert.equal($('#newsletter [id^="fd-form-"]').length, Number(events), path);
+  if (events) {
+   assert.equal($('#newsletter form, script[src="/form-intake.js"]').length, 0);
+   assert.match($('#newsletter details').text(), /Flodesk/);
+  }
+ }
+});
 test('all rendered forms preserve named fields and use shared handler',()=>{
  let count=0;
  for(const path of htmlFiles){
