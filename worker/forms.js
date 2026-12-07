@@ -10,7 +10,11 @@ const sources = new Map([
   ...['more-people','more-finds','more-lifestyle','more-culture','more-connection'].map(name => [name, topic]),
 ]);
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
-export const formsReady = env => Boolean(env.FORMS_ENABLED === 'true' && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY);
+const turnstileErrors = new Set([
+  'missing-input-secret', 'invalid-input-secret', 'missing-input-response',
+  'invalid-input-response', 'bad-request', 'timeout-or-duplicate', 'internal-error',
+]);
+export const formsReady = env => Boolean(env.FORMS_ENABLED === 'true' && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.TURNSTILE_SECRET_KEY?.trim() && env.TURNSTILE_SITE_KEY);
 export async function handleForms(request, env, fetcher = fetch, ctx, publicContactOnly = false) {
   const url = new URL(request.url);
   const enabled = formsReady(env) && (!env.FORMS_PREVIEW_HOST || url.hostname === env.FORMS_PREVIEW_HOST);
@@ -66,10 +70,19 @@ export async function handleForms(request, env, fetcher = fetch, ctx, publicCont
   try {
     const verification = await fetcher('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token }), signal: AbortSignal.timeout(10000),
+      body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY.trim(), response: token }), signal: AbortSignal.timeout(10000),
     });
     const check = await verification.json();
-    if (!verification.ok || !check.success || check.hostname !== url.hostname || check.action !== 'form_submit') return json({ error: 'Επανάλαβε τον έλεγχο ασφαλείας.' }, 403);
+    if (!verification.ok || check.success !== true || check.hostname !== url.hostname || check.action !== 'form_submit') {
+      const codes = Array.isArray(check['error-codes']) ? check['error-codes'].filter(code => turnstileErrors.has(code)) : [];
+      console.warn('Turnstile verification rejected', {
+        status: verification.status,
+        codes,
+        hostnameMatches: check.hostname === url.hostname,
+        actionMatches: check.action === 'form_submit',
+      });
+      return json({ error: 'Επανάλαβε τον έλεγχο ασφαλείας.' }, 403);
+    }
     const table = `${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/form_requests`;
     const headers = {
       apikey: env.SUPABASE_SERVICE_ROLE_KEY,
