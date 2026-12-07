@@ -1,10 +1,14 @@
+---
+import { NEWSLETTER_PATH, SITE_ORIGIN } from '../../lib/seo.js';
+---
 <!doctype html>
 <html lang="el">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Εγγράψου στο newsletter του more Drama για ιστορίες, βόλτες και όσα συμβαίνουν στη Δράμα." />
-    <link rel="canonical" href="https://more-drama.gr/newsletter/" />
+    <meta name="robots" content="noindex,nofollow" data-preview-robots />
+    <link rel="canonical" href={SITE_ORIGIN + NEWSLETTER_PATH} />
     <title>Newsletter | more Drama</title>
   </head>
   <body>

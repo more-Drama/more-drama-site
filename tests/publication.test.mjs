@@ -22,6 +22,28 @@ test('only published, non-demo stories have routes and appear in the build', () 
   }
 });
 
+test('the release sitemap and canonical tags agree and exclude the shared event page', () => {
+  const xml = load(readFileSync('dist/sitemap.xml', 'utf8'), { xml: true });
+  const urls = xml('loc').map((_, element) => xml(element).text()).get();
+  const expected = [];
+  for (const [file, html] of output) {
+    const $ = load(html);
+    const canonical = $('link[rel="canonical"]');
+    assert.match($('meta[name="robots"]').attr('content'), /\bnoindex\b/, file);
+    if (file === 'event/index.html') {
+      assert.equal(canonical.length, 0);
+      assert.equal($('meta[data-preview-robots]').length, 0);
+      continue;
+    }
+    const url = new URL('/' + file.replace(/index\.html$/, ''), origin).href;
+    assert.equal(canonical.length, 1, file);
+    assert.equal(canonical.attr('href'), url);
+    assert.equal($('meta[data-preview-robots]').length, 1);
+    expected.push(url);
+  }
+  assert.deepEqual(urls.sort(), expected.sort());
+});
+
 test('the release includes final URLs and no navigation to preview routes', () => {
   for (const path of ['events', 'event', 'guides', 'worlds', 'people', 'finds', 'lifestyle', 'culture', 'connection', 'contact', 'newsletter']) {
     assert.ok(output.has(`${path}/index.html`), path);

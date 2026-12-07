@@ -35,6 +35,24 @@ test('the public switch applies only to the official domain and leaves the previ
   assert.equal((await worker.fetch(new Request('https://more-drama.gr/contact/'), preview)).status, 401);
 });
 
+test('the public sitemap starts with the newsletter while the release and preview are gated', async () => {
+  const homepage = 'https://more-drama.gr';
+  const sitemap = await worker.fetch(new Request(homepage + '/sitemap.xml'), env);
+  assert.equal(sitemap.status, 200);
+  assert.match(sitemap.headers.get('Content-Type'), /^application\/xml/);
+  assert.deepEqual(Array.from((await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g), match => match[1]), [
+    homepage + '/newsletter/',
+  ]);
+  const robots = await worker.fetch(new Request(homepage + '/robots.txt'), env);
+  assert.match(await robots.text(), /Sitemap: https:\/\/more-drama\.gr\/sitemap\.xml/);
+  const preview = new Request(homepage + '/events/', { headers: { Authorization: 'Basic ' + btoa(':test-password') } });
+  const response = await worker.fetch(preview, env);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
+  assert.equal((await worker.fetch(new Request('https://more-drama.moredrama-gr.workers.dev/sitemap.xml'), env)).status, 401);
+});
+
 test('standalone contact opens only on the official domain when storage, verification and mail are ready', async () => {
   const complete = {
     ...env, PUBLIC_CONTACT: 'true', FORMS_ENABLED: 'true',
@@ -48,6 +66,8 @@ test('standalone contact opens only on the official domain when storage, verific
     assert.equal((await worker.fetch(config, settings)).status, 401);
   }
   assert.equal((await worker.fetch(contact, complete)).status, 200);
+  const sitemap = await worker.fetch(new Request('https://more-drama.gr/sitemap.xml'), complete);
+  assert.match(await sitemap.text(), /<loc>https:\/\/more-drama\.gr\/contact\/<\/loc>/);
   assert.deepEqual(await (await worker.fetch(config, complete)).json(), { enabled: true, siteKey: 'test-public' });
   assert.equal((await worker.fetch(new Request('https://more-drama.gr/form-intake.js'), complete)).status, 200);
   assert.equal((await worker.fetch(new Request('https://more-drama.gr/'), complete)).status, 401);

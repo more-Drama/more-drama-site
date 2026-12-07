@@ -1,5 +1,6 @@
 ---
 import { preparePage } from '../lib/pages';
+import { SITE_ORIGIN } from '../lib/seo.js';
 import type { CollectionEntry } from 'astro:content';
 interface Props {
   template: string;
@@ -7,13 +8,18 @@ interface Props {
 }
 const { template, story } = Astro.props;
 const page = await preparePage(template, story?.data);
+// Event details share one route and load their content from an ID in the query.
+const indexable = template !== 'event';
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname.endsWith('/') ? pathname : pathname + '/', SITE_ORIGIN);
 ---
 <!doctype html>
 <html lang="el">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
+    <meta name="robots" content="noindex,nofollow" data-preview-robots={indexable ? '' : undefined} />
+    {indexable && <link rel="canonical" href={canonical.href} />}
     <meta name="description" content={page.description} />
     <title>{page.title}</title>
     <style is:inline set:html={page.styles}></style>

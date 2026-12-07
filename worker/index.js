@@ -1,11 +1,12 @@
 import { formsReady, handleForms } from './forms.js';
+import { CONTACT_PATH, NEWSLETTER_PATH, SITE_ORIGIN, sitemap } from '../src/lib/seo.js';
 // Password gate for the private preview. Fails closed: without PREVIEW_PASSWORD
 // nobody gets in, unless PUBLIC is set to "true" when Vasiliki approves launch.
 const headers = { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' };
-const publicHost = 'more-drama.gr';
-const publicNewsletterPaths = new Set(['/newsletter', '/newsletter/', '/newsletter.js', '/media/more-drama-logo-white-color.png']);
+const publicHost = new URL(SITE_ORIGIN).hostname;
+const publicNewsletterPaths = new Set([NEWSLETTER_PATH.slice(0, -1), NEWSLETTER_PATH, '/newsletter.js', '/media/more-drama-logo-white-color.png']);
 const intakePaths = new Set(['/api/forms', '/api/forms/config']);
-const contactPagePaths = new Set(['/contact', '/contact/']);
+const contactPagePaths = new Set([CONTACT_PATH.slice(0, -1), CONTACT_PATH]);
 const publicContactAssets = new Set([
   '/form-intake.js',
   '/media/4ad7cb9f3c490269.ttf', '/media/ce3ff2cd19cea5ef.ttf', '/media/d72970860d190dd0.ttf',
@@ -13,28 +14,46 @@ const publicContactAssets = new Set([
   '/media/proetoimasia-ekdilosis-trapezi-karekles.png', '/media/schediasmos-paketou-provolis.png',
 ]);
 
+function publicPage(request, response, contactOnly = false) {
+  if (request.method !== 'GET' || !response.ok || !response.headers.get('Content-Type')?.includes('text/html')) return response;
+  const rewriter = new HTMLRewriter()
+    .on('meta[data-preview-robots]', { element: element => element.remove() });
+  if (contactOnly) {
+    rewriter
+      .on('.mast .brand', { element: element => {
+        element.setAttribute('href', CONTACT_PATH);
+        element.setAttribute('aria-label', 'more Drama, επικοινωνία');
+      } })
+      .on('.mast nav', { element: element => element.setInnerContent(`<a href="${NEWSLETTER_PATH}">Newsletter</a>`, { html: true }) });
+  }
+  return rewriter.transform(response);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const read = request.method === 'GET' || request.method === 'HEAD';
     const onProduction = url.hostname === publicHost && !env.FORMS_PREVIEW_HOST;
     const publicSite = onProduction && env.PUBLIC === 'true';
-    if (onProduction && read && publicNewsletterPaths.has(url.pathname)) {
-      return env.ASSETS.fetch(request);
+    const publicContact = onProduction && env.PUBLIC_CONTACT === 'true' && formsReady(env) && env.FORM_MAIL?.send;
+    if (onProduction && read && url.pathname === '/robots.txt') {
+      const robots = `User-agent: *\nDisallow: /api/\nDisallow: /preview/\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
+      return new Response(request.method === 'HEAD' ? null : robots, {
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      });
     }
-    if (onProduction && !publicSite && env.PUBLIC_CONTACT === 'true' && formsReady(env) && env.FORM_MAIL?.send) {
+    if (onProduction && read && url.pathname === '/sitemap.xml') {
+      if (publicSite) return env.ASSETS.fetch(request);
+      return sitemap(publicContact ? [NEWSLETTER_PATH, CONTACT_PATH] : [NEWSLETTER_PATH], request.method);
+    }
+    if (onProduction && read && publicNewsletterPaths.has(url.pathname)) {
+      return publicPage(request, await env.ASSETS.fetch(request));
+    }
+    if (!publicSite && publicContact) {
       if (intakePaths.has(url.pathname)) return handleForms(request, env, fetch, ctx, true);
       if (read && publicContactAssets.has(url.pathname)) return env.ASSETS.fetch(request);
       if (read && contactPagePaths.has(url.pathname)) {
-        const response = await env.ASSETS.fetch(request);
-        if (request.method === 'HEAD' || !response.ok || !response.headers.get('Content-Type')?.includes('text/html')) return response;
-        return new HTMLRewriter()
-          .on('.mast .brand', { element: element => {
-            element.setAttribute('href', '/contact/');
-            element.setAttribute('aria-label', 'more Drama, επικοινωνία');
-          } })
-          .on('.mast nav', { element: element => element.setInnerContent('<a href="/newsletter/">Newsletter</a>', { html: true }) })
-          .transform(response);
+        return publicPage(request, await env.ASSETS.fetch(request), true);
       }
     }
     if (!publicSite) {
@@ -64,6 +83,11 @@ export default {
       }
     }
     if (intakePaths.has(url.pathname)) return handleForms(request, env, fetch, ctx);
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    if (publicSite) return publicPage(request, response);
+    const previewHeaders = new Headers(response.headers);
+    previewHeaders.set('X-Robots-Tag', 'noindex, nofollow');
+    previewHeaders.set('Cache-Control', 'private, no-store');
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers: previewHeaders });
   },
 };
