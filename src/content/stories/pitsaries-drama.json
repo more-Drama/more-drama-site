@@ -54,7 +54,7 @@
           "image": {
             "src": "/media/giardino-komninoi-drama-pinsa-kipos.webp",
             "alt": "Εικονογράφηση: pinsa με ζαμπόν και μανιτάρια και burger σε ξύλινους δίσκους, σε τραπέζι μέσα στο πράσινο στο Giardino στους Κομνηνούς Δράμας",
-            "caption": "Pinsa στον κήπο",
+            "caption": "Pinsa ανάμεσα στα φύλλα",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -65,7 +65,7 @@
           "image": {
             "src": "/media/giardino-komninoi-drama-mpar-krasi.webp",
             "alt": "Εικονογράφηση: μπάρμαν σερβίρει λευκό κρασί σε δύο ποτήρια στο μπαρ του Giardino στη Δράμα, με ράφια γεμάτα μπουκάλια",
-            "caption": "Ένα ποτήρι στο μπαρ",
+            "caption": "Ένα ποτήρι λευκό στο μπαρ",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -91,7 +91,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Είναι και ξενοδοχείο, οπότε η βαθμολογία στο Google αφορά και τα δωμάτια. Τηλέφωνο: 2521 402133. Δίπλα έχει ελεύθερο πάρκινγκ. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο κουζίνας]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -103,9 +104,9 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/cafe-archontiko-drama-esoteriko-fyta-lampes.webp",
-            "alt": "Εικονογράφηση: το εσωτερικό του Cafe Αρχοντικό στη Δράμα, με κρεμαστά φυτά και ψάθινα φωτιστικά",
-            "caption": "Μέσα",
+            "src": "/media/cafe-archontiko-drama-pitsa-vasiliko.webp",
+            "alt": "Εικονογράφηση: πίτσα με σαλάμι, ντομάτα, ελιές, πιπεριά και φύλλα βασιλικού, κομμένη σε κομμάτια, στο Cafe Αρχοντικό στη Δράμα",
+            "caption": "Πίτσα με φρέσκο βασιλικό",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -116,7 +117,7 @@
           "image": {
             "src": "/media/cafe-archontiko-drama-prosopsi-vrady.webp",
             "alt": "Εικονογράφηση: η πρόσοψη του Αρχοντικού στη Στοά Μπέκου στη Δράμα το βράδυ, με τα τραπέζια έξω",
-            "caption": "Η Στοά Μπέκου, το βράδυ",
+            "caption": "Το αρχοντικό, το βράδυ",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -142,7 +143,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Ανοίγει από τις 8:00 το πρωί. Τηλέφωνο: 2521 058139. [ΕΠΙΒΕΒΑΙΩΣΗ: ώρες κουζίνας για πίτσα]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -156,7 +158,7 @@
           "image": {
             "src": "/media/tartufo-pizza-pasta-drama-pitsa-roka.webp",
             "alt": "Εικονογράφηση: χέρι ρίχνει φρέσκια ρόκα σε πίτσα με φουσκωτή, καψαλισμένη κόρα από τον φούρνο, στο Tartufo Pizza & Pasta στη Δράμα",
-            "caption": "Λίγη ρόκα, μόλις βγει από τον φούρνο",
+            "caption": "Ρόκα στη ζεστή πίτσα",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -193,7 +195,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Τηλέφωνο: 2521 048660. Τα βράδια με κίνηση η αναμονή μπορεί να είναι μεγάλη, οπότε πήγαινε με χρόνο ή πάρε πριν. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -244,7 +247,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Ανοίγει το απόγευμα, στις 17:00. Τηλέφωνο: 2521 550407. [ΕΠΙΒΕΒΑΙΩΣΗ: ημέρα αργίας]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -258,7 +262,7 @@
           "image": {
             "src": "/media/toscana-pizza-pasta-drama-sala-touvlo.webp",
             "alt": "Εικονογράφηση: ζευγάρι τσουγκρίζει κρασί σε τραπέζι με ζυμαρικά, μπροστά σε τοίχο από τούβλο, στην Toscana Pizza Pasta στη Δράμα",
-            "caption": "Η σάλα",
+            "caption": "Τσιν τσιν στη σάλα",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -295,7 +299,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Ανοιχτά ως τη 1:00. Τηλέφωνο: 2521 037093. Εύκολο πάρκινγκ στα γύρω στενά."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -309,7 +314,7 @@
           "image": {
             "src": "/media/hoodie-pizza-drama-graffiti-bar.webp",
             "alt": "Εικονογράφηση: δύο κοπέλες με φούτερ πίνουν κοκτέιλ σε σκαμπό γύρω από βαρέλι με γκράφιτι στο Hoodie Pizza στη Δράμα",
-            "caption": "Βαρέλι για τραπέζι",
+            "caption": "Κοκτέιλ πάνω στο βαρέλι",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -320,7 +325,7 @@
           "image": {
             "src": "/media/hoodie-pizza-drama-pitsa-ftyari.webp",
             "alt": "Εικονογράφηση: πίτσα με πεπερόνι και μανιτάρια πάνω σε φτυάρι φούρνου στο Hoodie Pizza στη Δράμα",
-            "caption": "Από τον φούρνο",
+            "caption": "Μόλις βγήκε από τον φούρνο",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -346,7 +351,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Ανοιχτά ως τις 2:00, οπότε είναι και για μετά τη βόλτα. Τηλέφωνο: 2521 301977. Τα χαμηλότερα αστέρια στο Google αφορούν κυρίως καθυστερήσεις στο delivery· στη σάλα οι κριτικές είναι πολύ καλύτερες."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -371,7 +377,7 @@
           "image": {
             "src": "/media/vitello-trattoria-drama-trapezi-krasi-pitsa.webp",
             "alt": "Εικονογράφηση: τραπέζι με κρασί και πίτσα δίπλα στο παράθυρο, ανάμεσα σε τοίχους από τούβλο, στη Vitello Trattoria στη Δράμα",
-            "caption": "Η σάλα",
+            "caption": "Κρασί και πίτσα στο παράθυρο",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -397,7 +403,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Τρίτη με Σάββατο 18:00–01:00, Κυριακή 13:00–01:00, Δευτέρα κλειστά. Δέχεται κρατήσεις. [Instagram](https://www.instagram.com/vitellotrattoria/)"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
