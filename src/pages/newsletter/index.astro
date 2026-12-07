@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Εγγράψου στο newsletter του more Drama για ιστορίες, βόλτες και όσα συμβαίνουν στη Δράμα." />
+    <link rel="canonical" href="https://more-drama.gr/newsletter/" />
+    <title>Newsletter | more Drama</title>
+  </head>
+  <body>
+    <header>
+      <img src="/media/more-drama-logo-white-color.png" alt="more Drama" width="300" height="50" />
+    </header>
+    <main>
+      <h1>Όσα συμβαίνουν στη Δράμα, <em>στο email σου.</em></h1>
+      <div id="fd-form-6b16551b0bc7d6da6b2c39d7"></div>
+      <p id="newsletter-unavailable" role="status" hidden>Η φόρμα δεν φορτώθηκε. Ανανέωσε τη σελίδα για να δοκιμάσεις ξανά.</p>
+      <noscript>Ενεργοποίησε τη JavaScript για να εμφανιστεί η φόρμα εγγραφής.</noscript>
+      <details>
+        <summary>Πώς χρησιμοποιούμε το email σου</summary>
+        <p>Το Flodesk αποθηκεύει το email και τη συγκατάθεσή σου για την αποστολή του newsletter του more Drama. Μπορείς να διαγραφείς από τον σύνδεσμο σε κάθε newsletter. Για διαγραφή των στοιχείων σου γράψε στο <a href="mailto:moredrama.gr@gmail.com">moredrama.gr@gmail.com</a>.</p>
+      </details>
+    </main>
+    <script is:inline>
+      (() => {
+        const formId = '6b16551b0bc7d6da6b2c39d7';
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = 'https://assets.flodesk.com/universal.mjs';
+        script.onerror = () => {
+          document.getElementById('newsletter-unavailable').hidden = false;
+        };
+        window.FlodeskObject = 'fd';
+        window.fd ||= function () { (window.fd.q ||= []).push(arguments); };
+        window.fd('form', { formId, containerEl: `#fd-form-${formId}` });
+        document.head.append(script);
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:inline>
+  :root { color-scheme: light; background: #f5f0e8; color: #242d2a; font-family: system-ui, sans-serif; }
+  body { margin: 0; min-height: 100vh; background: linear-gradient(#f5f0e8 40%, #d2e0d8); }
+  header { padding: 19px clamp(22px, 6vw, 90px); background: #253e3c; }
+  header img { display: block; width: clamp(165px, 24vw, 260px); height: auto; }
+  main { width: min(660px, calc(100% - 44px)); margin: clamp(44px, 9vw, 112px) auto 0; padding-bottom: 56px; }
+  h1 { margin: 0 0 24px; font: clamp(2.35rem, 6vw, 4.65rem) / 1.03 Georgia, serif; letter-spacing: -.045em; }
+  h1 em { color: #375c57; }
+  details { margin-top: 20px; line-height: 1.55; }
+  summary { cursor: pointer; }
+  details p { margin: 8px 0 0; }
+  a { color: #244e47; overflow-wrap: anywhere; }
+</style>
