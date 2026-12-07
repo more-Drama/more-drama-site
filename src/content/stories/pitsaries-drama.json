@@ -147,13 +147,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/tartufo-pizza-pasta-drama-fournos.webp",
-            "alt": "Εικονογράφηση: πίτσα βγαίνει από τον παραδοσιακό φούρνο στο Tartufo Pizza & Pasta στη Δράμα",
-            "caption": "[ΦΩΤΟ] Tartufo. Εικονογράφηση more Drama.",
+            "src": "/media/tartufo-pizza-pasta-drama-pitsa-roka.webp",
+            "alt": "Εικονογράφηση: χέρι ρίχνει φρέσκια ρόκα σε πίτσα με φουσκωτή, καψαλισμένη κόρα από τον φούρνο, στο Tartufo Pizza & Pasta στη Δράμα",
+            "caption": "Λίγη ρόκα, μόλις βγει από τον φούρνο",
             "width": 1254,
             "height": 1254,
-            "natural": true,
-            "placeholder": true
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/tartufo-pizza-pasta-drama-sala-parathyro.webp",
+            "alt": "Εικονογράφηση: ζευγάρι συζητά σε τραπέζι δίπλα στο παράθυρο, μπροστά σε πέτρινο τοίχο, στη σάλα του Tartufo στη Δράμα",
+            "caption": "Κουβέντα δίπλα στο παράθυρο",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
