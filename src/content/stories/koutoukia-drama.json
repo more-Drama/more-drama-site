@@ -18,12 +18,11 @@
   },
   "disclaimer": "Προσχέδιο για εσωτερική προεπισκόπηση. Τα κουτιά δείχνουν πού θα μπουν φωτογραφίες· τα [ΕΠΙΒΕΒΑΙΩΣΗ] θέλουν έλεγχο πριν τη δημοσίευση. Βαθμολογίες Google όπως ήταν στις 2/12/2026.",
   "cover": {
-    "src": "/media/koutoukia-drama-tavernaki-trapezi.webp",
-    "alt": "Γεμάτο τραπέζι με κρεατικά και μεζέδες σε παραδοσιακό ταβερνάκι της Δράμας",
-    "caption": "[ΦΩΤΟ ΕΞΩΦΥΛΛΟΥ] Δική μας λήψη: τραπέζι με ψητά και μεζέδες σε κουτούκι της πόλης.",
-    "width": 1600,
-    "height": 1067,
-    "placeholder": true
+    "src": "/media/koutoukia-drama-kolaz-taverna-mezedes.webp",
+    "alt": "Εικονογράφηση: κολάζ σε μοτίβο σκακιέρας με εσωτερικά ταβερνών και πιάτα από κουτούκια της Δράμας",
+    "caption": "Έξι κουτούκια της Δράμας, εναλλάξ τραπέζι και πιάτο.",
+    "width": 1800,
+    "height": 1200
   },
   "blocks": [
     {
@@ -57,12 +56,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-psistiri-nea-amisos.webp",
-            "alt": "Ψητά κρεατικά στο τραπέζι της ταβέρνας Το Ψηστήρι στη Νέα Αμισό Δράμας",
-            "caption": "[ΦΩΤΟ] Το Ψηστήρι, Νέα Αμισός. Δική μας λήψη ή από το μαγαζί με άδεια.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/psistiri-nea-amisos-drama-avli-taverna.webp",
+            "alt": "Εικονογράφηση: γεμάτα τραπέζια με παρέες κάτω από πράσινη κληματαριά στην αυλή της ταβέρνας Το Ψηστήρι στη Νέα Αμισό Δράμας",
+            "caption": "Η αυλή, ένα καλοκαιρινό βράδυ",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/psistiri-nea-amisos-drama-psito-lemoni.webp",
+            "alt": "Εικονογράφηση: χέρι στύβει λεμόνι πάνω σε πιάτο με ψητά χοιρινά στο Ψηστήρι στη Νέα Αμισό Δράμας",
+            "caption": "Λίγο λεμόνι στο ψητό",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -85,7 +95,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Ανοίγει το απόγευμα, στις 18:00 σύμφωνα με το Google. Τηλέφωνο: 2521 033263. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο και ημέρες]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -97,12 +108,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-trigono-koulouris.webp",
-            "alt": "Τραπέζι με κοτοτηγανιά και σουτζουκάκια στο ταβερνάκι Το Τρίγωνο στη Δράμα",
-            "caption": "[ΦΩΤΟ] Το Τρίγωνο. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/trigono-drama-parea-trapezi-taverna.webp",
+            "alt": "Εικονογράφηση: παρέα γελάει γύρω από τραπέζι με ψάθινες καρέκλες μπροστά στα μεγάλα τζάμια του Τριγώνου στη Δράμα",
+            "caption": "Τραπέζι με θέα στη γειτονιά",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/trigono-drama-avgo-patates-tigani.webp",
+            "alt": "Εικονογράφηση: χέρι σπάει αυγό πάνω σε πατάτες στο τηγάνι, με μπιφτέκια και λουκάνικα στη σχάρα, στην κουζίνα του Τριγώνου στη Δράμα",
+            "caption": "Αυγό στις πατάτες. Φωτογραφία: Bazil van Sinner",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -125,7 +147,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Είναι κυρίως μεσημεριανό στέκι. Στο Google φαίνεται ανοιχτό 10:30–18:00 και κλειστό την Κυριακή. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -137,12 +160,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-ef-zin-apostoli.webp",
-            "alt": "Ο ζεστός εσωτερικός χώρος του μεζεδοπωλείου Ευ Ζην στου Αποστόλη στη Δράμα",
-            "caption": "[ΦΩΤΟ] Ευ Ζην στου Αποστόλη. Δική μας λήψη ή από το μαγαζί με άδεια.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/ev-zin-apostoli-drama-pane-manitaria.webp",
+            "alt": "Εικονογράφηση: χρυσαφένιο πανέ με κρεμώδη σάλτσα μανιταριών και πατάτες στο Ευ Ζην στου Αποστόλη στη Δράμα",
+            "caption": "Πανέ με κρέμα μανιταριών",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/ev-zin-apostoli-drama-kreas-avgo-mati.webp",
+            "alt": "Εικονογράφηση: μπολ με κρέας και καρότα, με τηγανητό αυγό μάτι από πάνω, στο Ευ Ζην στου Αποστόλη στη Δράμα",
+            "caption": "Αυγό μάτι πάνω στο κρέας",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -161,7 +195,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο και τηλέφωνο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -173,12 +208,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-tavernaki-damianou.webp",
-            "alt": "Κρεατικά στα κάρβουνα στο Ταβερνάκι του Δαμιανού στα στενά της Δράμας",
-            "caption": "[ΦΩΤΟ] Το Ταβερνάκι του Δαμιανού. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/tavernaki-damianou-drama-eisodos.webp",
+            "alt": "Εικονογράφηση: κύριος με σακάκι βγαίνει από την πράσινη ξύλινη είσοδο του Ταβερνακίου του Δαμιανού στη Δράμα, με τραπεζάκια και τοιχογραφία στο βάθος",
+            "caption": "Η πράσινη πόρτα στα στενά",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/tavernaki-damianou-drama-soutzoukakia-patates.webp",
+            "alt": "Εικονογράφηση: τραπέζι από ψηλά με σουτζουκάκια, τηγανητές πατάτες, ντομάτα, κρεμμύδι, τουρσί και ρώσικη σαλάτα στο Ταβερνάκι του Δαμιανού στη Δράμα",
+            "caption": "Σουτζουκάκια και πατάτες",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -197,7 +243,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Τηλέφωνο: 2521 047007. Τα Σαββατοκύριακα γεμίζει, πάρε τηλέφωνο πριν. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -209,12 +256,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-stou-pastourma-komninoi.webp",
-            "alt": "Τραπέζι με σουβλάκια και μεζέδες στην ταβέρνα Στου Παστουρμά στους Κομνηνούς της Δράμας",
-            "caption": "[ΦΩΤΟ] Στου Παστουρμά, Κομνηνοί. Δική μας λήψη ή από το μαγαζί με άδεια.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/stou-pastourma-drama-esoteriko-taverna.webp",
+            "alt": "Εικονογράφηση: δύο φίλες συζητούν σε ξύλινο τραπέζι μέσα στη σάλα της ταβέρνας Στου Παστουρμά στη Δράμα, με σερβιτόρο να περνά με δίσκο στο βάθος",
+            "caption": "Κουβέντα στη σάλα",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/stou-pastourma-drama-patates-manitaria.webp",
+            "alt": "Εικονογράφηση: πιάτο με πατάτες σοταρισμένες με μανιτάρια, φρέσκο κρεμμυδάκι και μαϊντανό στο Στου Παστουρμά στη Δράμα",
+            "caption": "Πατάτες με μανιτάρια",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -233,7 +291,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Ανοίγει από τις 12:30 σύμφωνα με το Google. Τηλέφωνο: 2521 038310. Γεμίζει, πάρε τηλέφωνο πριν. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -245,12 +304,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-tempelarxeio.webp",
-            "alt": "Μεζέδες και κρασί στο τραπέζι του Τεμπελαρχείου στη Δράμα",
-            "caption": "[ΦΩΤΟ] Τεμπελαρχείο. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/tempelarxeio-drama-esoteriko-toixografia.webp",
+            "alt": "Εικονογράφηση: παρέες στα τραπέζια του Τεμπελαρχείου στη Δράμα, κάτω από ξύλινη οροφή και μεγάλη ασπρόμαυρη τοιχογραφία με μουσικούς",
+            "caption": "Η σάλα με την τοιχογραφία",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/tempelarxeio-drama-mezedes-trapezi.webp",
+            "alt": "Εικονογράφηση: τραπέζι από ψηλά με καλαμάκια κοτόπουλο, πανσέτα, γύρο, κεφτέδες, χαλούμι, πατάτες και τζατζίκι στο Τεμπελαρχείο στη Δράμα",
+            "caption": "Όλα στη μέση",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -269,7 +339,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Τηλέφωνο: 697 180 6926. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -281,12 +352,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-maintanos-mezedes.webp",
-            "alt": "Μεζέδες στο τραπέζι του Μαϊντανού κοντά στις πηγές της Αγίας Βαρβάρας στη Δράμα",
-            "caption": "[ΦΩΤΟ] Μαϊντανός. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/maintanos-drama-prasinos-toixos-parea.webp",
+            "alt": "Εικονογράφηση: παρέα σε στρογγυλά τραπεζάκια μπροστά σε πράσινο τοίχο με διακοσμητικά πιάτα και κατσαρολάκια στον Μαϊντανό στη Δράμα",
+            "caption": "Ο πράσινος τοίχος με τα πιάτα",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/maintanos-drama-sardeles-tigani.webp",
+            "alt": "Εικονογράφηση: ψητές σαρδέλες με φρέσκο κρεμμυδάκι και αλοιφή σε μαύρο τηγάνι σερβιρίσματος στον Μαϊντανό στη Δράμα",
+            "caption": "Σαρδέλες στο τηγάνι",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -305,7 +387,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Τηλέφωνο: 2521 102240. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -317,12 +400,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-ouzeri-kalliora.webp",
-            "alt": "Τραπέζια στο πεζοδρόμιο έξω από το Ουζερί στου Καληώρα στη Δράμα",
-            "caption": "[ΦΩΤΟ] Στου Καληώρα. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/ouzeri-kalliora-drama-esoteriko-parea.webp",
+            "alt": "Εικονογράφηση: παρέα τσουγκρίζει ποτήρια σε καρό τραπέζι μέσα στο κόκκινο εσωτερικό του Καληώρα στη Δράμα",
+            "caption": "Στην υγειά μας",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/ouzeri-kalliora-drama-saganaki-gatoula.webp",
+            "alt": "Εικονογράφηση: σαγανάκι με ντομάτα σε μπρίκι στο πεζοδρόμιο του Καληώρα, με μια γάτα να κοιμάται δίπλα",
+            "caption": "Σαγανάκι στο πεζοδρόμιο",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -341,7 +435,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Ανοίγει από το μεσημέρι. Τηλέφωνο: 2521 033337. [ΕΠΙΒΕΒΑΙΩΣΗ: αριθμός οδού και ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -353,12 +448,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-steki-pou-legame.webp",
-            "alt": "Σπιτικά πιάτα σε τραπέζι στο Στέκι Που Λέγαμε στην οδό Αμύντα στη Δράμα",
-            "caption": "[ΦΩΤΟ] Το Στέκι Που Λέγαμε. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/steki-pou-legame-drama-avli-toixografia.webp",
+            "alt": "Εικονογράφηση: αυλή με μπλε καρέκλες και τοιχογραφία νησιού, με παρέες και σερβιτόρο με καράφα, στο Στέκι Που Λέγαμε στη Δράμα",
+            "caption": "Νησί στη μέση της Δράμας",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/steki-pou-legame-drama-psari-salata-patates.webp",
+            "alt": "Εικονογράφηση: ψητό ψάρι με λαδολέμονο, μαρουλοσαλάτα και πατάτες σε τραπέζι στη σκιά, στο Στέκι Που Λέγαμε στη Δράμα",
+            "caption": "Ψαράκι, σαλάτα, πατάτες",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -377,7 +483,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Τηλέφωνο: 2521 301954. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -389,12 +496,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-sourotiri-dimotikos-kipos.webp",
-            "alt": "Η ταβέρνα Σουρωτήρι μέσα στον Δημοτικό Κήπο της Δράμας",
-            "caption": "[ΦΩΤΟ] Σουρωτήρι, Δημοτικός Κήπος. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/sourotiri-drama-esoteriko-tourkouaz.webp",
+            "alt": "Εικονογράφηση: παρέα σε τραπέζια με τουρκουάζ καρέκλες κάτω από ένα φωτιστικό-σουρωτήρι στην ταβέρνα Σουρωτήρι της Δράμας",
+            "caption": "Το σουρωτήρι που έδωσε το όνομα",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/sourotiri-drama-garidomakaronada-tsipouro.webp",
+            "alt": "Εικονογράφηση: πιατέλα γαριδομακαρονάδα με τσίπουρο και πατάτες σε τραπέζι στη σκιά, στο Σουρωτήρι της Δράμας",
+            "caption": "Η γαριδομακαρονάδα των κριτικών",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -413,7 +531,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Τηλέφωνο: 2521 038090. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
