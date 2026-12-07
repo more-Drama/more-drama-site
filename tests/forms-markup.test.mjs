@@ -19,6 +19,7 @@ for (const path of htmlFiles) {
   const form = $(el);
   test(`contact form fields and separate newsletter link — ${path}`, async () => {
    const source = form.attr('data-intake');
+   assert.match(form.text(), /έως 6 μήνες από την υποβολή/);
    for (const input of form.find('textarea,input:not([type=radio],[type=checkbox])')) {
     const value = {email:'test@example.com', date:'2027-03-20', phone:'0000000000'}[$(input).attr('name')];
     $(input).val(value || 'Δοκιμή');
@@ -52,6 +53,7 @@ for (const path of htmlFiles) {
     assert.equal(stored.source, source);
     assert.equal(stored.newsletter_requested, false);
     assert.equal(stored.newsletter_status, 'not_requested');
+    assert.equal(stored.terms_version, '2026-12-07-contact-v2');
    }
    await check(fields, 200);
    for (const choice of form.find('input[type=radio],option:not([disabled])')) {

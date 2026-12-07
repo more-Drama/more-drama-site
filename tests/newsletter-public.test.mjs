@@ -34,3 +34,26 @@ test('the public switch applies only to the official domain and leaves the previ
   const preview = { ...launch, FORMS_PREVIEW_HOST: 'codex-launch-preparation-more-drama.moredrama-gr.workers.dev' };
   assert.equal((await worker.fetch(new Request('https://more-drama.gr/contact/'), preview)).status, 401);
 });
+
+test('standalone contact opens only on the official domain when storage, verification and mail are ready', async () => {
+  const complete = {
+    ...env, PUBLIC_CONTACT: 'true', FORMS_ENABLED: 'true',
+    SUPABASE_URL: 'https://storage.example', SUPABASE_SERVICE_ROLE_KEY: 'test-storage',
+    TURNSTILE_SITE_KEY: 'test-public', TURNSTILE_SECRET_KEY: 'test-private', FORM_MAIL: { send() {} },
+  };
+  const contact = new Request('https://more-drama.gr/contact/');
+  const config = new Request('https://more-drama.gr/api/forms/config');
+  for (const settings of [env, {...complete, PUBLIC_CONTACT:'false'}, {...complete, FORM_MAIL:undefined}, {...complete, TURNSTILE_SECRET_KEY:undefined}]) {
+    assert.equal((await worker.fetch(contact, settings)).status, 401);
+    assert.equal((await worker.fetch(config, settings)).status, 401);
+  }
+  assert.equal((await worker.fetch(contact, complete)).status, 200);
+  assert.deepEqual(await (await worker.fetch(config, complete)).json(), { enabled: true, siteKey: 'test-public' });
+  assert.equal((await worker.fetch(new Request('https://more-drama.gr/form-intake.js'), complete)).status, 200);
+  assert.equal((await worker.fetch(new Request('https://more-drama.gr/'), complete)).status, 401);
+  assert.equal((await worker.fetch(new Request('https://more-drama.gr/events/'), complete)).status, 401);
+  assert.equal((await worker.fetch(new Request('https://more-drama.gr/media/unrelated.webp'), complete)).status, 401);
+  assert.equal((await worker.fetch(new Request('https://more-drama.moredrama-gr.workers.dev/contact/'), complete)).status, 401);
+  const authenticated = new Request(config, {headers:{Authorization:'Basic '+btoa(':test-password')}});
+  assert.deepEqual(await (await worker.fetch(authenticated, {...complete, PUBLIC_CONTACT:'false'})).json(), { enabled: true, siteKey: 'test-public' });
+});

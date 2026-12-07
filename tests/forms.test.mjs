@@ -88,7 +88,16 @@ test('cross origin, missing consent, missing required field and unexpected field
 test('body size bound works without Content-Length',async()=>{const p=payload();p.fields.idea='α'.repeat(24000);assert.equal((await handleForms(req(p),env)).status,413);});
 test('newsletter interest remains pending confirmation',async()=>{
  const p=payload();p.source='events';p.fields={email:'test@example.com'};p.newsletter=true;let n=0,stored;
- await handleForms(req(p),env,async(url,options)=>{if(++n===1)return validToken();stored=JSON.parse(options.body);return new Response(null,{status:201});});assert.equal(stored.newsletter_status,'pending_confirmation');assert.equal(stored.form_type,'newsletter');
+ const host = 'preview.example.com';
+ const url = `https://${host}`;
+ const request = new Request(`${url}/api/forms`, { method:'POST', headers:{Origin:url,'Content-Type':'application/json'}, body:JSON.stringify(p) });
+ await handleForms(request,{...env, FORMS_PREVIEW_HOST:host},async(url,options)=>{if(++n===1)return Response.json({success:true,hostname:host,action:'form_submit'});stored=JSON.parse(options.body);return new Response(null,{status:201});});assert.equal(stored.newsletter_status,'pending_confirmation');assert.equal(stored.form_type,'newsletter');
+});
+test('public contact accepts only the contact page source and keeps signup in Flodesk',async()=>{
+ const never = () => assert.fail('an unsupported submission reached a provider');
+ const p = {...payload(), source:'home', fields:{email:'test@example.com',message:'test'}};
+ assert.equal((await handleForms(req(p),env,never,undefined,true)).status,403);
+ assert.equal((await handleForms(req({...p,newsletter:true}),env,never)).status,400);
 });
 test('unconfigured service fails closed; config exposes no secrets',async()=>{
  assert.equal((await handleForms(req(payload()),{})).status,503);

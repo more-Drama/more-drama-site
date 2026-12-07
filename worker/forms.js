@@ -10,10 +10,10 @@ const sources = new Map([
   ...['more-people','more-finds','more-lifestyle','more-culture','more-connection'].map(name => [name, topic]),
 ]);
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
-const ready = env => env.FORMS_ENABLED === 'true' && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY;
-export async function handleForms(request, env, fetcher = fetch, ctx) {
+export const formsReady = env => Boolean(env.FORMS_ENABLED === 'true' && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY);
+export async function handleForms(request, env, fetcher = fetch, ctx, publicContactOnly = false) {
   const url = new URL(request.url);
-  const enabled = Boolean(ready(env)) && (!env.FORMS_PREVIEW_HOST || url.hostname === env.FORMS_PREVIEW_HOST);
+  const enabled = formsReady(env) && (!env.FORMS_PREVIEW_HOST || url.hostname === env.FORMS_PREVIEW_HOST);
   if (url.pathname === '/api/forms/config' && request.method === 'GET') {
     return json({ enabled, siteKey: enabled ? env.TURNSTILE_SITE_KEY : null });
   }
@@ -46,6 +46,10 @@ export async function handleForms(request, env, fetcher = fetch, ctx) {
     return json({ error: 'Έλεγξε τα στοιχεία και τους όρους υποβολής.' }, 400);
   }
   const schema = sources.get(source);
+  if (publicContactOnly && source !== 'partners') return json({ error: 'Αυτή η φόρμα δεν είναι διαθέσιμη.' }, 403);
+  if (!env.FORMS_PREVIEW_HOST && url.hostname === 'more-drama.gr' && body.newsletter) {
+    return json({ error: 'Για το newsletter χρησιμοποίησε τη φόρμα εγγραφής.' }, 400);
+  }
   if (body.newsletter && !schema.newsletter) return json({ error: 'Η φόρμα δεν περιλαμβάνει επιλογή newsletter.' }, 400);
   const allowed = new Set([...schema.required, ...(schema.optional || [])]);
   const clean = {};
@@ -73,7 +77,7 @@ export async function handleForms(request, env, fetcher = fetch, ctx) {
       'Content-Type': 'application/json',
     };
     const row = { id: id.toLowerCase(), source, form_type: newsletterOnly ? 'newsletter' : 'contact', email,
-      fields: clean, terms_version: '2026-12-06', newsletter_requested: body.newsletter,
+      fields: clean, terms_version: '2026-12-07-contact-v2', newsletter_requested: body.newsletter,
       newsletter_status: body.newsletter ? 'pending_confirmation' : 'not_requested' };
     const saved = await fetcher(`${table}?select=id&on_conflict=id`, {
       method: 'POST', headers: { ...headers, Prefer: 'resolution=ignore-duplicates,return=representation' },
