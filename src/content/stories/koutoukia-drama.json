@@ -389,12 +389,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-ouzeri-kalliora.webp",
-            "alt": "Τραπέζια στο πεζοδρόμιο έξω από το Ουζερί στου Καληώρα στη Δράμα",
-            "caption": "[ΦΩΤΟ] Στου Καληώρα. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/ouzeri-kalliora-drama-esoteriko-parea.webp",
+            "alt": "Εικονογράφηση: παρέα τσουγκρίζει ποτήρια σε καρό τραπέζι μέσα στο κόκκινο εσωτερικό του Καληώρα στη Δράμα",
+            "caption": "Στην υγειά μας",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/ouzeri-kalliora-drama-saganaki-gatoula.webp",
+            "alt": "Εικονογράφηση: σαγανάκι με ντομάτα σε μπρίκι στο πεζοδρόμιο του Καληώρα, με μια γάτα να κοιμάται δίπλα",
+            "caption": "Σαγανάκι στο πεζοδρόμιο",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -413,7 +424,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Ανοίγει από το μεσημέρι. Τηλέφωνο: 2521 033337. [ΕΠΙΒΕΒΑΙΩΣΗ: αριθμός οδού και ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
