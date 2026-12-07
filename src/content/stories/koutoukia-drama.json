@@ -293,12 +293,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukia-drama-tempelarxeio.webp",
-            "alt": "Μεζέδες και κρασί στο τραπέζι του Τεμπελαρχείου στη Δράμα",
-            "caption": "[ΦΩΤΟ] Τεμπελαρχείο. Δική μας λήψη.",
-            "width": 1600,
-            "height": 1067,
-            "placeholder": true
+            "src": "/media/tempelarxeio-drama-esoteriko-toixografia.webp",
+            "alt": "Εικονογράφηση: παρέες στα τραπέζια του Τεμπελαρχείου στη Δράμα, κάτω από ξύλινη οροφή και μεγάλη ασπρόμαυρη τοιχογραφία με μουσικούς",
+            "caption": "Η σάλα με την τοιχογραφία",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/tempelarxeio-drama-mezedes-trapezi.webp",
+            "alt": "Εικονογράφηση: τραπέζι από ψηλά με καλαμάκια κοτόπουλο, πανσέτα, γύρο, κεφτέδες, χαλούμι, πατάτες και τζατζίκι στο Τεμπελαρχείο στη Δράμα",
+            "caption": "Όλα στη μέση",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -317,7 +328,8 @@
           "type": "paragraph",
           "text": "**Καλό να ξέρεις:** Τηλέφωνο: 697 180 6926. [ΕΠΙΒΕΒΑΙΩΣΗ: ωράριο]"
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
