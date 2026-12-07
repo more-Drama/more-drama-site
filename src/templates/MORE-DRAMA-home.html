@@ -131,9 +131,6 @@ const rail=document.querySelector('.rail'), arrows=document.querySelectorAll('[d
 function railState(){arrows[0].disabled=rail.scrollLeft<2;arrows[1].disabled=rail.scrollWidth-rail.clientWidth-rail.scrollLeft<2}
 for(const arrow of arrows)arrow.onclick=()=>{const next=rail.children[1];if(next)rail.scrollBy({left:Number(arrow.dataset.step)*(next.offsetLeft-rail.children[0].offsetLeft),behavior:motion.matches?'instant':'smooth'})};
 rail.addEventListener('scroll',railState,{passive:true});new ResizeObserver(railState).observe(rail);railState();
-const reader=document.querySelector('#reader');
-for(const card of document.querySelectorAll('.readCard'))card.onclick=()=>location.href=["/people/i-poli-sta-cheria-tis/", "/preview/story-culture/", "/preview/story-finds/", "/preview/story-springs/"][Number(card.dataset.story)];
-reader.querySelector('.closeRead').onclick=()=>reader.close();
 for(const mood of document.querySelectorAll('.mood'))mood.onclick=()=>{const expand=mood.getAttribute('aria-expanded')==='false';document.querySelectorAll('.mood').forEach(el=>{const show=expand&&el===mood;el.setAttribute('aria-expanded',String(show));document.getElementById(el.getAttribute('aria-controls')).hidden=!show})};
 
 const moodList=document.querySelector('#mood-list'),[backMood,nextMood]=document.querySelectorAll('.moodArrows button');

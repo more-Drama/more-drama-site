@@ -40,3 +40,14 @@ test('the release includes final URLs and no navigation to preview routes', () =
     for (const script of $('script:not([src]):not([type])')) new Script($(script).html(), { filename: page });
   }
 });
+
+test('homepage event cards link to actual entries in the release agenda', () => {
+  const home = load(output.get('index.html'));
+  const events = load(output.get('events/index.html'));
+  const ids = new Set(events('details.event').map((_, event) => events(event).attr('id')).get());
+  for (const card of home('#weekend article')) {
+    const url = new URL(home(card).find('h4 a').attr('href'), origin);
+    assert.equal(url.pathname, '/event/');
+    assert.ok(ids.has(`event-${url.searchParams.get('id')}`), url.href);
+  }
+});

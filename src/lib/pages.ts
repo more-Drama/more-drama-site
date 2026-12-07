@@ -408,6 +408,33 @@ export async function preparePage(key: string, story?: Story) {
   if (key === 'home') {
     title = 'more Drama | Ιστορίες και εκδηλώσεις στη Δράμα';
     $('.hero .cta').text('Αυτό το Σαββατοκύριακο ↓');
+    const firstDay = new Date(`${athensToday()}T12:00:00Z`);
+    const weekday = firstDay.getUTCDay();
+    if (weekday >= 1 && weekday <= 4) firstDay.setUTCDate(firstDay.getUTCDate() + 5 - weekday);
+    const lastDay = new Date(firstDay);
+    lastDay.setUTCDate(lastDay.getUTCDate() + (7 - firstDay.getUTCDay()) % 7);
+    const firstDate = firstDay.toISOString().slice(0, 10);
+    const lastDate = lastDay.toISOString().slice(0, 10);
+    const weekend = allEvents.filter(event => event.date >= firstDate && event.date <= lastDate).slice(0, 3);
+    const monthStart = new Date(Date.UTC(firstDay.getUTCFullYear(), firstDay.getUTCMonth(), 1));
+    const daysInMonth = new Date(Date.UTC(firstDay.getUTCFullYear(), firstDay.getUTCMonth() + 1, 0)).getUTCDate();
+    const monthLabel = new Intl.DateTimeFormat('el-GR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(monthStart);
+    const calendar = $('#weekend .calendar');
+    $('#weekend .month').text(monthLabel);
+    calendar.attr('aria-label', `Ημερολόγιο · ${monthLabel}`).children(':not(.dow)').remove();
+    calendar.append('<span></span>'.repeat((monthStart.getUTCDay() + 6) % 7));
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = `${firstDate.slice(0, 7)}-${String(day).padStart(2, '0')}`;
+      calendar.append(weekend.some(event => event.date === date)
+        ? `<button class="day circ" aria-label="Εκδηλώσεις στις ${day} · ${escape(monthLabel)}" aria-pressed="false">${day}</button>`
+        : `<span class="day">${day}</span>`);
+    }
+    const items = $('#weekend .items');
+    items.children('article').remove();
+    items.children('#listTitle').after(weekend.length ? weekend.map(event => {
+      const { day, dow } = eventParts(event);
+      return `<article data-day="${day}"><div class="date">${day}<small>${dow.slice(0, 3).toUpperCase()}</small></div><div><h4><a href="/event/?id=${escape(event.id)}">${escape(event.title)}</a></h4><p>${escape([event.time, event.place].filter(Boolean).join(' · '))}</p></div></article>`;
+    }).join('') : '<p>Δεν υπάρχουν ακόμη καταχωρισμένες εκδηλώσεις για αυτό το Σαββατοκύριακο.</p>');
     // «Νέες περιπλανήσεις»: τρία πραγματικά άρθρα, πρώτα όσα έχουν ήδη φωτογραφία.
     const others = stories.filter(s => worldOf(s) !== 'people');
     const wander = [...others.filter(s => !s.cover.placeholder), ...others.filter(s => s.cover.placeholder)].slice(0, 3);
@@ -419,9 +446,10 @@ export async function preparePage(key: string, story?: Story) {
     });
     if (wander[2]) $('.cutwater').replaceWith(`<figure class="cutwaterStory"><div class="waterCrop">${wanderImage(wander[2])}</div>${wanderCaption(wander[2])}</figure>`);
     else $('.cutwater').remove();
+    if (!wander.length) $('.cutpage').remove();
     // «more to Explore»: όλα τα πραγματικά άρθρα, ως κανονικοί σύνδεσμοι.
     $('#latest-blog .rail').html(stories.map(s => `<li><a class="readCard" href="${storyUrl(s)}"><span class="picture">${imageHtml(s.cover)}</span><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])} · ${escape(s.displayDate)}</small><strong>${escape(s.title)}</strong></a></li>`).join(''));
-    $('#reader .storyText').remove();
+    $('#reader').remove();
     $('footer').first().html('<a href="/contact/">Συνεργασίες</a> · Τα φωτογραφικά κοντινά των διαθέσεων δημιουργήθηκαν με AI. Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Agia_Varvara_Park_and_Saint_Barbara_Church_in_Drama.jpg">Мико / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Περικοπή και σκίαση.');
     $('body').append('<script src="/wanderings-type.js"></script><script src="/home-type.js"></script>');
     const tip = $('#community form.tip');
