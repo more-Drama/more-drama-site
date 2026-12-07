@@ -1,6 +1,32 @@
 (() => {
   const states = new WeakMap();
   const forms = [...document.querySelectorAll('form[data-intake]')];
+  for (const signup of document.querySelectorAll('[data-newsletter-signup]')) {
+    const button = signup.querySelector('button');
+    const status = signup.querySelector('[data-newsletter-status]');
+    const container = signup.querySelector('[id^="fd-form-"]');
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      status.hidden = false;
+      status.textContent = 'Φόρτωση της φόρμας…';
+      const script = document.createElement('script');
+      script.type = 'module';
+      script.src = 'https://assets.flodesk.com/universal.mjs';
+      window.FlodeskObject = 'fd';
+      window.fd ||= function () { (window.fd.q ||= []).push(arguments); };
+      script.onload = () => {
+        window.fd('form', { formId: container.id.slice('fd-form-'.length), containerEl: '#' + container.id });
+        button.hidden = true;
+        status.hidden = true;
+      };
+      script.onerror = () => {
+        script.remove();
+        button.disabled = false;
+        status.textContent = 'Η φόρμα του Flodesk δεν φορτώθηκε. Δοκίμασε ξανά.';
+      };
+      document.head.append(script);
+    });
+  }
   // Capture before the prototype's inline submit handlers (which reset the form).
   document.addEventListener('submit', async event => {
     const form = event.target;
@@ -30,6 +56,8 @@
       const result = await response.json();
       if (!response.ok || !result.ok) throw Error(result.error || 'Δεν επιβεβαιώθηκε η αποθήκευση. Δοκίμασε ξανά.');
       output.textContent = result.message;
+      const signup = form.nextElementSibling;
+      if (data.has('newsletter') && signup?.matches('[data-newsletter-signup]')) signup.hidden = false;
       form.reset(); state.fingerprint = null;
     } catch (error) {
       output.textContent = error.message || 'Πρόβλημα σύνδεσης. Τα στοιχεία σου παραμένουν στη φόρμα.';

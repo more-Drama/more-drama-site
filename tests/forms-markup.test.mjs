@@ -32,6 +32,14 @@ for (const path of htmlFiles) {
    delete fields.newsletter;
    const opt = form.find('[name=newsletter]');
    assert.equal(opt.is('[checked]'), false);
+   const newsletterStep = form.next('[data-newsletter-signup]');
+   assert.equal(newsletterStep.length, opt.length);
+   if (opt.length) {
+    assert.ok(newsletterStep.is('[hidden]'));
+    assert.equal(newsletterStep.find('button[type="button"]').length, 1);
+    assert.equal(newsletterStep.find('[id^="fd-form-"]').length, 1);
+    assert.equal(newsletterStep.find('script').length, 0);
+   }
    async function check(fields, newsletter, expected) {
     let stored;
     const origin = 'https://' + env.FORMS_PREVIEW_HOST;
