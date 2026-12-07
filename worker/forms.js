@@ -14,7 +14,8 @@ const turnstileErrors = new Set([
   'missing-input-secret', 'invalid-input-secret', 'missing-input-response',
   'invalid-input-response', 'bad-request', 'timeout-or-duplicate', 'internal-error',
 ]);
-export const formsReady = env => Boolean(env.FORMS_ENABLED === 'true' && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY && env.TURNSTILE_SECRET_KEY?.trim() && env.TURNSTILE_SITE_KEY);
+const storageError = 'Δεν επιβεβαιώθηκε η αποθήκευση. Τα στοιχεία σου παραμένουν στη φόρμα· δοκίμασε ξανά.';
+export const formsReady = env => Boolean(env.FORMS_ENABLED === 'true' && env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY?.trim() && env.TURNSTILE_SECRET_KEY?.trim() && env.TURNSTILE_SITE_KEY);
 export async function handleForms(request, env, fetcher = fetch, ctx, publicContactOnly = false) {
   const url = new URL(request.url);
   const enabled = formsReady(env) && (!env.FORMS_PREVIEW_HOST || url.hostname === env.FORMS_PREVIEW_HOST);
@@ -84,9 +85,11 @@ export async function handleForms(request, env, fetcher = fetch, ctx, publicCont
       return json({ error: 'Επανάλαβε τον έλεγχο ασφαλείας.' }, 403);
     }
     const table = `${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/form_requests`;
+    const storageKey = env.SUPABASE_SERVICE_ROLE_KEY.trim();
     const headers = {
-      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-      ...(env.SUPABASE_SERVICE_ROLE_KEY.startsWith('sb_secret_') ? {} : { Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` }),
+      apikey: storageKey,
+      ...(storageKey.startsWith('sb_secret_') ? {} : { Authorization: `Bearer ${storageKey}` }),
+      'User-Agent': 'more-drama-forms/1.0',
       'Content-Type': 'application/json',
     };
     const row = { id: id.toLowerCase(), source, form_type: newsletterOnly ? 'newsletter' : 'contact', email,
@@ -97,7 +100,15 @@ export async function handleForms(request, env, fetcher = fetch, ctx, publicCont
       body: JSON.stringify(row),
       signal: AbortSignal.timeout(10000),
     });
-    if (!saved.ok) throw Error('storage');
+    if (!saved.ok) {
+      const problem = await saved.json().catch(() => null);
+      const code = saved.headers.get('sb-error-code') || problem?.code;
+      console.warn('Supabase form insert rejected', {
+        status: saved.status,
+        code: typeof code === 'string' && /^(?:[0-9A-Z]{5}|PGRST[0-9A-Z]{3}|UNAUTHORIZED_[A-Z_]{1,48})$/.test(code) ? code : undefined,
+      });
+      return json({ error: storageError }, 503);
+    }
     // A conflict returns no inserted rows. Never send on a duplicate request.
     if (env.FORM_MAIL) {
       const inserted = await saved.json();
@@ -111,7 +122,7 @@ export async function handleForms(request, env, fetcher = fetch, ctx, publicCont
       ? 'Το αίτημα εγγραφής αποθηκεύτηκε. Η συνδρομή δεν έχει ενεργοποιηθεί ακόμη.'
       : 'Το μήνυμά σου αποθηκεύτηκε. Ευχαριστούμε! Θα επικοινωνήσουμε στο email σου.' });
   } catch {
-    // Never log submission contents or provider responses containing personal data.
-    return json({ error: 'Δεν επιβεβαιώθηκε η αποθήκευση. Τα στοιχεία σου παραμένουν στη φόρμα· δοκίμασε ξανά.' }, 503);
+    console.warn('Contact form provider request failed');
+    return json({ error: storageError }, 503);
   }
 }
