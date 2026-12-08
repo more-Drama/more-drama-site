@@ -385,13 +385,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/taverna-lisse-ochyro-drama-trapezi-kreatika.webp",
-            "alt": "Εικονογράφηση: γεμάτο τραπέζι με μπιφτέκια, λουκάνικο και ορεκτικά στην Taverna Lisse στο Οχυρό Δράμας",
-            "caption": "Μπιφτέκι, λουκάνικο, και έρχονται κι άλλα",
-            "width": 1200,
-            "height": 1200,
-            "natural": true,
-            "placeholder": true
+            "src": "/media/taverna-lisse-ochyro-drama-parea-petrinos-toichos.webp",
+            "alt": "Εικονογράφηση: παρέα σε καρό τραπέζι με σουβλάκι και λουκάνικο στην Taverna Lisse στο Οχυρό, με πέτρινους τοίχους",
+            "caption": "Παρέα και ψητά στην Taverna Lisse",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
