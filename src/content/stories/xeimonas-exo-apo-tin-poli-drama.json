@@ -329,13 +329,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/to-fragma-lefkogeia-kotopoulo-karvouna-patates.webp",
-            "alt": "Εικονογράφηση: κοτόπουλο στα κάρβουνα με τηγανητές πατάτες Νευροκοπίου στην ταβέρνα Το Φράγμα στα Λευκόγεια Δράμας",
-            "caption": "Πατάτες Νευροκοπίου, φυσικά",
-            "width": 1200,
-            "height": 1200,
-            "natural": true,
-            "placeholder": true
+            "src": "/media/taverna-to-fragma-lefkogeia-nevrokopi-salla.webp",
+            "alt": "Εικονογράφηση: η σάλα της ταβέρνας Το Φράγμα στα Λευκόγεια με τούβλινη κολόνα, ξύλινο ταβάνι και ασπρόμαυρες φωτογραφίες στον τοίχο",
+            "caption": "Στο Φράγμα, με τις παλιές φωτογραφίες στον τοίχο",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
