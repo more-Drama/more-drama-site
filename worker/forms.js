@@ -68,7 +68,9 @@ export async function handleForms(request, env, fetcher = fetch, ctx, publicCont
       schema.required.some(key => !clean[key])) {
     return json({ error: 'Συμπλήρωσε όλα τα απαραίτητα πεδία και έγκυρο email.' }, 400);
   }
-  const storageKey = env.SUPABASE_SERVICE_ROLE_KEY.trim();
+  const suppliedKey = env.SUPABASE_SERVICE_ROLE_KEY.trim();
+  // Supabase's secret keys have no whitespace. Remove line breaks from a pasted key.
+  const storageKey = suppliedKey.startsWith('sb_secret_') ? suppliedKey.replace(/[\s\u200B]/gu, '') : suppliedKey;
   const modernKey = storageKey.startsWith('sb_secret_');
   const keyType = modernKey ? 'secret' : storageKey.startsWith('sb_publishable_') ? 'publishable' : 'legacy-or-unrecognized';
   let stage = 'turnstile';
