@@ -163,13 +163,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/potamoi-drama-limni-thisavrou-xioni-falakro.webp",
-            "alt": "Εικονογράφηση: η λίμνη του Θησαυρού στους Ποταμούς Δράμας, με τη χιονισμένη κορυφή του Φαλακρού στο βάθος",
-            "caption": "Η λίμνη, με το Φαλακρό από πάνω",
-            "width": 1200,
-            "height": 1200,
-            "natural": true,
-            "placeholder": true
+            "src": "/media/limni-thisavrou-potamoi-drama-varka.webp",
+            "alt": "Η λίμνη του Θησαυρού ανάμεσα σε δασωμένα βουνά με φθινοπωρινά χρώματα, με σχεδιασμένη βάρκα με κουπιά στο νερό, κοντά στους Ποταμούς Δράμας",
+            "caption": "Η λίμνη του Θησαυρού. Φωτογραφία: Χρήστος Παναγιώτου",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
