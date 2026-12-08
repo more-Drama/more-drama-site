@@ -246,13 +246,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/loutra-agkistrou-serres-vyzantino-xamam.webp",
-            "alt": "Εικονογράφηση: πέτρινος θόλος με φωτεινά ανοίγματα πάνω από τη στρογγυλή δεξαμενή του βυζαντινού χαμάμ στα Λουτρά Αγκίστρου Σερρών",
-            "caption": "Ατμός κάτω από τον βυζαντινό θόλο",
+            "src": "/media/agkistro-serron-xorio-mpeles-thea.webp",
+            "alt": "Εικονογράφηση: το χωριό Άγκιστρο Σερρών με τα κεραμιδένια σπίτια ανάμεσα σε πράσινα χωράφια, με τα βουνά του Μπέλες στο βάθος",
+            "caption": "Το Άγκιστρο, κάτω από το Μπέλες",
             "width": 1200,
             "height": 1200,
-            "natural": true,
-            "placeholder": true
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/loutra-agkistrou-serres-pisina-marmarina-stomia.webp",
+            "alt": "Εικονογράφηση: γυναίκα και άντρας σε πισίνα με ζεστό νερό, κάτω από μαρμάρινη πρόσοψη με κίονες και δύο στόμια που ρίχνουν νερό",
+            "caption": "Ζεστό νερό από τα στόμια",
+            "width": 1200,
+            "height": 1200,
+            "natural": true
           }
         },
         {
