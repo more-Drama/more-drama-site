@@ -195,13 +195,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/koutoukaki-sofis-potamoi-pestrofa-limni.webp",
-            "alt": "Εικονογράφηση: πιάτο με τηγανητή πέστροφα και λεμόνι σε τραπέζι δίπλα στο παράθυρο, με θέα στη λίμνη, στο Κουτουκάκι της Σόφης στους Ποταμούς",
-            "caption": "Πέστροφα με θέα στο νερό",
-            "width": 1200,
-            "height": 1200,
-            "natural": true,
-            "placeholder": true
+            "src": "/media/koutoukaki-sofis-potamoi-trapezia-limni.webp",
+            "alt": "Εικονογράφηση: ζευγάρι πίνει καφέ σε τραπέζι δίπλα στη λίμνη, κάτω από φθινοπωρινά πλατάνια, στο Κουτουκάκι της Σόφης στους Ποταμούς Δράμας",
+            "caption": "Καφές δίπλα στο νερό",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
