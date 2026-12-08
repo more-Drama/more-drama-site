@@ -23,8 +23,8 @@
   },
   "cover": {
     "src": "/media/cozy-kafe-drama-polaroid-trapezi.webp",
-    "alt": "Εικονογράφηση: οκτώ polaroid με τα cozy καφέ της Δράμας πάνω σε ξύλινο τραπέζι: Belluga, Bonjour, τARTα, Αρχοντικό, Agathangelu, La Vigne, Γλυκό Καφέ και Nama",
-    "caption": "Τα cozy καφέ της λίστας.",
+    "alt": "Εικονογράφηση: εννιά polaroid με τα cozy καφέ της Δράμας πάνω σε ξύλινο τραπέζι: Belluga, Bonjour, τARTα, Αρχοντικό, Kaktus, La Vigne, Agathangelu, Γλυκό Καφέ και Nama",
+    "caption": "Τα εννιά cozy καφέ της λίστας.",
     "width": 2400,
     "height": 1600
   },
@@ -259,22 +259,22 @@
           "type": "image",
           "image": {
             "src": "/media/kaktus-espresso-bar-drama-bar-xylo.webp",
-            "alt": "Εικονογράφηση: ο ξύλινος πάγκος και τα χειροποίητα πλακάκια του Kaktus Espresso Bar στη Δράμα",
+            "alt": "Εικονογράφηση: ξύλινο τραπέζι με καφέ μπροστά στον πάγκο με τα γαλάζια πλακάκια και τα κρεμαστά φωτιστικά στο Kaktus Espresso Bar στη Δράμα",
             "caption": "Ο πάγκος",
             "width": 1254,
             "height": 1254,
-            "placeholder": true
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
             "src": "/media/kaktus-espresso-bar-drama-espresso.webp",
-            "alt": "Εικονογράφηση: espresso στο Kaktus Espresso Bar στη Δράμα",
+            "alt": "Εικονογράφηση: espresso τρέχει από τη μηχανή σε καφέ φλιτζάνι με το λογότυπο του Kaktus Espresso Bar στη Δράμα",
             "caption": "Espresso",
             "width": 1254,
             "height": 1254,
-            "placeholder": true
+            "natural": true
           }
         },
         {
