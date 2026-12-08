@@ -134,13 +134,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/thermia-paranestiou-drama-tsigkines-parages.webp",
-            "alt": "Εικονογράφηση: μικρές τσίγκινες και ξύλινες παράγκες με ατμό από τις καμινάδες στις θερμές πηγές των Θερμιών Παρανεστίου, στο δάσος της Ροδόπης",
+            "src": "/media/thermia-paranestiou-drama-monopati-tsigkines-parages.webp",
+            "alt": "Εικονογράφηση: γυναίκα με χειμωνιάτικο παλτό και πλεκτό σκούφο περπατά στο μονοπάτι ανάμεσα στις τσίγκινες και ξύλινες παράγκες των Θερμιών Παρανεστίου",
             "caption": "Ένας οικισμός μόνο για μπάνιο",
             "width": 1200,
             "height": 1200,
-            "natural": true,
-            "placeholder": true
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/thermia-paranestiou-drama-gourna-mesa-se-paragka.webp",
+            "alt": "Εικονογράφηση: τσιμεντένια γούρνα με σκαλιά και γαλαζοπράσινο ζεστό νερό μέσα σε τσίγκινη παράγκα στα Θερμιά Παρανεστίου, με τον σωλήνα της πηγής",
+            "caption": "Η γούρνα πίσω από την πόρτα",
+            "width": 1200,
+            "height": 1200,
+            "natural": true
           }
         },
         {
