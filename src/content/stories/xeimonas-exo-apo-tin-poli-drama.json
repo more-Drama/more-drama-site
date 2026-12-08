@@ -1,6 +1,6 @@
 {
   "slug": "xeimonas-exo-apo-tin-poli-drama",
-  "status": "draft",
+  "status": "published",
   "category": "culture",
   "world": "culture",
   "kicker": "Οδηγός · Outside",
@@ -390,25 +390,23 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/lailias-serres-katafygio-xionismeno-dasos.webp",
-            "alt": "Εικονογράφηση: το ορειβατικό καταφύγιο του Λαϊλιά μέσα σε χιονισμένο δάσος, με καπνό από την καμινάδα",
-            "caption": "Καπνός από το καταφύγιο",
-            "width": 1200,
-            "height": 1200,
-            "natural": true,
-            "placeholder": true
+            "src": "/media/lailias-serres-xionismeno-dasos-xionanthropos.webp",
+            "alt": "Εικονογράφηση: χιονισμένο πευκοδάσος στον Λαϊλιά Σερρών, με σχεδιασμένο χιονάνθρωπο στο χιόνι και βουνά στο βάθος",
+            "caption": "Ένας χιονάνθρωπος στο δάσος",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/lailias-katafygio-tzaki-zesto-rofima.webp",
-            "alt": "Εικονογράφηση: κούπα με ζεστό ρόφημα και σπιτικό γλυκό δίπλα στο τζάκι του ορειβατικού καταφυγίου Λαϊλιά",
-            "caption": "Ζεστό, δίπλα στο τζάκι",
-            "width": 1200,
-            "height": 1200,
-            "natural": true,
-            "placeholder": true
+            "src": "/media/lailias-serres-oreivatiko-katafygio.webp",
+            "alt": "Εικονογράφηση: το πέτρινο ορειβατικό καταφύγιο του Λαϊλιά με τη ξύλινη βεράντα, ανάμεσα σε ψηλά πεύκα, στο απογευματινό φως",
+            "caption": "Το καταφύγιο, στο απογευματινό φως",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
