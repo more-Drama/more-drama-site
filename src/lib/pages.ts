@@ -418,7 +418,7 @@ export async function preparePage(key: string, story?: Story) {
       $('.topics .spread').replaceWith(`<div class="cultureGrid">${people.map(card).join('')}</div>`);
     } else {
       $('.split36, .peopleEd .pull37').remove();
-      $('.topics .spread').replaceWith('<p class="worldSoon">Οι ιστορίες του more People ετοιμάζονται.</p>');
+      $('.topics .spread').replaceWith('<p class="worldSoon">Οι πρώτοι άνθρωποι που θα γνωρίσεις εδώ ετοιμάζονται. Έχεις κάποιον στο μυαλό σου; Πες μας παρακάτω.</p>');
     }
   }
   if (key === 'home') {
