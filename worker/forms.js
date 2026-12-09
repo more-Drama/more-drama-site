@@ -68,6 +68,12 @@ export async function handleForms(request, env, fetcher = fetch, ctx, publicCont
       schema.required.some(key => !clean[key])) {
     return json({ error: 'Συμπλήρωσε όλα τα απαραίτητα πεδία και έγκυρο email.' }, 400);
   }
+  const suppliedKey = env.SUPABASE_SERVICE_ROLE_KEY.trim();
+  // Supabase's secret keys have no whitespace. Remove line breaks from a pasted key.
+  const storageKey = suppliedKey.startsWith('sb_secret_') ? suppliedKey.replace(/[\s\u200B]/gu, '') : suppliedKey;
+  const modernKey = storageKey.startsWith('sb_secret_');
+  const keyType = modernKey ? 'secret' : storageKey.startsWith('sb_publishable_') ? 'publishable' : 'legacy-or-unrecognized';
+  let stage = 'turnstile';
   try {
     const verification = await fetcher('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -84,11 +90,11 @@ export async function handleForms(request, env, fetcher = fetch, ctx, publicCont
       });
       return json({ error: 'Επανάλαβε τον έλεγχο ασφαλείας.' }, 403);
     }
+    stage = 'supabase-insert';
     const table = `${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/form_requests`;
-    const storageKey = env.SUPABASE_SERVICE_ROLE_KEY.trim();
     const headers = {
       apikey: storageKey,
-      ...(storageKey.startsWith('sb_secret_') ? {} : { Authorization: `Bearer ${storageKey}` }),
+      ...(modernKey ? {} : { Authorization: `Bearer ${storageKey}` }),
       'User-Agent': 'more-drama-forms/1.0',
       'Content-Type': 'application/json',
     };
@@ -105,12 +111,14 @@ export async function handleForms(request, env, fetcher = fetch, ctx, publicCont
       const code = saved.headers.get('sb-error-code') || problem?.code;
       console.warn('Supabase form insert rejected', {
         status: saved.status,
+        keyType,
         code: typeof code === 'string' && /^(?:[0-9A-Z]{5}|PGRST[0-9A-Z]{3}|UNAUTHORIZED_[A-Z_]{1,48})$/.test(code) ? code : undefined,
       });
       return json({ error: storageError }, 503);
     }
     // A conflict returns no inserted rows. Never send on a duplicate request.
     if (env.FORM_MAIL) {
+      stage = 'supabase-insert-response';
       const inserted = await saved.json();
       if (inserted[0]?.id === row.id) {
         const task = notify(env, row, table, headers, fetcher);
@@ -122,7 +130,11 @@ export async function handleForms(request, env, fetcher = fetch, ctx, publicCont
       ? 'Το αίτημα εγγραφής αποθηκεύτηκε. Η συνδρομή δεν έχει ενεργοποιηθεί ακόμη.'
       : 'Το μήνυμά σου αποθηκεύτηκε. Ευχαριστούμε! Θα επικοινωνήσουμε στο email σου.' });
   } catch {
-    console.warn('Contact form provider request failed');
+    console.warn('Contact form provider request failed', {
+      stage,
+      keyType,
+      keyIsHeaderSafe: /^[\x21-\x7e]+$/.test(storageKey),
+    });
     return json({ error: storageError }, 503);
   }
 }
