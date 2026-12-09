@@ -19,12 +19,11 @@
   "title": "MORE DRAMA, less drama",
   "intro": "Τι αγαπάμε στη ζωή στη Δράμα, και γιατί σχεδόν κάθε «δεν έχει τίποτα» είναι στην πραγματικότητα θέμα σύγκρισης.",
   "cover": {
-    "width": 1600,
-    "height": 1067,
-    "caption": "[ΦΩΤΟ ΕΞΩΦΥΛΛΟΥ] Από το γύρισμα του Reel.",
-    "placeholder": true,
-    "src": "/media/more-drama-less-drama-gyalia-agia-varvara.webp",
-    "alt": "Γυαλιά ηλίου που καθρεφτίζουν το νερό της Αγίας Βαρβάρας στη Δράμα"
+    "width": 1743,
+    "height": 752,
+    "caption": "Οι πηγές της Αγίας Βαρβάρας. Πηγή: visitgreece.gr",
+    "src": "/media/piges-agias-varvaras-drama-exofyllo-less-drama.webp",
+    "alt": "Οι πηγές της Αγίας Βαρβάρας στη Δράμα με καθαρό τιρκουάζ νερό, πέτρινο τοίχο και τα σπίτια της πόλης από πίσω"
   },
   "blocks": [
     {
