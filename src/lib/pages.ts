@@ -169,6 +169,8 @@ function blocksHtml(story: Story) {
         text.push(agendaHtml(item.view));
       } else if (item.type === 'cinema') {
         text.push(cinemaHtml());
+      } else if (item.type === 'youtube') {
+        text.push(`<figure class="ytEmbed"><div class="ytFrame"><iframe src="https://www.youtube-nocookie.com/embed/${escape(item.id)}?rel=0" title="${escape(item.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption>${inline(item.caption)}</figcaption></figure>`);
       } else if (item.type === 'moments') {
         text.push(`<div class="moments">${item.items.map(m => `<details class="moment"><summary><time${m.date ? ` datetime="${escape(m.date)}"` : ''}><b>${escape(m.day)}</b>${m.month ? `<i>${escape(m.month)}</i>` : ''}${m.weekday ? `<small>${escape(m.weekday)}</small>` : ''}</time><span><strong>${escape(m.title)}</strong>${m.meta ? `<small>${escape(m.meta)}</small>` : ''}</span></summary><p>${inline(m.text)}</p></details>`).join('')}</div>`);
       } else if (item.type === 'link') {
