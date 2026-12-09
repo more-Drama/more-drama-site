@@ -66,7 +66,7 @@
   #partners46 .packageCopy { padding: 24px 20px 28px; }
 }
 .linkArrow {
-  display: inline-block !important;
+  display: inline !important;
   position: static !important;
   font-family: Arial, sans-serif !important;
   font-size: .65em !important;
@@ -75,12 +75,13 @@
   color: #7a9ea6 !important;
   line-height: 1 !important;
   vertical-align: .1em;
+  font-variant-emoji: text;
 }
 #guides43 .guideInstructions { max-width: 65ch; margin: 0; font: 16px/1.6 A, Arial, sans-serif; }
 #guides43 .gindex > .gwrap { padding-top: 20px; padding-bottom: 20px; }
 #guides43 .contact44 > .gwrap { padding-top: 24px; }
 .peopleStory .coverInner h1 { font-family: I, Georgia, serif; font-style: italic; }
-.peopleStory a.discoverMore { display: block; }
+.journal a.discoverMore { display: block; }
 .peopleStory .imageStory { font: 18px/1.55 G, Georgia, serif; margin: 18px 0 0; }
 .mast .worlds-link { padding-block: 10px; }
 .mast > nav { gap: 18px; }

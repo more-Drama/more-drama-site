@@ -334,7 +334,7 @@ export async function preparePage(key: string, story?: Story) {
         .replace("anchor:qs.get('anchor')||'2026-11-16'", "anchor:qs.get('anchor')||e?.date||''")
         .replace("'#event-'+(e?.day||'')", "'#event-'+(e?.id||'')")
         .replace("n.dataset.field==='date'?e.dow+' '+e.day+' Νοεμβρίου':e[n.dataset.field]", "n.dataset.field==='date'?e.long:e[n.dataset.field]")
-        .replace("document.querySelector('.intro').textContent=e.desc", "document.querySelector('.intro').textContent=e.desc;document.querySelector('.detailMeta').textContent=e.organizer?'Διοργάνωση: '+e.organizer:'';const st=document.querySelector('.eventStory');if(st&&e.article){st.hidden=false;const a=st.querySelector('a');a.href=e.article.href;a.textContent='Διάβασε την ιστορία: '+e.article.title+' ↗'}"));
+        .replace("document.querySelector('.intro').textContent=e.desc", "document.querySelector('.intro').textContent=e.desc;document.querySelector('.detailMeta').textContent=e.organizer?'Διοργάνωση: '+e.organizer:'';const st=document.querySelector('.eventStory');if(st&&e.article){st.hidden=false;const a=st.querySelector('a');a.href=e.article.href;a.textContent='Διάβασε την ιστορία: '+e.article.title+' ↗︎'}"));
     });
   }
   $('a[href="/people/i-poli-sta-cheria-tis/"]').attr('href', peopleLink);
@@ -546,7 +546,7 @@ export async function preparePage(key: string, story?: Story) {
   $('head').append('<style>.journal .opening img,.journal .closing img,.journal .contactSheet img,.journal .discoverMore img,.peopleEd .split36 img{height:auto}.peopleEd .split36 figure{display:flex;align-items:center}</style>');
   $('a,button,summary').find('*').addBack().contents().each((_, node) => {
     if (node.type === 'text' && node.data.includes('↗')) {
-      $(node).replaceWith(escape(node.data).replaceAll('↗', '<span class="linkArrow" aria-hidden="true">↗</span>'));
+      $(node).replaceWith(escape(node.data.replaceAll(' ↗', '\u00A0↗')).replaceAll('↗', '<span class="linkArrow" aria-hidden="true">↗\uFE0E</span>'));
     }
   });
   $('script').each((_, el) => {
