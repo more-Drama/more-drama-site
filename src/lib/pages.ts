@@ -139,7 +139,7 @@ const AGENDA_SCRIPT = `<script>(()=>{const t=new Date().toLocaleDateString('sv-S
 // έχει λήξει, ένα σημείωμα με link στην πηγή.
 type OlympiaFilm = { title: string; original?: string; genre?: string; duration?: string; schedule: string; shows: Record<string, string[]>; unparsed?: boolean };
 const olympia = olympiaData as { source: string; weekStart: string; weekEnd: string; films: OlympiaFilm[] };
-const OLYMPIA_PHONE = '25210 37257';
+const OLYMPIA_PHONE = '2521 037237';
 function cinemaHtml() {
   const { weekStart, weekEnd, films, source } = olympia;
   const days: string[] = [];
