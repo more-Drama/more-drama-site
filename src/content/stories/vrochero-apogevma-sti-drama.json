@@ -125,12 +125,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/kinimatografos-olympia-drama-vrochi.webp",
-            "alt": "Η είσοδος του κινηματογράφου Ολύμπια στην Ελ. Βενιζέλου της Δράμας, ένα βροχερό απόγευμα",
-            "caption": "Ολύμπια, με βροχή",
+            "src": "/media/kinimatografos-olympia-drama-sourouppo.webp",
+            "alt": "Εικονογράφηση: ο κινηματογράφος Ολύμπια στην Ελ. Βενιζέλου στη Δράμα στο σούρουπο, με την κόκκινη φωτεινή επιγραφή ΟΛΥΜΠΙΑ και τις αφίσες στην είσοδο",
+            "caption": "Ολύμπια, στο σούρουπο",
             "width": 1200,
             "height": 1200,
-            "placeholder": true
+            "natural": true
           }
         },
         {
