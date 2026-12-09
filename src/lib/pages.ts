@@ -254,6 +254,20 @@ export async function preparePage(key: string, story?: Story) {
       if (guided.some(s => s.moods!.includes(mood as never))) continue;
       $(`#guides43 .tip44[data-tip="${mood}"]`).html(`<h3>${MOOD_NAMES[mood]}: έρχεται σύντομα</h3><p>Ο οδηγός ${MOOD_NAMES[mood].toLowerCase()} ετοιμάζεται. Μέχρι τότε, δες όλες τις προτάσεις μας ή την ατζέντα της πόλης.</p>`).addClass('soon44');
     }
+    // «Δωρεάν»: μόνο δωρεάν εκδηλώσεις της ατζέντας (price «Δωρεάν»), όχι άρθρα με μέρη που μπορεί να έχουν εισιτήριο.
+    // Οι ημερήσιες εγγραφές της Ονειρούπολης γίνονται μία γραμμή, για να μη γεμίζει η λίστα με την ίδια εκδήλωση.
+    // Οι παράλληλες εκδηλώσεις της Ονειρούπολης μπαίνουν μόνο αν το πρόγραμμα γράφει ρητά ελεύθερη είσοδο.
+    const surelyFree = (e: EventItem) => e.price === 'Δωρεάν' && (!e.organizer?.startsWith('Παράλληλη') || /ελεύθερη|δωρεάν/i.test(e.desc || ''));
+    const freeUpcoming = allEvents.filter(e => e.date >= athensToday() && surelyFree(e));
+    const freeList = freeUpcoming.filter(e => !e.id.startsWith('oneiroupoli-programma-')).slice(0, 8);
+    const oneiroupoliDays = freeUpcoming.filter(e => e.id.startsWith('oneiroupoli-programma-'));
+    const freeItems = freeList.map(e => { const p = eventParts(e); return `<li data-date="${e.date}"><time datetime="${e.date}">${p.day.padStart(2, '0')}/${p.month}</time><span><a href="/event/?id=${escape(e.id)}">${escape(e.title)}</a></span></li>`; });
+    if (oneiroupoliDays.length) {
+      const last = eventParts(oneiroupoliDays[oneiroupoliDays.length - 1]);
+      freeItems.push(`<li><time>έως ${last.day.padStart(2, '0')}/${last.month}</time><span><a href="/event/?id=${escape(oneiroupoliDays[0].id)}">Ονειρούπολη: ανοιχτή κάθε μέρα, με δωρεάν δράσεις</a></span></li>`);
+    }
+    $('#guides43 .tip44[data-tip="free"]').removeClass('soon44').html('<h3>Μόνο δωρεάν</h3><p>Εδώ μπαίνουν μόνο εκδηλώσεις χωρίς εισιτήριο. Για τις ώρες και τις λεπτομέρειες, πάτα στην καθεμία.</p>');
+    $('#guides43 .grid44').after(`<section class="guideAgenda guideFree" data-tip="free" hidden aria-labelledby="guideFreeTitle"><div class="guideAgendaHead"><h2 id="guideFreeTitle">Δωρεάν εκδηλώσεις</h2><a href="/events/">Όλη η ατζέντα ↗</a></div>${freeItems.length ? `<ol>${freeItems.join('')}</ol>` : '<p>Αυτές τις μέρες δεν έχουμε δωρεάν εκδήλωση στην ατζέντα. Ξαναδές σύντομα.</p>'}<script>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});for(const li of document.querySelectorAll('.guideFree li[data-date]'))if(li.dataset.date<t)li.remove()}</script></section>`);
     const upcoming = allEvents.filter(e => e.date >= athensToday()).slice(0, 4)
       .map(e => { const p = eventParts(e); return [e.date, `${p.day.padStart(2, '0')}/${p.month}`, e.title]; });
     $('#guides43 .gindex > .gwrap').append(`<section class="guideAgenda" aria-labelledby="guideAgendaTitle"><div class="guideAgendaHead"><h2 id="guideAgendaTitle"><em>more</em> Events</h2><a href="/events/">Δες την ατζέντα ↗</a></div><ol>${upcoming.map(([date, label, title]) => `<li><time datetime="${date}">${label}</time><span>${escape(title)}</span></li>`).join('')}</ol></section>`);
