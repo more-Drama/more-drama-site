@@ -562,3 +562,25 @@ img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:co
 @media(max-width:640px){.journal .polaroids figure img.naturalPhoto{max-height:340px}}
 /* Η λεζάντα της πρώτης polaroid μένει αριστερά, για να μην την κρύβει η δεύτερη. */
 .journal .polaroids figure:first-child:not(:only-child) figcaption{text-align:left;padding-left:4px}
+
+/* Ρυθμός εφημερίδας στους κόσμους: 2 κάθετες, 3 οριζόντιες, 2 κάθετες (rhythmSlots στο pages.ts). */
+.rhythm,#worldIssue .magGrid.rhythm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;column-gap:clamp(22px,3vw,46px);row-gap:clamp(36px,4.5vw,64px)}
+.rhythm>.span3,#worldIssue .magGrid.rhythm>.span3{grid-column:span 3}
+.rhythm>.span2,#worldIssue .magGrid.rhythm>.span2{grid-column:span 2}
+.rhythm>.solo,#worldIssue .magGrid.rhythm>.solo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,3vw,46px);align-items:center}
+.rhythm>*,#worldIssue .magGrid.rhythm>*{min-width:0;margin:0;width:100%;align-self:start}
+#worldIssue .magGrid.rhythm{width:min(89%,1120px)}
+.cultureGrid.rhythm{width:100%;max-width:none}
+.rhythm img,.rhythm .imgPlaceholder{display:block;width:100%;height:auto!important;object-fit:cover}
+.rhythm>.tall img,.rhythm>.tall .imgPlaceholder{aspect-ratio:4/5!important}
+.rhythm>.wide img,.rhythm>.wide .imgPlaceholder,.rhythm>.solo img,.rhythm>.solo .imgPlaceholder{aspect-ratio:3/2!important}
+.rhythm .findThumb{display:block;flex:none}
+.rhythm .findThumb img{position:static}
+#worldIssue .magGrid.rhythm article.piece{padding:0 0 14px;align-self:stretch}
+#worldIssue .magGrid.rhythm .wide h2{font-size:clamp(24px,2.3vw,34px)}
+@media(max-width:720px){
+  .rhythm,#worldIssue .magGrid.rhythm{grid-template-columns:minmax(0,1fr);row-gap:40px}
+  .rhythm>.span3,.rhythm>.span2,.rhythm>.solo,#worldIssue .magGrid.rhythm>.span3,#worldIssue .magGrid.rhythm>.span2,#worldIssue .magGrid.rhythm>.solo{grid-column:1/-1}
+  .rhythm>.solo,#worldIssue .magGrid.rhythm>.solo{display:block}
+  #worldIssue .magGrid.rhythm{width:88%}
+}

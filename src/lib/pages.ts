@@ -225,6 +225,19 @@ async function sortedStories() {
 const MOOD_NAMES: Record<string, string> = { kids: 'Με παιδιά', wine: 'Για κρασί', coffee: 'Για καφέ', shops: 'Για ψώνια', rain: 'Με βροχή', free: 'Δωρεάν' };
 const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου ετοιμάζονται.';
 
+// Ρυθμός εφημερίδας: 2 κάθετες, 3 οριζόντιες, 2 κάθετες, και πάλι από την αρχή.
+// Πλέγμα 6 στηλών: η κάθετη πιάνει 3, η οριζόντια 2. Αν η τελευταία σειρά δεν γεμίζει,
+// τα θέματά της μοιράζονται όλο το πλάτος, ώστε να μη μένουν κενά. Ένα μόνο θέμα μπαίνει οριζόντια, φωτογραφία δίπλα στο κείμενο.
+function rhythmSlots(count: number): string[] {
+  const rows: { shape: 'tall' | 'wide'; size: number }[] = [];
+  for (let i = 0, r = 0; i < count; r++) {
+    const size = [2, 3, 2][r % 3];
+    rows.push({ shape: r % 3 === 1 ? 'wide' : 'tall', size: Math.min(size, count - i) });
+    i += size;
+  }
+  return rows.flatMap(row => Array.from({ length: row.size }, () => row.size === 1 ? 'solo' : `${row.shape} span${6 / row.size}`));
+}
+
 export async function preparePage(key: string, story?: Story) {
   const html = templates[`../templates/MORE-DRAMA-${key}.html`];
   const stories = await sortedStories();
@@ -295,15 +308,14 @@ export async function preparePage(key: string, story?: Story) {
     // Τα θέματα κάτω από το «more people»: μόνο πραγματικά άρθρα, μοιρασμένα σε τρεις στήλες.
     const pieces = stories.filter(s => worldOf(s) !== 'people');
     const seen = new Set<World>();
-    const piece = (s: Story) => {
+    const slots = rhythmSlots(pieces.length);
+    const piece = (s: Story, i: number) => {
       const w = worldOf(s);
       const id = seen.has(w) ? '' : ` id="${w}"`;
       seen.add(w);
-      return `<article${id} class="piece">${imageHtml(s.cover)}<div class="copy"><div class="kicker">${WORLD_NAMES[w]}</div><h2><a class="read" href="${storyUrl(s)}">${escape(s.title)}</a></h2><p>${escape(s.cardIntro)}</p></div></article>`;
+      return `<article${id} class="piece ${slots[i]}">${imageHtml(s.cover)}<div class="copy"><div class="kicker">${WORLD_NAMES[w]}</div><h2><a class="read" href="${storyUrl(s)}">${escape(s.title)}</a></h2><p>${escape(s.cardIntro)}</p></div></article>`;
     };
-    const columns: string[][] = [[], [], []];
-    pieces.forEach((s, i) => columns[i % 3].push(piece(s)));
-    $('.magGrid').html(columns.map(c => `<div class="newsColumn">${c.join('')}</div>`).join(''));
+    $('.magGrid').addClass('rhythm').html(pieces.map(piece).join(''));
     $('#worldIssue .reading').remove();
     $('#worldIssue p.credit').text('Ορεινό εξώφυλλο: AI.');
     $('#issuePitch').wrap('<details class="worldContact"></details>');
@@ -399,7 +411,7 @@ export async function preparePage(key: string, story?: Story) {
       split.find('.splitcopy p').text(lead.cardIntro);
       split.find('.readStory').attr('href', storyUrl(lead));
       split.find('figure > img').replaceWith(imageHtml(lead.cover));
-      $('.topics .findsGrid').replaceWith(`<div class="cultureGrid">${list.map(card).join('')}</div>`);
+      $('.topics .findsGrid').replaceWith(`<div class="cultureGrid rhythm">${list.map(card).join('')}</div>`);
     } else {
       split.remove();
       $('.topics .findsGrid').replaceWith(`<p class="worldSoon">${COMING_SOON}</p>`);
@@ -415,7 +427,7 @@ export async function preparePage(key: string, story?: Story) {
       $('.splitcopy p').text(featureStory.cardIntro);
       $('.split36 .readStory').attr('href', storyUrl(featureStory));
       $('.split36 figure > img').replaceWith(imageHtml(featureStory.cover));
-      $('.topics .spread').replaceWith(`<div class="cultureGrid">${people.map(card).join('')}</div>`);
+      $('.topics .spread').replaceWith(`<div class="cultureGrid rhythm">${people.map(card).join('')}</div>`);
     } else {
       $('.split36, .peopleEd .pull37').remove();
       $('.topics .spread').replaceWith('<p class="worldSoon">Οι ιστορίες του more People ετοιμάζονται.</p>');
@@ -557,6 +569,12 @@ export async function preparePage(key: string, story?: Story) {
   });
   if ($('form[data-intake]').length) $('body').append('<script src="/form-intake.js" defer></script>');
   $('.mast .brand').html('<img src="/media/more-drama-logo-white-color.png" width="300" height="50" alt="more Drama" />').attr('aria-label', 'more Drama, αρχική');
+  // Οι κάρτες των σελίδων κάθε κόσμου ακολουθούν τον ίδιο ρυθμό με τους 5 κόσμους.
+  $('.cultureGrid.rhythm').each((_, grid) => {
+    const cards = $(grid).children();
+    const slots = rhythmSlots(cards.length);
+    cards.each((i, el) => { $(el).addClass(slots[i]); });
+  });
   $('head').append('<style>' + refinements + '</style>');
   if (key === 'guides') $('body').append('<script src="/balance-guides.js"></script>');
   $('head').append('<style>.journal .opening img,.journal .closing img,.journal .contactSheet img,.journal .discoverMore img,.peopleEd .split36 img{height:auto}.peopleEd .split36 figure{display:flex;align-items:center}</style>');
