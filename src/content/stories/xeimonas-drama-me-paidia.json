@@ -1,6 +1,6 @@
 {
   "slug": "xeimonas-drama-me-paidia",
-  "status": "draft",
+  "status": "published",
   "category": "culture",
   "world": "lifestyle",
   "moods": [
@@ -18,7 +18,7 @@
     "description": "Χωριά της Ροδόπης, Σπήλαιο Αγγίτη, χιόνι στο Φαλακρό, μουσεία και κλειστοί παιδότοποι. 9 ιδέες για οικογενειακές εξόδους τον χειμώνα στη Δράμα.",
     "keyword": "Δράμα με παιδιά"
   },
-  "disclaimer": "Προσχέδιο για εσωτερική προεπισκόπηση. Τα κουτιά δείχνουν πού θα μπουν φωτογραφίες.",
+  "disclaimer": "Βαθμολογίες και ωράρια από το Google και τους επίσημους φορείς, όπως ήταν τον Δεκέμβριο του 2026.",
   "title": "Χειμώνας στη Δράμα με παιδιά: 9 ιδέες για οικογενειακές εξόδους",
   "intro": "Από βόλτες στη φύση και παιχνίδι στο χιόνι μέχρι μικρές ανακαλύψεις μέσα στην πόλη. Ο χειμώνας στη Δράμα έχει περισσότερες επιλογές για οικογένειες απ’ όσες ίσως φαντάζεσαι.",
   "cover": {
@@ -43,10 +43,10 @@
         {
           "type": "image",
           "image": {
-            "width": 1320,
-            "height": 2178,
-            "caption": "Μια χιονόμπαλα στο εκκλησάκι του Άη Γιώργη, στον Βώλακα. Φωτογραφία: more Drama",
-            "src": "/media/paidi-xionompala-volakas-drama.webp",
+            "width": 1200,
+            "height": 1200,
+            "caption": "Χιονόμπαλα στον Άη Γιώργη, στον Βώλακα. Φωτογραφία: more Drama",
+            "src": "/media/paidi-xionompala-volakas-drama-tetragono.webp",
             "alt": "Κοριτσάκι με ροζ σκούφο κρατά χιονόμπαλα στο χιονισμένο εκκλησάκι του Άη Γιώργη στον Βώλακα Δράμας",
             "natural": true
           }
@@ -59,7 +59,8 @@
           "type": "paragraph",
           "text": "Συγκεντρώσαμε 9 ιδέες για να βγείτε από το σπίτι, να ανακαλύψετε κάτι καινούργιο και, κυρίως, να περάσετε χρόνο μαζί."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -72,9 +73,9 @@
           "type": "image",
           "image": {
             "width": 1128,
-            "height": 1394,
-            "caption": "Στάση στο κιόσκι, με θέα στην κοιλάδα του Νέστου. Φωτογραφία: more Drama",
-            "src": "/media/oikogeneia-kioski-thea-koilada-nestou-rodopi.webp",
+            "height": 1128,
+            "caption": "Στάση στο κιόσκι, πάνω από τον Νέστο. Φωτογραφία: more Drama",
+            "src": "/media/oikogeneia-kioski-thea-koilada-nestou-rodopi-tetragono.webp",
             "alt": "Μητέρα με δύο παιδιά κάτω από ξύλινο κιόσκι κοιτάζουν τον Νέστο να κυλά ανάμεσα στα βουνά της Ροδόπης",
             "natural": true
           }
@@ -103,7 +104,8 @@
           "type": "paragraph",
           "text": "**Ιδανικό για:** Οικογένειες που θέλουν μια ολοήμερη εκδρομή με φαγητό σε χωριό. Στο Σιδηρόνερο, το Καφέ Μανιτάρια Γιώτης (του «Λάλου») μένει ανοιχτό και τον χειμώνα, με ξυλόσομπες και πιάτα με άγρια μανιτάρια. {{rating:4.9|106}} Κλειστό τη Δευτέρα, τηλ. 697 750 0821. Περισσότερες στάσεις για φαγητό στον δρόμο θα βρείτε στο [Χειμώνας έξω από την πόλη](/culture/xeimonas-exo-apo-tin-poli-drama/)."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -115,10 +117,10 @@
         {
           "type": "image",
           "image": {
-            "width": 1000,
+            "width": 786,
             "height": 786,
-            "caption": "Πηγή: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας",
-            "src": "/media/spilaio-aggiti-drama.webp",
+            "caption": "Πάνω από τον υπόγειο ποταμό. Πηγή: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας",
+            "src": "/media/spilaio-aggiti-drama-tetragono.webp",
             "alt": "Ο ξύλινος διάδρομος πάνω από τον υπόγειο ποταμό στο Σπήλαιο Αγγίτη",
             "natural": true
           }
@@ -147,7 +149,8 @@
           "type": "paragraph",
           "text": "**Tip:** Πάρτε ζακέτες και παπούτσια με καλή πρόσφυση. Αν έχετε καρότσι ή πολύ μικρά παιδιά, ενημερωθείτε για την προσβασιμότητα της διαδρομής."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -159,10 +162,10 @@
         {
           "type": "image",
           "image": {
-            "width": 1320,
-            "height": 2122,
-            "caption": "Χιονάνθρωπος στην άκρη του δρόμου, στον Γρανίτη. Φωτογραφία: more Drama",
-            "src": "/media/xionanthropos-granitis-drama-xioni.webp",
+            "width": 1200,
+            "height": 1200,
+            "caption": "Ο χιονάνθρωπος του Γρανίτη. Φωτογραφία: more Drama",
+            "src": "/media/xionanthropos-granitis-drama-xioni-tetragono.webp",
             "alt": "Χιονάνθρωπος δίπλα στον χιονισμένο δρόμο στον Γρανίτη Δράμας, με τον καθρέφτη του αυτοκινήτου στο κάδρο",
             "natural": true
           }
@@ -199,7 +202,8 @@
           "type": "paragraph",
           "text": "**Σημαντικό:** Ελέγξτε την πρόγνωση, την κατάσταση του δρόμου και τις επίσημες ανακοινώσεις λειτουργίας του χιονοδρομικού. Επιλέξτε μόνο ασφαλείς χώρους παιχνιδιού, μακριά από πίστες και αναβατήρες."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -211,10 +215,10 @@
         {
           "type": "image",
           "image": {
-            "width": 800,
+            "width": 600,
             "height": 600,
-            "caption": "Πηγή: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας",
-            "src": "/media/archaiologiko-mouseio-dramas-paidia.webp",
+            "caption": "Η αίθουσα της έκθεσης. Πηγή: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας",
+            "src": "/media/archaiologiko-mouseio-dramas-paidia-tetragono.webp",
             "alt": "Η αίθουσα της έκθεσης στο Αρχαιολογικό Μουσείο Δράμας",
             "natural": true
           }
@@ -239,7 +243,8 @@
           "type": "paragraph",
           "text": "**Ιδανικό για:** Παιδιά σχολικής ηλικίας και οικογένειες που θέλουν μια σύντομη πολιτιστική έξοδο."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -251,10 +256,10 @@
         {
           "type": "image",
           "image": {
-            "width": 900,
+            "width": 675,
             "height": 675,
-            "caption": "Πηγή: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας",
-            "src": "/media/mouseio-fysikis-istorias-paranesti.webp",
+            "caption": "Η αλεπού και ο πελαργός. Πηγή: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας",
+            "src": "/media/mouseio-fysikis-istorias-paranesti-tetragono.webp",
             "alt": "Αλεπού και πελαργός σε διόραμα του Μουσείου Φυσικής Ιστορίας στο Παρανέστι",
             "natural": true
           }
@@ -279,7 +284,8 @@
           "type": "paragraph",
           "text": "**Ωράριο:** Τρίτη έως Σάββατο 8:00–14:30, Κυριακή 11:00–14:30, Δευτέρα και αργίες κλειστό. **Εισιτήριο:** 3€, φοιτητές 1€, δωρεάν για πολύτεκνους και ΑμεΑ. Πάρτε ένα τηλέφωνο πριν ξεκινήσετε (25240 21010), γιατί το ωράριο αλλάζει κατά περιόδους."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -291,10 +297,10 @@
         {
           "type": "image",
           "image": {
-            "width": 1100,
+            "width": 733,
             "height": 733,
-            "caption": "Πηγή: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας",
-            "src": "/media/limni-lefkogeion-oropedio-nevrokopiou.webp",
+            "caption": "Η λίμνη των Λευκογείων από ψηλά. Πηγή: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας",
+            "src": "/media/limni-lefkogeion-oropedio-nevrokopiou-tetragono.webp",
             "alt": "Η Λίμνη Λευκογείων από ψηλά, ανάμεσα στα δάση του Οροπεδίου Νευροκοπίου",
             "natural": true
           }
@@ -327,7 +333,8 @@
           "type": "paragraph",
           "text": "**Ιδανικό για:** Μια ήρεμη Κυριακή στη φύση, με φαγητό σε χωριό."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -339,11 +346,12 @@
         {
           "type": "image",
           "image": {
-            "width": 1280,
+            "width": 960,
             "height": 960,
-            "caption": "Το κτίριο της Δημόσιας Κεντρικής Βιβλιοθήκης Δράμας. Φωτογραφία: Geotiger18 / Wikimedia Commons, άδεια CC BY-SA 4.0",
-            "src": "/media/dimosia-kentriki-vivliothiki-dramas-ktirio.webp",
-            "alt": "Το κτίριο με τα κόκκινα τούβλα της Δημόσιας Κεντρικής Βιβλιοθήκης Δράμας"
+            "caption": "Η Κεντρική Βιβλιοθήκη. Φωτογραφία: Geotiger18 / Wikimedia Commons, άδεια CC BY-SA 4.0",
+            "src": "/media/dimosia-kentriki-vivliothiki-dramas-ktirio-tetragono.webp",
+            "alt": "Το κτίριο με τα κόκκινα τούβλα της Δημόσιας Κεντρικής Βιβλιοθήκης Δράμας",
+            "natural": true
           }
         },
         {
@@ -370,7 +378,8 @@
           "type": "paragraph",
           "text": "Δείτε τα [νέα και τις εκδηλώσεις της Βιβλιοθήκης Δράμας](https://vivl-dramas.dra.sch.gr/category/%ce%bd%ce%ad%ce%b1-%ce%ba%ce%b1%ce%b9-%ce%b5%ce%ba%ce%b4%ce%b7%ce%bb%cf%8e%cf%83%ce%b5%ce%b9%cf%82/)."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -382,10 +391,10 @@
         {
           "type": "image",
           "image": {
-            "width": 1320,
-            "height": 1760,
-            "caption": "Μια μικρή επίσκεψη στο σπιτάκι του Άη Βασίλη, στην Ονειρούπολη. Φωτογραφία: Βασιλική Θεοδωρίδου",
-            "src": "/media/oneiroupoli-drama-agios-vasilis-paidi.webp",
+            "width": 1200,
+            "height": 1200,
+            "caption": "Στο σπιτάκι του Άη Βασίλη. Φωτογραφία: Βασιλική Θεοδωρίδου",
+            "src": "/media/oneiroupoli-drama-agios-vasilis-paidi-tetragono.webp",
             "alt": "Κοριτσάκι με κόκκινα ρούχα και πουά κορδέλα δίπλα στον Άη Βασίλη, στο σπιτάκι του στην Ονειρούπολη της Δράμας",
             "natural": true
           }
@@ -410,7 +419,8 @@
           "type": "paragraph",
           "text": "Πριν πάτε, δείτε τις δράσεις της ημέρας στο πρόγραμμα. Ωράριο, πρόγραμμα και όλα όσα γίνονται γύρω από τις γιορτές θα βρεις στον οδηγό μας [Χριστούγεννα στη Δράμα: Ονειρούπολη και όχι μόνο](/culture/xristougenna-drama-oneiroupoli/)."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -422,11 +432,12 @@
         {
           "type": "image",
           "image": {
-            "width": 1280,
+            "width": 853,
             "height": 853,
-            "caption": "Φωτογραφία: Shixart1985 / Wikimedia Commons, άδεια CC BY 2.0",
-            "src": "/media/kleistos-paidotopos-tsoulithres-paidi.webp",
-            "alt": "Παιδί ξυπόλυτο στην κορυφή μιας κίτρινης τσουλήθρας σε κλειστό παιδότοπο"
+            "caption": "Ψηλά στην τσουλήθρα. Φωτογραφία: Shixart1985 / Wikimedia Commons, άδεια CC BY 2.0",
+            "src": "/media/kleistos-paidotopos-tsoulithres-paidi-tetragono.webp",
+            "alt": "Παιδί ξυπόλυτο στην κορυφή μιας κίτρινης τσουλήθρας σε κλειστό παιδότοπο",
+            "natural": true
           }
         },
         {
@@ -452,7 +463,8 @@
           "type": "paragraph",
           "text": "**Tip:** Πολλοί παιδότοποι κλείνουν τα Σαββατοκύριακα για ιδιωτικά πάρτι. Ρωτήστε πριν πάτε αν είναι ανοιχτοί για ελεύθερο παιχνίδι."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
