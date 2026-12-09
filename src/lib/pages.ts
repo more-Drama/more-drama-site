@@ -157,6 +157,9 @@ function cinemaHtml() {
 }
 const CINEMA_SCRIPT = `<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});for(const box of document.querySelectorAll('[data-cinema]')){const days=[...box.querySelectorAll('.cnDay')];const k=box.querySelector('.cnKicker'),r=box.querySelector('.cnRange');if(t>box.dataset.end){days.forEach(s=>s.hidden=true);r.textContent='';k.textContent='Το σινεμά της εβδομάδας στο Ολύμπια';box.querySelector('.cnStale').hidden=false;continue}const wk=days.filter(s=>{const i=Math.round((new Date(s.dataset.date)-new Date(box.dataset.start))/864e5);return i>=1&&i<=3});let show=wk.filter(s=>s.dataset.date>=t);if(!show.length){show=days.filter(s=>s.dataset.date>=t);k.textContent='Μέχρι την Τετάρτη στο Ολύμπια';r.textContent=''}days.forEach(s=>s.hidden=!show.includes(s))}})()</script>`;
 function blocksHtml(story: Story) {
+  // Άρθρα χωρίς ρητό side: οι φωτογραφίες εναλλάσσονται αυτόματα δεξιά/αριστερά, για να μη μένει όλο το κείμενο αριστερά.
+  const autoSide = !story.blocks.some(b => b.side);
+  let photoBlocks = 0;
   return story.blocks.map(block => {
     if (block.layout === 'recipe') return recipeHtml(block);
     const text: string[] = [];
@@ -210,7 +213,10 @@ function blocksHtml(story: Story) {
     // Πολλές φωτογραφίες στο ίδιο κομμάτι: μπαίνουν μαζί σε μία στήλη, για να μη σπάει το πλέγμα.
     const pics = block.polaroids && pictures.length ? `<div class="polaroids">${pictures.join('')}</div>` : pictures.length > 1 ? `<div class="figStack">${pictures.join('')}</div>` : pictures.join('');
     const content = block.layout === 'closing' ? pics + copy : copy + pics;
-    const classes = [block.layout, block.side === 'left' ? 'photoLeft' : '', block.wide || block.cards ? 'wide' : '', block.cards ? 'cards' : ''].filter(Boolean).join(' ');
+    // Κομμάτι χωρίς φωτογραφία: μία κεντραρισμένη στήλη ανάγνωσης (textOnly), όχι μισή σελίδα με κενό δεξιά.
+    const textOnly = !pictures.length && !block.cards;
+    const photoLeft = block.side === 'left' || (autoSide && block.layout === 'opening' && pictures.length > 0 && photoBlocks++ % 2 === 1);
+    const classes = [block.layout, photoLeft ? 'photoLeft' : '', block.wide || block.cards ? 'wide' : '', block.cards ? 'cards' : '', textOnly ? 'textOnly' : ''].filter(Boolean).join(' ');
     return `<div class="${classes}">${content}</div>`;
   }).join('');
 }
