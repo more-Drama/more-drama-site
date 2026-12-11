@@ -1,0 +1,21 @@
+[
+  {
+    "weekend": "2026-12-11/2026-12-13",
+    "checkedAt": "2026-12-11",
+    "source": "https://dimos-dramas.gr/wp-content/uploads/2026/11/oneiroupoli-programma-2026-2027-1.pdf",
+    "picks": [
+      {
+        "eventId": "oneiroupoli-2026-12-13-1030-p0",
+        "reason": "STEM Xmas Festival: συμμετοχική εμπειρία επιστήμης και τεχνολογίας για παιδιά 4–16 ετών."
+      },
+      {
+        "eventId": "oneiroupoli-2026-12-12-1500-p1",
+        "reason": "Άη Βασίλης στο Ktima Edonis: γιορτινή οικογενειακή έξοδος σε διαφορετικό περιβάλλον."
+      },
+      {
+        "eventId": "oneiroupoli-2026-12-12-1900-p2",
+        "reason": "9η χορωδιακή συνάντηση Το Καρς: τοπική πολιτιστική πρόταση με παραδοσιακή και έντεχνη μουσική."
+      }
+    ]
+  }
+]

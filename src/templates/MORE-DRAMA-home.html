@@ -123,7 +123,17 @@ footer:before,.communitygrid+svg,.community .wrap>svg{display:none}
 const words=['Drama.','people.','places.','stories.'], word=document.querySelector('.word'),pause=document.querySelector('.pause'),motion=matchMedia('(prefers-reduced-motion: reduce)');let i=0,timer;
 function toggle(play){clearInterval(timer);timer=null;if(play)timer=setInterval(()=>{i=(i+1)%words.length;word.textContent=words[i];word.classList.remove('fade');void word.offsetWidth;word.classList.add('fade')},3200);pause.textContent=play?'Ⅱ':'▷';pause.setAttribute('aria-label',play?'Παύση εναλλαγής τίτλου':'Έναρξη εναλλαγής τίτλου')}
 pause.hidden=false;toggle(!motion.matches);pause.onclick=()=>toggle(!timer);motion.onchange=()=>toggle(!motion.matches);
-for(const button of document.querySelectorAll('.circ'))button.onclick=()=>{const active=button.getAttribute('aria-pressed')!=='true';for(const b of document.querySelectorAll('.circ'))b.setAttribute('aria-pressed',String(active&&b===button));for(const item of document.querySelectorAll('.items article'))item.hidden=active&&item.dataset.day!==button.textContent;document.querySelector('#listTitle').textContent=active?'Επιλογές · '+button.textContent+' Νοεμβρίου':'Οι επιλογές μας'};
+const weekendBox=document.querySelector('#weekend');
+const weekendToday=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});
+for(const item of weekendBox.querySelectorAll('article[data-date]'))if(item.dataset.date<weekendToday)item.remove();
+for(const button of weekendBox.querySelectorAll('.circ')){
+ if(![...weekendBox.querySelectorAll('article[data-date]')].some(item=>item.dataset.date===button.dataset.date)){
+  const day=document.createElement('span');day.className='day';day.textContent=button.textContent;button.replaceWith(day);continue;
+ }
+ button.onclick=()=>{const active=button.getAttribute('aria-pressed')!=='true';for(const b of weekendBox.querySelectorAll('.circ'))b.setAttribute('aria-pressed',String(active&&b===button));for(const item of weekendBox.querySelectorAll('.items article'))item.hidden=active&&item.dataset.date!==button.dataset.date;weekendBox.querySelector('#listTitle').textContent=active?'Επιλογές · '+button.dataset.label:'Οι επιλογές μας'};
+}
+const weekendEmpty=weekendBox.querySelector('[data-weekend-empty]');
+if(weekendEmpty)weekendEmpty.hidden=!!weekendBox.querySelector('article[data-date]');
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
 const cards=[...document.querySelectorAll('.atlas li')];cards.forEach(el=>el.classList.add('awaiting'));const reveal=new IntersectionObserver(entries=>{entries.filter(e=>e.isIntersecting).sort((a,b)=>cards.indexOf(a.target)-cards.indexOf(b.target)).forEach((e,i)=>{e.target.style.setProperty('--delay',i*200+'ms');e.target.classList.add('arrived');reveal.unobserve(e.target)})},{threshold:.18});cards.forEach(el=>reveal.observe(el));}
 if('IntersectionObserver' in window){const tape=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){entries[0].target.classList.add('entered');tape.disconnect()}});tape.observe(document.querySelector('.ribbon'))}

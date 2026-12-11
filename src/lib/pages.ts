@@ -4,6 +4,8 @@ import imageSizes from '../templates/image-sizes.json';
 import eventsData from '../data/events.json';
 import programData from '../data/oneiroupoli-2026.json';
 import olympiaData from '../data/olympia.json';
+import weekendEditions from '../data/weekend-picks.json';
+import { selectWeekendPicks } from './weekend.mjs';
 import { publishedStories, sectionTemplates, storyUrl, withFinalSectionPaths, type Story } from './publication';
 
 const templates = import.meta.glob('../templates/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -433,7 +435,7 @@ export async function preparePage(key: string, story?: Story) {
     lastDay.setUTCDate(lastDay.getUTCDate() + (7 - firstDay.getUTCDay()) % 7);
     const firstDate = firstDay.toISOString().slice(0, 10);
     const lastDate = lastDay.toISOString().slice(0, 10);
-    const weekend = allEvents.filter(event => event.date >= firstDate && event.date <= lastDate).slice(0, 3);
+    const weekend = selectWeekendPicks(allEvents, weekendEditions, firstDate, lastDate) as EventItem[];
     const monthStart = new Date(Date.UTC(firstDay.getUTCFullYear(), firstDay.getUTCMonth(), 1));
     const daysInMonth = new Date(Date.UTC(firstDay.getUTCFullYear(), firstDay.getUTCMonth() + 1, 0)).getUTCDate();
     const monthLabel = new Intl.DateTimeFormat('el-GR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(monthStart);
@@ -444,15 +446,16 @@ export async function preparePage(key: string, story?: Story) {
     for (let day = 1; day <= daysInMonth; day++) {
       const date = `${firstDate.slice(0, 7)}-${String(day).padStart(2, '0')}`;
       calendar.append(weekend.some(event => event.date === date)
-        ? `<button class="day circ" aria-label="Εκδηλώσεις στις ${day} · ${escape(monthLabel)}" aria-pressed="false">${day}</button>`
+        ? `<button class="day circ" data-date="${date}" data-label="${escape(new Intl.DateTimeFormat('el-GR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(date + 'T12:00:00Z')))}" aria-label="Εκδηλώσεις στις ${day} · ${escape(monthLabel)}" aria-pressed="false">${day}</button>`
         : `<span class="day">${day}</span>`);
     }
     const items = $('#weekend .items');
     items.children('article').remove();
     items.children('#listTitle').after(weekend.length ? weekend.map(event => {
       const { day, dow } = eventParts(event);
-      return `<article data-day="${day}"><div class="date">${day}<small>${dow.slice(0, 3).toUpperCase()}</small></div><div><h4><a href="/event/?id=${escape(event.id)}">${escape(event.title)}</a></h4><p>${escape([event.time, event.place].filter(Boolean).join(' · '))}</p></div></article>`;
-    }).join('') : '<p>Δεν υπάρχουν ακόμη καταχωρισμένες εκδηλώσεις για αυτό το Σαββατοκύριακο.</p>');
+      return `<article data-day="${day}" data-date="${event.date}"><div class="date">${day}<small>${dow.slice(0, 3).toUpperCase()}</small></div><div><h4><a href="/event/?id=${escape(event.id)}">${escape(event.title)}</a></h4><p>${escape([event.time, event.place].filter(Boolean).join(' · '))}</p></div></article>`;
+    }).join('') : '');
+    items.children('#listTitle').after(`<p data-weekend-empty${weekend.length ? ' hidden' : ''}>Οι επόμενες επιλογές μας ετοιμάζονται. Μέχρι τότε, δες όλη την ατζέντα.</p>`);
     // «Νέες περιπλανήσεις»: τρία πραγματικά άρθρα, πρώτα όσα έχουν ήδη φωτογραφία.
     const others = stories.filter(s => worldOf(s) !== 'people');
     const wander = [...others.filter(s => !s.cover.placeholder), ...others.filter(s => s.cover.placeholder)].slice(0, 3);
