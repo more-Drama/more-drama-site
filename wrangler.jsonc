@@ -1,11 +1,11 @@
 {
-  // Static Astro build served from Cloudflare Workers, behind a password
-  // until launch (see worker/index.js).
+  // Public site on more-drama.gr; Worker preview hosts remain password protected.
   "name": "more-drama",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-19",
   "keep_vars": true,
   "vars": {
+    "PUBLIC": "true",
     "FORMS_ENABLED": "true",
     "PUBLIC_CONTACT": "true",
     "SUPABASE_URL": "https://qgjvdxgcgvlkuwgjlack.supabase.co",
