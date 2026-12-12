@@ -12,7 +12,7 @@
     if (state.busy || !form.reportValidity()) return;
     const data = new FormData(form);
     const token = window.turnstile.getResponse(state.widget);
-    if (!token) { output.textContent = 'Ολοκλήρωσε τον έλεγχο ασφαλείας πριν από την αποστολή.'; return; }
+    if (!token) { output.textContent = 'Περίμενε να ολοκληρωθεί ο έλεγχος ασφαλείας και πάτησε ξανά αποστολή.'; return; }
     const fields = {};
     for (const [key, value] of data) {
       if (!['terms','newsletter','cf-turnstile-response'].includes(key) && typeof value === 'string') fields[key] = value;
@@ -29,8 +29,8 @@
         body: JSON.stringify({ id: state.id, source: form.dataset.intake, fields, token, terms: data.has('terms'), newsletter: false }) });
       const result = await response.json();
       if (!response.ok || !result.ok) throw Error(result.error || 'Δεν επιβεβαιώθηκε η αποθήκευση. Δοκίμασε ξανά.');
-      output.textContent = result.message;
       form.reset(); state.fingerprint = null;
+      output.value = form.dataset.intake === 'home' ? 'Λάβαμε την πρότασή σου. Ευχαριστούμε!' : result.message;
     } catch (error) {
       output.textContent = error.message || 'Πρόβλημα σύνδεσης. Τα στοιχεία σου παραμένουν στη φόρμα.';
     } finally {
@@ -52,7 +52,11 @@
       for (const form of forms) {
         const state = { ready: false, busy: false };
         states.set(form, state);
-        state.widget = window.turnstile.render(form.querySelector('[data-intake-security]'), { sitekey: config.siteKey, action: 'form_submit' });
+        state.widget = window.turnstile.render(form.querySelector('[data-intake-security]'), {
+          sitekey: config.siteKey,
+          action: 'form_submit',
+          appearance: 'interaction-only',
+        });
         state.ready = true;
       }
     } catch {
