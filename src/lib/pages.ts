@@ -229,6 +229,8 @@ async function sortedStories() {
 const MOOD_NAMES: Record<string, string> = { kids: 'Με παιδιά', wine: 'Για κρασί', coffee: 'Για καφέ', shops: 'Για ψώνια', rain: 'Με βροχή', free: 'Δωρεάν' };
 const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου ετοιμάζονται.';
 
+const ABOUT_PATH = '/more-drama-less-drama/';
+
 export async function preparePage(key: string, story?: Story) {
   const html = templates[`../templates/MORE-DRAMA-${key}.html`];
   const stories = await sortedStories();
@@ -521,8 +523,10 @@ export async function preparePage(key: string, story?: Story) {
   });
   $('.mast a[href="/events/"]').text('Events');
   $('.mast .fly a[href="/worlds/"]').text('5 κόσμοι');
-  $('.mast > nav > .findOpen').before('<a class="desk contact-link" href="/contact/">Contact Us</a>');
-  $('.mast .mobdrop .findOpen').before('<a href="/contact/">Contact Us</a>');
+  // The informal About page is the «MORE DRAMA, less drama» story, reachable from every page.
+  $('.mast > nav > .findOpen').before(`<a class="desk about-link" href="${ABOUT_PATH}">About</a><a class="desk contact-link" href="/contact/">Contact Us</a>`);
+  $('.mast .mobdrop .findOpen').before(`<a href="${ABOUT_PATH}">About</a><a href="/contact/">Contact Us</a>`);
+  if (story?.slug === ABOUT_PATH.slice(1, -1)) $('.mast a.about-link').attr('aria-current', 'page');
   if (key === 'partners') {
     $('.partnerContact form').first().after('<p class="partnerMail">Ή γράψε μας απευθείας στο <a href="mailto:moredrama.gr@gmail.com">moredrama.gr@gmail.com</a></p>');
     $('.mast [aria-current="page"]').removeAttr('aria-current');
@@ -584,6 +588,7 @@ export async function preparePage(key: string, story?: Story) {
     const path = target.pathname.endsWith('/') ? target.pathname : `${target.pathname}/`;
     if (!sitePaths.has(path)) link.replaceWith(link.contents());
   });
+  $('footer').first().prepend(`<a href="${ABOUT_PATH}">About</a> · `);
   $('footer').first().append(' · <a href="/newsletter/">Newsletter</a>');
   const styles = $('style').map((_, el) => $(el).html()).get().join('\n');
   $('style,title,meta,link[rel="canonical"]').remove();
