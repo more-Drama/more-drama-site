@@ -4,7 +4,7 @@ import { CONTACT_PATH, NEWSLETTER_PATH, SITE_ORIGIN, sitemap } from '../src/lib/
 // nobody gets in, unless PUBLIC is set to "true" when Vasiliki approves launch.
 const headers = { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' };
 const publicHost = new URL(SITE_ORIGIN).hostname;
-const publicNewsletterPaths = new Set([NEWSLETTER_PATH.slice(0, -1), NEWSLETTER_PATH, '/newsletter.js', '/media/more-drama-logo-white-color.png']);
+const publicNewsletterPaths = new Set([NEWSLETTER_PATH.slice(0, -1), NEWSLETTER_PATH, '/newsletter.js', '/media/more-drama-logo-white-color.png', '/favicon.ico']);
 const intakePaths = new Set(['/api/forms', '/api/forms/config']);
 const contactPagePaths = new Set([CONTACT_PATH.slice(0, -1), CONTACT_PATH]);
 const publicContactAssets = new Set([
