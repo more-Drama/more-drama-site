@@ -229,13 +229,15 @@ async function sortedStories() {
 const MOOD_NAMES: Record<string, string> = { kids: 'Με παιδιά', wine: 'Για κρασί', coffee: 'Για καφέ', shops: 'Για ψώνια', rain: 'Με βροχή', free: 'Δωρεάν' };
 const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου ετοιμάζονται.';
 
-const ABOUT_PATH = '/more-drama-less-drama/';
+// Το «MORE DRAMA, less drama», το άτυπο About: κεντρικό feature της αρχικής.
+const ABOUT_SLUG = 'more-drama-less-drama';
 
 export async function preparePage(key: string, story?: Story) {
   const html = templates[`../templates/MORE-DRAMA-${key}.html`];
   const stories = await sortedStories();
   const people = stories.filter(entry => entry.category === 'people');
   const featureStory = people.find(entry => entry.slug === 'vasiliki-idrytria-more-drama') ?? people[0];
+  const aboutStory = stories.find(entry => entry.slug === ABOUT_SLUG);
   const storyPaths = new Set(stories.map(storyUrl));
   const $ = load(withFinalSectionPaths(html));
   const isPeople = story?.category === 'people';
@@ -459,8 +461,14 @@ export async function preparePage(key: string, story?: Story) {
     }).join('') : '');
     items.children('#listTitle').after(`<p data-weekend-empty${weekend.length ? ' hidden' : ''}>Οι επόμενες επιλογές μας ετοιμάζονται. Μέχρι τότε, δες όλη την ατζέντα.</p>`);
     // «Νέες περιπλανήσεις»: τρία πραγματικά άρθρα, πρώτα όσα έχουν ήδη φωτογραφία.
-    const others = stories.filter(s => worldOf(s) !== 'people');
+    // Το «MORE DRAMA, less drama» (το άτυπο About) είναι στο κεντρικό feature, άρα όχι και εδώ.
+    const others = stories.filter(s => worldOf(s) !== 'people' && s.slug !== ABOUT_SLUG);
     const wander = [...others.filter(s => !s.cover.placeholder), ...others.filter(s => s.cover.placeholder)].slice(0, 3);
+    // Η συνέντευξη της Βασιλικής μπαίνει στις περιπλανήσεις, στη θέση των καραβακιών (ή πρώτη, αν δεν υπάρχουν).
+    if (featureStory && aboutStory) {
+      const slot = wander.findIndex(s => s.slug.startsWith('karavakia-agias-varvaras'));
+      if (slot >= 0) wander[slot] = featureStory; else wander.splice(0, 0, featureStory).length && wander.splice(3);
+    }
     const wanderCaption = (s: Story) => `<figcaption><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])}</small><h3><a href="${storyUrl(s)}">${escape(s.title)}</a></h3><p>${escape(s.cardIntro)}</p></figcaption>`;
     const wanderImage = (s: Story) => `<a href="${storyUrl(s)}" tabindex="-1" aria-hidden="true">${imageHtml(s.cover).replace('<img ', '<img class="wanderphoto" ')}</a>`;
     ['.cutnight', '.cuttable'].forEach((sel, i) => {
@@ -494,13 +502,17 @@ export async function preparePage(key: string, story?: Story) {
     $('#stories > .wrap > h2 > a').attr('aria-label', 'more People, more Stories.');
     $('#stories > .wrap > h2 em').text('People, more Stories.');
     description = 'Το more Drama συγκεντρώνει ιστορίες ανθρώπων, οδηγούς πόλης και εκδηλώσεις στη Δράμα.';
-    if (featureStory) {
-      $('#stories .feature h3').text(featureStory.title);
-      $('#stories .feature p').text(featureStory.cardIntro);
-      $('#stories .feature small').text(featureStory.displayDate);
-      $('#stories .portrait > figcaption').text(featureStory.cover.caption || featureStory.kicker || '');
-      $('head').append(`<style>.picture.artisan{background-image:url("${escape(featureStory.cover.src)}")!important}</style>`);
-      $('.picture.artisan[role="img"]').attr('aria-label', featureStory.cover.alt);
+    // Στο κεντρικό feature της αρχικής: το «MORE DRAMA, less drama», αλλιώς η συνέντευξη της Βασιλικής.
+    const homeFeature = aboutStory ?? featureStory;
+    if (homeFeature) {
+      if (aboutStory) $('#stories .feature .eyebrow').text('Γιατί more Drama');
+      $('#stories .feature h3').text(homeFeature.title);
+      $('#stories .feature p').text(homeFeature.cardIntro);
+      $('#stories .feature small').text(homeFeature.displayDate);
+      $('#stories .feature a').last().attr('href', storyUrl(homeFeature));
+      $('#stories .portrait > figcaption').text(homeFeature.cover.caption || homeFeature.kicker || '');
+      $('head').append(`<style>.picture.artisan{background-image:url("${escape(homeFeature.cover.src)}")!important}</style>`);
+      $('.picture.artisan[role="img"]').attr('aria-label', homeFeature.cover.alt);
     } else {
       $('#stories .spread').replaceWith('<p>Οι ιστορίες του more People ετοιμάζονται.</p>');
     }
@@ -523,10 +535,8 @@ export async function preparePage(key: string, story?: Story) {
   });
   $('.mast a[href="/events/"]').text('Events');
   $('.mast .fly a[href="/worlds/"]').text('5 κόσμοι');
-  // The informal About page is the «MORE DRAMA, less drama» story, reachable from every page.
-  $('.mast > nav > .findOpen').before(`<a class="desk about-link" href="${ABOUT_PATH}">About</a><a class="desk contact-link" href="/contact/">Contact Us</a>`);
-  $('.mast .mobdrop .findOpen').before(`<a href="${ABOUT_PATH}">About</a><a href="/contact/">Contact Us</a>`);
-  if (story?.slug === ABOUT_PATH.slice(1, -1)) $('.mast a.about-link').attr('aria-current', 'page');
+  $('.mast > nav > .findOpen').before('<a class="desk contact-link" href="/contact/">Contact Us</a>');
+  $('.mast .mobdrop .findOpen').before('<a href="/contact/">Contact Us</a>');
   if (key === 'partners') {
     $('.partnerContact form').first().after('<p class="partnerMail">Ή γράψε μας απευθείας στο <a href="mailto:moredrama.gr@gmail.com">moredrama.gr@gmail.com</a></p>');
     $('.mast [aria-current="page"]').removeAttr('aria-current');
@@ -588,7 +598,6 @@ export async function preparePage(key: string, story?: Story) {
     const path = target.pathname.endsWith('/') ? target.pathname : `${target.pathname}/`;
     if (!sitePaths.has(path)) link.replaceWith(link.contents());
   });
-  $('footer').first().prepend(`<a href="${ABOUT_PATH}">About</a> · `);
   $('footer').first().append(' · <a href="/newsletter/">Newsletter</a>');
   const styles = $('style').map((_, el) => $(el).html()).get().join('\n');
   $('style,title,meta,link[rel="canonical"]').remove();
