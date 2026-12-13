@@ -40,6 +40,28 @@ export default {
     const read = request.method === 'GET' || request.method === 'HEAD';
     const onProduction = url.hostname === publicHost && !env.FORMS_PREVIEW_HOST;
     const publicSite = onProduction && env.PUBLIC === 'true';
+    if (onProduction && url.protocol === 'http:') {
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 308);
+    }
+    // A view filter belongs to the same calendar. Retain dated deep links.
+    if (publicSite && read && url.pathname === '/events/' && /^\?view=(week|weekend|month)$/.test(url.search)) {
+      return Response.redirect(SITE_ORIGIN + '/events/#' + url.search.slice(1), 301);
+    }
+    // Only redirect legacy IDs that resolve to an actual published asset.
+    // The daily schedules still use the shared, non-indexed detail page.
+    if (publicSite && read && (url.pathname === '/event/' || url.pathname === '/event')) {
+      const id = url.searchParams.get('id');
+      if (id && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !id.startsWith('oneiroupoli-programma-')) {
+        const target = new URL(`/events/${id}/`, SITE_ORIGIN);
+        const page = await env.ASSETS.fetch(new Request(target, { method: 'HEAD' }));
+        if (page.status === 200) {
+          url.searchParams.delete('id');
+          target.search = url.search;
+          return Response.redirect(target.href, 301);
+        }
+      }
+    }
     const publicContact = onProduction && env.PUBLIC_CONTACT === 'true' && formsReady(env) && env.FORM_MAIL?.send;
     if (onProduction && read && url.pathname === '/robots.txt') {
       const robots = `User-agent: *\nDisallow: /api/\nDisallow: /preview/\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
