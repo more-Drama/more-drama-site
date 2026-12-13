@@ -42,8 +42,11 @@ import Preview from '../layouts/Preview.astro';
       title.textContent = active ? 'Επιλογές · ' + button.dataset.label : defaultTitle;
     });
 
-    refreshPicks();
-    window.setInterval(refreshPicks, 60_000);
+    function refreshOnMinute() {
+      refreshPicks();
+      window.setTimeout(refreshOnMinute, 60_000 - Date.now() % 60_000);
+    }
+    refreshOnMinute();
     window.addEventListener('pageshow', refreshPicks);
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) refreshPicks();

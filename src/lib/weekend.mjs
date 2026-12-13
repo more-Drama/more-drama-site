@@ -40,9 +40,16 @@ export function homeSelection(events, editions, now = new Date()) {
   const friday = date.toISOString().slice(0, 10);
   const inWeekend = event => event.date >= friday && event.date <= sunday;
   const upcoming = events.filter(event => eligibleEvent(event) && stillAvailable(event, today, time));
-  const picks = selectWeekendPicks(upcoming, editions, friday, sunday);
+  // Η πρώτη θέση μπορεί να καλύπτει και την αλλαγή εβδομάδας. Οι ώρες είναι τοπικές Ελλάδας.
+  const localNow = `${today}T${time}`;
+  const featured = editions.find(({ featured }) =>
+    featured && featured.from <= localNow && localNow < featured.until
+  )?.featured;
+  const first = featured && upcoming.find(event => event.id === featured.eventId);
+  const picks = first ? [first] : [];
+  const editorial = selectWeekendPicks(upcoming, editions, friday, sunday);
   // Η ατζέντα είναι ήδη ταξινομημένη χρονολογικά.
-  for (const event of [...upcoming.filter(inWeekend), ...upcoming]) {
+  for (const event of [...editorial, ...upcoming.filter(inWeekend), ...upcoming]) {
     if (picks.length === maxPicks) break;
     if (!picks.some(pick => pick.id === event.id)) picks.push(event);
   }
