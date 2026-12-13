@@ -27,5 +27,6 @@ const canonical = new URL(pathname.endsWith('/') ? pathname : pathname + '/', SI
   </head>
   <body>
     <Fragment set:html={page.body} />
+    <slot />
   </body>
 </html>
