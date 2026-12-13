@@ -14,10 +14,15 @@ const publicContactAssets = new Set([
   '/media/proetoimasia-ekdilosis-trapezi-karekles.png', '/media/schediasmos-paketou-provolis.png',
 ]);
 
-function publicPage(request, response, contactOnly = false) {
+function publicPage(request, response, { contactOnly = false, analytics = false } = {}) {
   if (request.method !== 'GET' || !response.ok || !response.headers.get('Content-Type')?.includes('text/html')) return response;
   const rewriter = new HTMLRewriter()
     .on('meta[data-preview-robots]', { element: element => element.remove() });
+  if (analytics) {
+    rewriter.on('body', { element: element => {
+      element.append('<script src="/analytics-consent.js" defer></script>', { html: true });
+    } });
+  }
   if (contactOnly) {
     rewriter
       .on('.mast .brand', { element: element => {
@@ -47,13 +52,13 @@ export default {
       return sitemap(publicContact ? [NEWSLETTER_PATH, CONTACT_PATH] : [NEWSLETTER_PATH], request.method);
     }
     if (onProduction && read && publicNewsletterPaths.has(url.pathname)) {
-      return publicPage(request, await env.ASSETS.fetch(request));
+      return publicPage(request, await env.ASSETS.fetch(request), { analytics: publicSite });
     }
     if (!publicSite && publicContact) {
       if (intakePaths.has(url.pathname)) return handleForms(request, env, fetch, ctx, true);
       if (read && publicContactAssets.has(url.pathname)) return env.ASSETS.fetch(request);
       if (read && contactPagePaths.has(url.pathname)) {
-        return publicPage(request, await env.ASSETS.fetch(request), true);
+        return publicPage(request, await env.ASSETS.fetch(request), { contactOnly: true });
       }
     }
     if (!publicSite) {
@@ -84,7 +89,7 @@ export default {
     }
     if (intakePaths.has(url.pathname)) return handleForms(request, env, fetch, ctx);
     const response = await env.ASSETS.fetch(request);
-    if (publicSite) return publicPage(request, response);
+    if (publicSite) return publicPage(request, response, { analytics: true });
     const previewHeaders = new Headers(response.headers);
     previewHeaders.set('X-Robots-Tag', 'noindex, nofollow');
     previewHeaders.set('Cache-Control', 'private, no-store');
