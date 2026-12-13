@@ -52,3 +52,25 @@ test('a new weekend works without editorial picks and excludes invalid fallback 
   const sparse = homeSelection(events.slice(0, 7), [], afterMidnight);
   assert.deepEqual(sparse.picks.map(e => e.id), ['friday', 'weekday']);
 });
+
+test('a timed first choice spans midnight in Athens and expires at the agreed minute', () => {
+  const events = [
+    event('festival', '2026-12-13', { time: '10:30–15:00' }),
+    event('theatre', '2026-12-13', { time: '18:00' }),
+    event('workshop', '2026-12-14'),
+    event('concert', '2026-12-14', { time: '19:00' }),
+    event('friday', '2026-12-18'), event('saturday', '2026-12-19'), event('sunday', '2026-12-20'),
+  ];
+  const choices = editions(['festival', 'sunday', 'saturday', 'friday']);
+  choices[0].featured = { eventId: 'concert', from: '2026-12-13T15:00', until: '2026-12-14T19:00' };
+  const at = iso => homeSelection(events, choices, new Date(iso)).picks.map(e => e.id);
+  assert.deepEqual(at('2026-12-13T12:59:59Z'), ['festival', 'theatre', 'workshop']);
+  assert.deepEqual(at('2026-12-13T13:00:00Z'), ['concert', 'theatre', 'workshop']);
+  assert.deepEqual(at('2026-12-13T22:00:00Z'), ['concert', 'sunday', 'saturday']);
+  assert.deepEqual(at('2026-12-14T16:59:59Z'), ['concert', 'sunday', 'saturday']);
+  assert.deepEqual(at('2026-12-14T17:00:00Z'), ['sunday', 'saturday', 'friday']);
+  choices[0].featured.until = '2026-12-14T16:00';
+  assert.deepEqual(at('2026-12-14T14:00:00Z'), ['sunday', 'saturday', 'friday']);
+  events.find(e => e.id === 'concert').verify = 'Αναμονή επιβεβαίωσης';
+  assert.deepEqual(at('2026-12-14T12:00:00Z'), ['sunday', 'saturday', 'friday']);
+});

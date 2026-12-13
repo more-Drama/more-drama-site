@@ -445,6 +445,7 @@ export async function preparePage(key: string, story?: Story) {
       return { id, date, time, source, card };
     });
     const editions = weekendEditions.map(edition => ({
+      featured: edition.featured,
       picks: edition.picks.map(({ eventId }) => ({ eventId })),
     }));
     const data = { events, editions };
