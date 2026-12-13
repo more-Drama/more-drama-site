@@ -69,7 +69,8 @@ test('homepage event cards link to actual entries in the release agenda', () => 
   const ids = new Set(events('details.event').map((_, event) => events(event).attr('id')).get());
   for (const card of home('#weekend article')) {
     const url = new URL(home(card).find('h4 a').attr('href'), origin);
-    assert.equal(url.pathname, '/event/');
-    assert.ok(ids.has(`event-${url.searchParams.get('id')}`), url.href);
+    const match = url.pathname.match(/^\/events\/([a-z0-9-]+)\/$/);
+    assert.ok(match && ids.has(`event-${match[1]}`), url.href);
+    assert.ok(output.has(`events/${match[1]}/index.html`));
   }
 });

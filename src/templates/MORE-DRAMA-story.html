@@ -41,4 +41,9 @@ field.oninput=lookup;document.querySelectorAll('.findOpen').forEach(b=>b.onclick
 document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.mast details[open]'))if(!d.contains(e.target)||e.target.closest('a'))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('.mast details[open]')){d.open=false;d.querySelector('summary').focus()}});
 
 
-</script></html><script>{const form=document.querySelector('.storyPitch form');form.addEventListener('change',e=>{if(e.target.name==='reason')form.querySelector('[data-subject]').textContent=e.target.value==='person'?'Το πρόσωπο που προτείνεις':'Η επιχείρησή σου'});form.addEventListener('submit',e=>{e.preventDefault();form.querySelector('output').textContent='Η δοκιμή ολοκληρώθηκε. Το μήνυμά σου δεν στάλθηκε.'})}</script><!-- GB-Stefania © 2026 George Bourle. Premium Licence. -->
+</script></html><script>{
+  const form=document.querySelector('.storyPitch form');
+  form?.addEventListener('change',e=>{
+    if(e.target.name==='reason')form.querySelector('[data-subject]').textContent=e.target.value==='person'?'Το πρόσωπο που προτείνεις':'Η επιχείρησή σου';
+  });
+}</script><!-- GB-Stefania © 2026 George Bourle. Premium Licence. -->
