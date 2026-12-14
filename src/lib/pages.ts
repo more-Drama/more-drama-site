@@ -357,7 +357,7 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     description = story.seo.description;
     $('.journal h1').text(story.title);
     $('.signature').text(story.signature);
-    // Η πρώτη πρόταση της εισαγωγής γράφεται στη χειρόγραφη Stefania· το υπόλοιπο μένει κανονικό.
+    // Η πρώτη πρόταση της εισαγωγής στοιχειοθετείται με τη MORE Handwritten.
     const leadMatch = story.intro.match(/^(.+?[.!;…])\s+(\S.*)$/s);
     $('.leadJ').html(leadMatch
       ? `<span class="leadHand">${escape(leadMatch[1])}</span> <span class="leadRest">${escape(leadMatch[2])}</span>`
