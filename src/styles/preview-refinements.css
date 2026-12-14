@@ -33,7 +33,7 @@
 
 .journal blockquote.hand strong,
 .peopleEd blockquote.quoteNote strong {
-  font-family: inherit;
+  font: inherit;
   font-weight: 700;
 }
 
