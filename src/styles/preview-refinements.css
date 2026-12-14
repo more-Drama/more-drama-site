@@ -31,6 +31,12 @@
   font-synthesis: none;
 }
 
+.journal blockquote.hand strong,
+.peopleEd blockquote.quoteNote strong {
+  font: inherit;
+  font-weight: 700;
+}
+
 /* Shared navigation controls. */
 #weekend .date { color: #f2dd55; }
 #weekend .date small { color: #f5f0e8; }

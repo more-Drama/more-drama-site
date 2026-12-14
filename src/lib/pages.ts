@@ -371,40 +371,45 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     if (story.credit) $('.leadJ').after(`<p class="creditJ">${escape(story.credit)}</p>`);
     if (story.disclaimer) $('.noteJ').text(story.disclaimer); else $('.noteJ').remove();
   }
-  const worldPage = ({ 'more-finds': 'finds', 'more-lifestyle': 'lifestyle', 'more-culture': 'culture', 'more-connection': 'connection' } as Record<string, World>)[key];
+  const worldPage = ({
+    'more-people': 'people',
+    'more-finds': 'finds',
+    'more-lifestyle': 'lifestyle',
+    'more-culture': 'culture',
+    'more-connection': 'connection',
+  } as Record<string, World>)[key];
   if (worldPage) {
-    const list = stories.filter(s => worldOf(s) === worldPage);
-    const card = (s: Story) => `<figure class="panel36"><a class="findThumb" href="${storyUrl(s)}" aria-label="${escape(s.title)}">${imageHtml(s.cover)}</a><figcaption><small>${escape(s.kicker || WORLD_NAMES[worldPage])}</small><h3><a href="${storyUrl(s)}">${escape(s.title)} ↗</a></h3><p>${escape(s.cardIntro)}</p></figcaption></figure>`;
+    const isPeopleWorld = worldPage === 'people';
+    if (isPeopleWorld) {
+      title = 'Άνθρωποι της Δράμας | Συνεντεύξεις και ιστορίες · more People';
+      description = 'Γνώρισε τους ανθρώπους της Δράμας μέσα από συνεντεύξεις, πορτρέτα και ιστορίες του more People.';
+    }
+    const list = isPeopleWorld ? people : stories.filter(s => worldOf(s) === worldPage);
+    const lead = isPeopleWorld ? featureStory : list[0];
     const split = $('.split36').first();
+    const topics = $('.peopleEd .topics');
+    const cards = topics.find('.findsGrid, .spread');
     split.next('.findCredit').remove();
-    const [lead] = list;
     if (lead) {
       split.find('.splitcopy small').text(`Στο προσκήνιο · ${lead.kicker || WORLD_NAMES[worldPage]}`);
       split.find('.splitcopy h2').text(lead.title);
       split.find('.splitcopy p').text(lead.cardIntro);
       split.find('.readStory').attr('href', storyUrl(lead));
       split.find('figure > img').replaceWith(imageHtml(lead.cover));
-      $('.topics .findsGrid').replaceWith(`<div class="cultureGrid">${list.map(card).join('')}</div>`);
+
+      const remaining = list.filter(story => story !== lead);
+      if (remaining.length) {
+        const card = (s: Story) => `<figure class="panel36"><a class="findThumb" href="${storyUrl(s)}" aria-label="${escape(s.title)}">${imageHtml(s.cover)}</a><figcaption><small>${escape(s.kicker || WORLD_NAMES[worldPage])}</small><h3><a href="${storyUrl(s)}">${escape(s.title)} ↗</a></h3><p>${escape(s.cardIntro)}</p></figcaption></figure>`;
+        cards.replaceWith(`<div class="cultureGrid">${remaining.map(card).join('')}</div>`);
+      } else {
+        topics.remove();
+      }
     } else {
       split.remove();
-      $('.topics .findsGrid').replaceWith(`<p class="worldSoon">${COMING_SOON}</p>`);
-    }
-    $('.pull37').remove();
-  }
-  if (key === 'more-people') {
-    title = 'Άνθρωποι της Δράμας | Συνεντεύξεις και ιστορίες · more People';
-    description = 'Γνώρισε τους ανθρώπους της Δράμας μέσα από συνεντεύξεις, πορτρέτα και ιστορίες του more People.';
-    const card = (s: Story) => `<figure class="panel36"><a class="findThumb" href="/people/${s.slug}/" aria-label="${escape(s.title)}">${imageHtml(s.cover)}</a><figcaption><small>${escape(s.kicker || 'more People')}</small><h3><a href="/people/${s.slug}/">${escape(s.title)} ↗</a></h3><p>${escape(s.cardIntro)}</p></figcaption></figure>`;
-    if (featureStory) {
-      $('.splitcopy small').text(`Στο προσκήνιο · ${featureStory.kicker || 'more People'}`);
-      $('.splitcopy h2').text(featureStory.title);
-      $('.splitcopy p').text(featureStory.cardIntro);
-      $('.split36 .readStory').attr('href', storyUrl(featureStory));
-      $('.split36 figure > img').replaceWith(imageHtml(featureStory.cover));
-      $('.topics .spread').replaceWith(`<div class="cultureGrid">${people.map(card).join('')}</div>`);
-    } else {
-      $('.split36, .peopleEd .pull37').remove();
-      $('.topics .spread').replaceWith('<p class="worldSoon">Οι πρώτοι άνθρωποι που θα γνωρίσεις εδώ ετοιμάζονται. Έχεις κάποιον στο μυαλό σου; Πες μας παρακάτω.</p>');
+      const emptyMessage = isPeopleWorld
+        ? 'Οι πρώτοι άνθρωποι που θα γνωρίσεις εδώ ετοιμάζονται. Έχεις κάποιον στο μυαλό σου; Πες μας παρακάτω.'
+        : COMING_SOON;
+      cards.replaceWith(`<p class="worldSoon">${emptyMessage}</p>`);
     }
   }
   if (key === 'home') {
