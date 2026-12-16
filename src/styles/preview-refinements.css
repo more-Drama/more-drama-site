@@ -537,7 +537,7 @@ a.readCard { text-decoration: none; }
 @media (max-width: 640px) { .cutwaterStory figcaption p { display: none; } }
 
 /* Φωτογραφίες που δείχνονται ολόκληρες, χωρίς κόψιμο */
-img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
+img.naturalPhoto{aspect-ratio:var(--ar,auto)!important;height:auto!important;object-fit:contain!important}
 
 /* Τίτλος άρθρου πάνω στο εξώφυλλο: αισθητά μικρότερος (ζήτηση Βασιλικής, 1/12) */
 .journal .coverJ .coverInner h1{font-size:clamp(26px,2.9vw,42px)!important;line-height:1.1!important;max-width:none!important;letter-spacing:-.01em}
@@ -635,11 +635,13 @@ img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:co
 .journal .polaroids figcaption{font:700 24px/1.28 var(--md-font-handwritten)!important;color:#2b2b2b;margin:10px 2px 2px;min-height:1.25em;text-align:center}
 @media(max-width:640px){.journal .opening .polaroids{justify-self:center;width:min(92%,380px);margin:8px 0 12px}}
 /* Polaroid με εικόνα που δεν κόβεται (natural:true): κρατά την αναλογία της */
-.journal .polaroids figure img.naturalPhoto{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}
-/* Ψηλές εικονογραφήσεις: ίδιο ύψος, στενότερο πλαίσιο, χωρίς κόψιμο */
+.journal .polaroids figure img.naturalPhoto{aspect-ratio:var(--ar,auto)!important;height:auto!important;object-fit:contain!important}
+/* Ψηλές εικονογραφήσεις: ίδιο ύψος (έως 400/340px), στενότερο πλαίσιο, χωρίς κόψιμο.
+   Το πλάτος υπολογίζεται από την αναλογία (--ar) και όχι width:auto: η lazy εικόνα πρέπει να έχει
+   μέγεθος πριν φορτώσει, αλλιώς το Safari την αφήνει 0×0 και δεν τη φορτώνει ποτέ (16/12). */
 .journal .polaroids figure:has(img.naturalPhoto){width:fit-content;max-width:74%}
-.journal .polaroids figure img.naturalPhoto{max-height:400px;width:auto!important;max-width:100%}
-@media(max-width:640px){.journal .polaroids figure img.naturalPhoto{max-height:340px}}
+.journal .polaroids figure img.naturalPhoto{width:calc(400px * var(--ar))!important;max-width:100%;max-height:none}
+@media(max-width:640px){.journal .polaroids figure img.naturalPhoto{width:calc(340px * var(--ar))!important}}
 /* Η λεζάντα της πρώτης polaroid μένει αριστερά, για να μην την κρύβει η δεύτερη. */
 .journal .polaroids figure:first-child:not(:only-child) figcaption{text-align:left;padding-left:4px}
 
