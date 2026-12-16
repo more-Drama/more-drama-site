@@ -1,17 +1,20 @@
 ---
+import type { EventItem } from '../lib/events';
+import { structuredData } from '../lib/metadata';
 import { preparePage } from '../lib/pages';
 import { SITE_ORIGIN } from '../lib/seo.js';
 import type { CollectionEntry } from 'astro:content';
 interface Props {
   template: string;
+  event?: EventItem;
   story?: CollectionEntry<'stories'>;
 }
-const { template, story } = Astro.props;
-const page = await preparePage(template, story?.data);
-// Event details share one route and load their content from an ID in the query.
-const indexable = template !== 'event';
+const { template, story, event } = Astro.props;
+const page = await preparePage(template, story?.data, event);
+const indexable = template !== 'event' || Boolean(event);
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname.endsWith('/') ? pathname : pathname + '/', SITE_ORIGIN);
+const schema = structuredData(canonical.href, story?.data, event);
 ---
 <!doctype html>
 <html lang="el">
@@ -23,9 +26,11 @@ const canonical = new URL(pathname.endsWith('/') ? pathname : pathname + '/', SI
     {indexable && <link rel="canonical" href={canonical.href} />}
     <meta name="description" content={page.description} />
     <title>{page.title}</title>
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
     <style is:inline set:html={page.styles}></style>
   </head>
   <body>
     <Fragment set:html={page.body} />
+    <slot />
   </body>
 </html>

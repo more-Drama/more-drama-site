@@ -1,4 +1,55 @@
 ---
 import Preview from '../layouts/Preview.astro';
 ---
-<Preview template="home" />
+<Preview template="home">
+  <script>
+    import { weekendView } from '../lib/weekend-view.mjs';
+
+    const box = document.querySelector<HTMLElement>('#weekend')!;
+    const data = JSON.parse(box.querySelector('#weekend-data')!.textContent!);
+    const calendar = box.querySelector<HTMLElement>('.calendar')!;
+    const items = box.querySelector<HTMLElement>('.items')!;
+    const title = items.querySelector<HTMLElement>('#listTitle')!;
+    const defaultTitle = title.textContent;
+    let previous: ReturnType<typeof weekendView> | undefined;
+
+    function refreshPicks() {
+      const view = weekendView(data);
+      if (previous && view.cards === previous.cards && view.month === previous.month && view.heading === previous.heading) return;
+      previous = view;
+      document.querySelector('.hero .cta')!.textContent = view.cta;
+      box.querySelector('.heading h2 em')!.textContent = view.heading;
+      box.querySelector('.month')!.textContent = view.month;
+      calendar.setAttribute('aria-label', 'Ημερολόγιο · ' + view.month);
+      calendar.querySelectorAll(':scope > :not(.dow)').forEach(day => day.remove());
+      calendar.insertAdjacentHTML('beforeend', view.calendar);
+      items.querySelectorAll('article').forEach(item => item.remove());
+      title.textContent = defaultTitle;
+      title.insertAdjacentHTML('afterend', view.cards);
+      items.querySelector<HTMLElement>('[data-weekend-empty]')!.hidden = Boolean(view.cards);
+    }
+
+    calendar.addEventListener('click', event => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('.circ');
+      if (!button) return;
+      const active = button.getAttribute('aria-pressed') !== 'true';
+      for (const day of calendar.querySelectorAll('.circ')) {
+        day.setAttribute('aria-pressed', String(active && day === button));
+      }
+      for (const item of items.querySelectorAll<HTMLElement>('article[data-date]')) {
+        item.hidden = active && item.dataset.date !== button.dataset.date;
+      }
+      title.textContent = active ? 'Επιλογές · ' + button.dataset.label : defaultTitle;
+    });
+
+    function refreshOnMinute() {
+      refreshPicks();
+      window.setTimeout(refreshOnMinute, 60_000 - Date.now() % 60_000);
+    }
+    refreshOnMinute();
+    window.addEventListener('pageshow', refreshPicks);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshPicks();
+    });
+  </script>
+</Preview>

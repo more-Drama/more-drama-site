@@ -22,6 +22,40 @@ test('only published, non-demo stories have routes and appear in the build', () 
   }
 });
 
+test('each world opens with its own quote and lists each published article once', () => {
+  const directory = 'src/content/stories';
+  const stories = readdirSync(directory).filter(name => name.endsWith('.json'))
+    .map(name => JSON.parse(readFileSync(`${directory}/${name}`, 'utf8')))
+    .filter(story => story.status === 'published' && !story.demo);
+  const quotes = new Set();
+  for (const world of ['people', 'finds', 'lifestyle', 'culture', 'connection']) {
+    const $ = load(output.get(`${world}/index.html`));
+    const quote = $('.peopleEd .pull37 blockquote.quoteNote');
+    assert.equal(quote.length, 1, world);
+    assert.ok(quote.text().trim(), world);
+    quotes.add(quote.text().trim());
+
+    const inWorld = stories.filter(story => world === 'people'
+      ? story.category === 'people'
+      : (story.world ?? (story.category === 'people' ? 'people' : 'culture')) === world);
+    const expected = inWorld.map(story => {
+      const parent = story.category === 'people' ? 'people/' : story.rootUrl ? '' : 'culture/';
+      return `/${parent}${story.slug}/`;
+    });
+    const feature = $('.peopleEd .split36 a.readStory');
+    const cards = $('.peopleEd .topics .cultureGrid h3 a').map((_, link) => $(link).attr('href')).get();
+    assert.equal(feature.length, Number(expected.length > 0), world);
+    if (feature.length) {
+      assert.ok(quote.parent().next().is('.split36'), world);
+      assert.equal($('.peopleEd .topics').length, Number(expected.length > 1), world);
+    } else {
+      assert.ok(quote.parent().nextAll('.topics').find('.worldSoon').length, world);
+    }
+    assert.deepEqual([...feature.map((_, link) => $(link).attr('href')).get(), ...cards].sort(), expected.sort(), world);
+  }
+  assert.equal(quotes.size, 5);
+});
+
 test('the release sitemap and canonical tags agree and exclude the shared event page', () => {
   const xml = load(readFileSync('dist/sitemap.xml', 'utf8'), { xml: true });
   const urls = xml('loc').map((_, element) => xml(element).text()).get();
@@ -69,7 +103,8 @@ test('homepage event cards link to actual entries in the release agenda', () => 
   const ids = new Set(events('details.event').map((_, event) => events(event).attr('id')).get());
   for (const card of home('#weekend article')) {
     const url = new URL(home(card).find('h4 a').attr('href'), origin);
-    assert.equal(url.pathname, '/event/');
-    assert.ok(ids.has(`event-${url.searchParams.get('id')}`), url.href);
+    const match = url.pathname.match(/^\/events\/([a-z0-9-]+)\/$/);
+    assert.ok(match && ids.has(`event-${match[1]}`), url.href);
+    assert.ok(output.has(`events/${match[1]}/index.html`));
   }
 });

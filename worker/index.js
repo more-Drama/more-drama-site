@@ -14,10 +14,15 @@ const publicContactAssets = new Set([
   '/media/proetoimasia-ekdilosis-trapezi-karekles.png', '/media/schediasmos-paketou-provolis.png',
 ]);
 
-function publicPage(request, response, contactOnly = false) {
+function publicPage(request, response, { contactOnly = false, analytics = false } = {}) {
   if (request.method !== 'GET' || !response.ok || !response.headers.get('Content-Type')?.includes('text/html')) return response;
   const rewriter = new HTMLRewriter()
     .on('meta[data-preview-robots]', { element: element => element.remove() });
+  if (analytics) {
+    rewriter.on('body', { element: element => {
+      element.append('<script src="/analytics-consent.js" defer></script>', { html: true });
+    } });
+  }
   if (contactOnly) {
     rewriter
       .on('.mast .brand', { element: element => {
@@ -35,6 +40,28 @@ export default {
     const read = request.method === 'GET' || request.method === 'HEAD';
     const onProduction = url.hostname === publicHost && !env.FORMS_PREVIEW_HOST;
     const publicSite = onProduction && env.PUBLIC === 'true';
+    if (onProduction && url.protocol === 'http:') {
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 308);
+    }
+    // A view filter belongs to the same calendar. Retain dated deep links.
+    if (publicSite && read && url.pathname === '/events/' && /^\?view=(week|weekend|month)$/.test(url.search)) {
+      return Response.redirect(SITE_ORIGIN + '/events/#' + url.search.slice(1), 301);
+    }
+    // Only redirect legacy IDs that resolve to an actual published asset.
+    // The daily schedules still use the shared, non-indexed detail page.
+    if (publicSite && read && (url.pathname === '/event/' || url.pathname === '/event')) {
+      const id = url.searchParams.get('id');
+      if (id && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !id.startsWith('oneiroupoli-programma-')) {
+        const target = new URL(`/events/${id}/`, SITE_ORIGIN);
+        const page = await env.ASSETS.fetch(new Request(target, { method: 'HEAD' }));
+        if (page.status === 200) {
+          url.searchParams.delete('id');
+          target.search = url.search;
+          return Response.redirect(target.href, 301);
+        }
+      }
+    }
     const publicContact = onProduction && env.PUBLIC_CONTACT === 'true' && formsReady(env) && env.FORM_MAIL?.send;
     if (onProduction && read && url.pathname === '/robots.txt') {
       const robots = `User-agent: *\nDisallow: /api/\nDisallow: /preview/\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
@@ -47,13 +74,13 @@ export default {
       return sitemap(publicContact ? [NEWSLETTER_PATH, CONTACT_PATH] : [NEWSLETTER_PATH], request.method);
     }
     if (onProduction && read && publicNewsletterPaths.has(url.pathname)) {
-      return publicPage(request, await env.ASSETS.fetch(request));
+      return publicPage(request, await env.ASSETS.fetch(request), { analytics: publicSite });
     }
     if (!publicSite && publicContact) {
       if (intakePaths.has(url.pathname)) return handleForms(request, env, fetch, ctx, true);
       if (read && publicContactAssets.has(url.pathname)) return env.ASSETS.fetch(request);
       if (read && contactPagePaths.has(url.pathname)) {
-        return publicPage(request, await env.ASSETS.fetch(request), true);
+        return publicPage(request, await env.ASSETS.fetch(request), { contactOnly: true });
       }
     }
     if (!publicSite) {
@@ -84,7 +111,7 @@ export default {
     }
     if (intakePaths.has(url.pathname)) return handleForms(request, env, fetch, ctx);
     const response = await env.ASSETS.fetch(request);
-    if (publicSite) return publicPage(request, response);
+    if (publicSite) return publicPage(request, response, { analytics: true });
     const previewHeaders = new Headers(response.headers);
     previewHeaders.set('X-Robots-Tag', 'noindex, nofollow');
     previewHeaders.set('Cache-Control', 'private, no-store');

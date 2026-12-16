@@ -1,0 +1,10 @@
+---
+import Preview from '../../layouts/Preview.astro';
+import { individualEvents, type EventItem } from '../../lib/events';
+
+export function getStaticPaths() {
+  return individualEvents.map(event => ({ params: { id: event.id }, props: { event } }));
+}
+interface Props { event: EventItem }
+---
+<Preview template="event" event={Astro.props.event} />

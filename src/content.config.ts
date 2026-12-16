@@ -13,6 +13,8 @@ const image = z.object({
   placeholder: z.boolean().optional(),
   // true = δείχνει ολόκληρη τη φωτογραφία, χωρίς κόψιμο από τη διάταξη.
   natural: z.boolean().optional(),
+  // true = η εικόνα έχει ήδη δικό της πλαίσιο polaroid (π.χ. οι εικονογραφήσεις της Ονειρούπολης)· δεν μπαίνει δεύτερο λευκό πλαίσιο.
+  framed: z.boolean().optional(),
 });
 const stories = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/stories', generateId: ({ entry }) => entry.replace(/\.json$/, '') }),
@@ -25,7 +27,7 @@ const stories = defineCollection({
     // Δεν αλλάζει το URL. Χωρίς τιμή: people → people, culture → culture.
     world: z.enum(['people', 'finds', 'lifestyle', 'culture', 'connection']).optional(),
     // Διαθέσεις των Οδηγών όπου εμφανίζεται το άρθρο.
-    moods: z.array(z.enum(['kids', 'wine', 'coffee', 'shops', 'rain', 'free'])).optional(),
+    moods: z.array(z.enum(['kids', 'food', 'nightlife', 'coffee', 'rain', 'christmas', 'trips', 'free'])).optional(),
     order: z.number().optional(),
     // true = το άρθρο ζει στη ρίζα (/<slug>/) αντί για /culture/<slug>/.
     rootUrl: z.boolean().optional(),

@@ -1,4 +1,5 @@
 import { publishedStories, sectionTemplates, storyUrl } from '../lib/publication';
+import { individualEvents, eventUrl } from '../lib/events';
 import { NEWSLETTER_PATH, sitemap } from '../lib/seo.js';
 
 export async function GET() {
@@ -6,5 +7,5 @@ export async function GET() {
     .filter(([, template]) => template !== 'event')
     .map(([section]) => `/${section}/`);
   const stories = (await publishedStories()).map(({ data }) => storyUrl(data));
-  return sitemap(['/', NEWSLETTER_PATH, '/people/', ...sections, ...stories].sort());
+  return sitemap(['/', NEWSLETTER_PATH, '/people/', ...sections, ...stories, ...individualEvents.map(eventUrl)].sort());
 }
