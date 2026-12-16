@@ -44,9 +44,15 @@ function placeholderHtml(image: Story['cover']) {
 }
 function imageHtml(image: Story['cover'], lazy = true) {
   if (image.placeholder) return placeholderHtml(image);
-  const focus = image.focus ? ` style="object-position:${escape(image.focus)}"` : '';
+  // natural: η αναλογία πάει και σε CSS μεταβλητή (--ar), ώστε η εικόνα να έχει μέγεθος ΠΡΙΝ φορτώσει.
+  // Χωρίς αυτό, στο Safari (iPhone) η lazy εικόνα έμενε 0×0 μέσα στην polaroid και δεν φόρτωνε ποτέ.
+  const styles = [
+    image.focus ? `object-position:${escape(image.focus)}` : '',
+    image.natural ? `--ar:${image.width}/${image.height}` : '',
+  ].filter(Boolean).join(';');
+  const style = styles ? ` style="${styles}"` : '';
   const natural = image.natural ? ' class="naturalPhoto"' : '';
-  return `<img${natural} src="${escape(image.src)}" alt="${escape(image.alt)}" width="${image.width}" height="${image.height}"${focus} ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
+  return `<img${natural} src="${escape(image.src)}" alt="${escape(image.alt)}" width="${image.width}" height="${image.height}"${style} ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>`;
 }
 const PAPERCLIP = '<svg class="clip" viewBox="0 0 30 80" aria-hidden="true"><path d="M21 22V60a8 8 0 0 1-16 0V14a6 6 0 0 1 12 0v42a3 3 0 0 1-6 0V22" fill="none" stroke="#8a9296" stroke-width="2.6" stroke-linecap="round"/></svg>';
 function recipeHtml(block: Story['blocks'][number]) {
