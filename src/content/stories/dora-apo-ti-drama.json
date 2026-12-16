@@ -301,8 +301,8 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/drama-made-topikoi-paragogoi-plateia-eleftherias.webp",
-            "alt": "Το Δημοτικό Περίπτερο της Πλατείας Ελευθερίας στη Δράμα τη νύχτα, με πανό «Drama Made – Local Products, Local Producers», χριστουγεννιάτικο δέντρο και πάγκο με βάζα τοπικών προϊόντων",
+            "src": "/media/drama-made-dora-topika-proionta-plateia-eleftherias.webp",
+            "alt": "Εικονογράφηση: το Δημοτικό Περίπτερο της Πλατείας Ελευθερίας στη Δράμα τη νύχτα, με πανό «Drama Made», φωτισμένο δέντρο, σχεδιασμένα δώρα, πάγκο με βάζα τοπικών προϊόντων και πίνακα «Δώρα 2027»",
             "caption": "Drama Made, δίπλα στο παγοδρόμιο",
             "width": 1254,
             "height": 1254,
@@ -354,5 +354,5 @@
       "wide": true
     }
   ],
-  "credit": "Εικονογράφηση: more Drama · Φωτογραφία «Drama Made»: Βασιλική Θεοδωρίδου"
+  "credit": "Εικονογράφηση: more Drama"
 }
