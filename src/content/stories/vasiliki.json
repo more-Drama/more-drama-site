@@ -21,6 +21,7 @@
   "blocks": [
     {
       "layout": "opening",
+      "wide": true,
       "items": [
         {
           "type": "heading",
@@ -41,7 +42,13 @@
         {
           "type": "paragraph",
           "text": "Πολλά μέρη μου θύμισαν τη Δράμα, σε μια καλύτερη version της. Πιο πολύ όμως θυμάμαι ένα βράδυ Πρωτοχρονιάς στο Στρασβούργο. Όσο οξύμωρο κι αν ακούγεται, μου θύμισε τη Δράμα: στα νερά, στον περίπατο, στη φύση μέσα στην πόλη. Ίσως ένιωσα και λίγο homesick εκείνη τη στιγμή."
-        },
+        }
+      ]
+    },
+    {
+      "layout": "opening",
+      "polaroids": true,
+      "items": [
         {
           "type": "heading",
           "text": "Και γύρισες."
@@ -53,17 +60,19 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/vasiliki-grafeio-jungle-drama.webp",
+            "src": "/media/vasiliki-grafeio-jungle-drama-polaroid.webp",
             "alt": "Η Βασιλική στο γραφείο της Social Media Jungle στη Δράμα",
-            "width": 1200,
+            "width": 1000,
             "height": 1000,
-            "caption": ""
+            "caption": "Στο γραφείο της Jungle",
+            "natural": true
           }
         }
       ]
     },
     {
       "layout": "opening",
+      "polaroids": true,
       "items": [
         {
           "type": "heading",
@@ -76,42 +85,20 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/vasiliki-welcome-to-the-jungle.webp",
-            "alt": "Η Βασιλική στο γραφείο της, με την πινακίδα Welcome to the Jungle",
-            "width": 1254,
-            "height": 1254,
-            "caption": "Welcome to the Jungle."
-          }
-        }
-      ]
-    },
-    {
-      "layout": "contactSheet",
-      "items": [
-        {
-          "type": "image",
-          "image": {
-            "src": "/media/vasiliki-omada-social-media-jungle-drama.webp",
+            "src": "/media/vasiliki-omada-social-media-jungle-drama-polaroid.webp",
             "alt": "Η Βασιλική με την ομάδα της Social Media Jungle",
-            "width": 1518,
+            "width": 1036,
             "height": 1036,
-            "caption": "Η ομάδα της Social Media Jungle."
-          }
-        },
-        {
-          "type": "image",
-          "image": {
-            "src": "/media/gyrisma-grafeio-social-media-jungle.webp",
-            "alt": "Γύρισμα στο γραφείο της Social Media Jungle, με φωτιστικά και κάμερα",
-            "width": 1200,
-            "height": 1000,
-            "caption": "«Εγώ θέλω περισσότερα.»"
+            "caption": "Η ομάδα της Jungle",
+            "natural": true
           }
         }
-      ]
+      ],
+      "side": "left"
     },
     {
       "layout": "opening",
+      "polaroids": true,
       "items": [
         {
           "type": "heading",
@@ -122,6 +109,23 @@
           "text": "Το είχα στο μυαλό μου, αλλά δεν το αποφάσιζα. Είμαι μαμά δύο παιδιών, έχω ήδη μια επιχείρηση και πέντε ανθρώπους στην ομάδα, ο χρόνος μου είναι πολύ περιορισμένος. Το έναυσμα ήρθε όταν μια συνάδελφός μου μού είπε «εγώ θέλω περισσότερα». Και μετά, σε μια άκυρη στιγμή, σκέφτηκα ότι κι εγώ θέλω περισσότερα. Για μένα, για την πόλη μου, για τους ανθρώπους που δουλεύουν δίπλα μου και θέλουν περισσότερη δουλειά, περισσότερες ευθύνες, περισσότερη δημιουργική έκφραση. Το «θέλω περισσότερα» είναι πολύ δεμένο με το MORE DRAMA."
         },
         {
+          "type": "image",
+          "image": {
+            "src": "/media/gyrisma-grafeio-social-media-jungle-polaroid.webp",
+            "alt": "Γύρισμα στο γραφείο της Social Media Jungle, με φωτιστικά και κάμερα",
+            "width": 1000,
+            "height": 1000,
+            "caption": "«Εγώ θέλω περισσότερα»",
+            "natural": true
+          }
+        }
+      ]
+    },
+    {
+      "layout": "opening",
+      "polaroids": true,
+      "items": [
+        {
           "type": "paragraph",
           "text": "Παράλληλα είχα ξεκινήσει ένα σεμινάριο επιχειρηματικότητας, που με έβαλε να σκεφτώ το όραμα της επιχείρησης και πού θέλω να είμαι εγώ μέσα σε αυτήν. Είχα ήδη κάνει το προσωπικό μου όραμα, και μέσα από τις ασκήσεις του σεμιναρίου σκέφτηκα πού θα ήθελα να βρίσκομαι. Η απάντηση ήταν: στη Δράμα, αλλά σε μια Δράμα λίγο διαφορετική από αυτή που βρίσκω σήμερα. Και όλο αυτό κάπως κούμπωσε."
         },
@@ -129,6 +133,24 @@
           "type": "paragraph",
           "text": "Και υπάρχει κι ένας πιο σημαντικός λόγος. Η πόλη δεν παρουσιάζεται όπως θα έπρεπε. Βλέπουμε τη φύση της ή μια σειρά από εκδηλώσεις, αλλά όχι το community, το lifestyle, τη ζωντανή της πλευρά. Χρειάζεται ψυχή μια πόλη για να ζωντανέψει."
         },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/vasiliki-welcome-to-the-jungle.webp",
+            "alt": "Η Βασιλική στο γραφείο της, με την πινακίδα Welcome to the Jungle",
+            "width": 1254,
+            "height": 1254,
+            "caption": "Welcome to the Jungle",
+            "natural": true
+          }
+        }
+      ],
+      "side": "left"
+    },
+    {
+      "layout": "opening",
+      "wide": true,
+      "items": [
         {
           "type": "heading",
           "text": "Πώς σου φαίνεται η Δράμα σήμερα, σε σχέση με αυτή που μεγάλωσες;"
@@ -140,18 +162,9 @@
       ]
     },
     {
-      "layout": "closing",
+      "layout": "opening",
+      "polaroids": true,
       "items": [
-        {
-          "type": "image",
-          "image": {
-            "src": "/media/vasiliki-kores-oneiroupoli-drama.webp",
-            "alt": "Η Βασιλική με τις δύο κόρες της, με ζωγραφισμένα πρόσωπα, στην Ονειρούπολη",
-            "width": 1086,
-            "height": 1448,
-            "caption": "Στην Ονειρούπολη, με τα κορίτσια."
-          }
-        },
         {
           "type": "heading",
           "text": "Ποια είναι η δική σου Δράμα;"
@@ -159,11 +172,23 @@
         {
           "type": "paragraph",
           "text": "Ένα random περπάτημα. Από τη Ζερβού στην πλατεία, από την πλατεία στον Κήπο, από τον Κήπο στην Αγία Βαρβάρα και μετά στα στενά με τις καφετέριες. Σε μισή ώρα, μία ώρα, νιώθεις ότι πήγες εκδρομή μέσα στην πόλη σου. Ο Κήπος με τα γεφυράκια του κάποιες φορές μοιάζει με δάσος. Στην Αγία Βαρβάρα ταΐζεις τις πάπιες και βλέπεις ψάρια μέσα στο νερό. Και στα στενά της παλιάς πόλης, στο Ύδραμα, έχεις τη νοσταλγία μιας παλιάς εποχής δεμένη με μια σύγχρονη πόλη."
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/vasiliki-kores-oneiroupoli-drama-polaroid.webp",
+            "alt": "Η Βασιλική με τις δύο κόρες της, με ζωγραφισμένα πρόσωπα, στην Ονειρούπολη",
+            "width": 1086,
+            "height": 1086,
+            "caption": "Ονειρούπολη, με τα κορίτσια",
+            "natural": true
+          }
         }
       ]
     },
     {
       "layout": "opening",
+      "polaroids": true,
       "items": [
         {
           "type": "heading",
@@ -174,49 +199,44 @@
           "text": "Σαν οικογένεια και σαν παρέα είμαστε πολύ της φύσης, πολύ μερακλήδες. Πάμε σε κιόσκια, κάνουμε μαγκάλια, συζητάμε γύρω από ένα τραπέζι, τα παιδιά παίζουν ελεύθερα. Ανακαλύπτουμε την πόλη μας κιόσκι by κιόσκι. Είναι λίγο το slow living της Δράμας: σταματάει ο χρόνος και απολαμβάνεις αυτό που ζεις, χωρίς συσκευές και περισπασμούς."
         },
         {
+          "type": "image",
+          "image": {
+            "src": "/media/gaia-aggitis-river-festival-sapounofouskes-polaroid.webp",
+            "alt": "Δύο κοριτσάκια κάνουν σαπουνόφουσκες στη φύση, στο GAIA Aggitis River Festival",
+            "width": 1086,
+            "height": 1086,
+            "caption": "GAIA Aggitis River Festival",
+            "natural": true
+          }
+        }
+      ],
+      "side": "left"
+    },
+    {
+      "layout": "opening",
+      "polaroids": true,
+      "items": [
+        {
           "type": "quote",
           "text": "«**Κιόσκι by κιόσκι.**»"
         },
         {
           "type": "image",
           "image": {
-            "src": "/media/gaia-aggitis-river-festival-sapounofouskes.webp",
-            "alt": "Δύο κοριτσάκια κάνουν σαπουνόφουσκες στη φύση, στο GAIA Aggitis River Festival",
-            "width": 1086,
-            "height": 1448,
-            "caption": "Σαπουνόφουσκες στο GAIA Aggitis River Festival."
-          }
-        }
-      ]
-    },
-    {
-      "layout": "contactSheet",
-      "items": [
-        {
-          "type": "image",
-          "image": {
-            "src": "/media/kores-ston-aggiti-vytasta-serres.webp",
+            "src": "/media/kores-ston-aggiti-vytasta-serres-polaroid.webp",
             "alt": "Δύο κοριτσάκια στέκονται στην όχθη του Αγγίτη στη Βυτάστα και κοιτάζουν το νερό",
             "width": 1086,
-            "height": 1448,
-            "caption": "Στον Αγγίτη, στη Βυτάστα Σερρών.",
-            "focus": "50% 72%"
-          }
-        },
-        {
-          "type": "image",
-          "image": {
-            "src": "/media/oenops-prosotsani-parea-krasi.webp",
-            "alt": "Παρέα τσουγκρίζει ποτήρια με λευκό κρασί στον εξωτερικό χώρο του Oenops στην Προσοτσάνη",
-            "width": 1086,
-            "height": 1448,
-            "caption": "Με την παρέα, σε μια εκδήλωση του Oenops στην Προσοτσάνη."
+            "height": 1086,
+            "caption": "Αγγίτης, Βυτάστα Σερρών",
+            "focus": "50% 72%",
+            "natural": true
           }
         }
       ]
     },
     {
       "layout": "opening",
+      "polaroids": true,
       "items": [
         {
           "type": "heading",
@@ -249,8 +269,20 @@
         {
           "type": "paragraph",
           "text": "There's more to Drama."
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/oenops-prosotsani-parea-krasi-polaroid.webp",
+            "alt": "Παρέα τσουγκρίζει ποτήρια με λευκό κρασί στον εξωτερικό χώρο του Oenops στην Προσοτσάνη",
+            "width": 1086,
+            "height": 1086,
+            "caption": "Στην αυλή της Oenops Wines",
+            "natural": true
+          }
         }
-      ]
+      ],
+      "side": "left"
     }
   ],
   "seo": {
