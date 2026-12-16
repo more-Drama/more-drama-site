@@ -198,7 +198,29 @@ async function sortedStories() {
   return (await publishedStories()).map(entry => entry.data)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title, 'el'));
 }
-const MOOD_NAMES: Record<string, string> = { kids: 'Με παιδιά', wine: 'Για κρασί', coffee: 'Για καφέ', shops: 'Για ψώνια', rain: 'Με βροχή', free: 'Δωρεάν' };
+// Οι κατηγορίες των οδηγών (/guides/#<id>), με τη σειρά που εμφανίζονται στους οδηγούς και στην αρχική.
+// Τα άρθρα μπαίνουν σε κατηγορία από το πεδίο moods της ιστορίας. Το «Δωρεάν» δείχνει ΜΟΝΟ δωρεάν εκδηλώσεις.
+// Εποχική θέση: μία κατηγορία που αλλάζει με την εποχή (SMJ 16/12/2026). Μπαίνει η πρώτη της SEASONS
+// που η σημερινή μέρα (ώρα Αθήνας, την ώρα του build) πέφτει μέσα στο διάστημα from–to (ΜΜ-ΗΗ, μπορεί να περνά την αλλαγή του χρόνου).
+// Αλλιώς μπαίνει το «Με βροχή». Για νέα εποχή (π.χ. Απόκριες, καλοκαίρι), πρόσθεσε μια γραμμή εδώ και το id στο content.config.ts.
+const SEASONS = [
+  { id: 'christmas', label: 'Χριστούγεννα', from: '11-20', to: '01-07', img: '/media/oneiroupoli-drama-eisodos-nyxta.webp', size: 1086, tip: ['Γιορτές στη Δράμα', 'Η Ονειρούπολη, τα καραβάκια στα νερά της Αγίας Βαρβάρας, τα έθιμα του Δωδεκαημέρου και ό,τι άλλο κάνει τη Δράμα να μοιάζει με γιορτή αυτές τις μέρες.'] },
+] as const;
+const RAIN = { id: 'rain', label: 'Με βροχή', img: '/media/diathesi-me-vrochi-galotses.webp', size: 800, tip: ['Η βροχή από το παράθυρο', 'Κράτησε τη βόλτα μικρή. Διάλεξε μια στάση για καφέ κοντά στις πηγές και παρατήρησε πώς αλλάζουν τα χρώματα στην πρόσοψη της καπναποθήκης.'] } as const;
+const inSeason = (today: string, from: string, to: string) => { const md = today.slice(5); return from <= to ? md >= from && md <= to : md >= from || md <= to; };
+const SEASONAL = SEASONS.find(x => inSeason(athensToday(), x.from, x.to)) ?? RAIN;
+const GUIDE_MOODS = [
+  { id: 'kids', label: 'Με παιδιά', img: '/media/diathesi-me-paidia-cheri-gonea.webp', size: 800, tip: ['Περίπατος στις πηγές', 'Ξεκινήστε από τη γέφυρα της Αγίας Βαρβάρας. Αφήστε τα παιδιά να βρουν την ίδια εικόνα δύο φορές: μία στην όχθη και μία μέσα στο νερό.'] },
+  { id: 'food', label: 'Για φαγητό', img: '/media/koutoukia-drama-tavernaki-damianou-eisodos-exofyllo.webp', size: 1254, tip: ['Τι τρώμε απόψε;', 'Πίτσα με ξυλόφουρνο, μεζέδες σε παλιό ταβερνάκι ή κάτι γρήγορο στο χέρι. Τα μέρη που θα πρότεινες κι εσύ σε έναν φίλο που έρχεται στη Δράμα.'] },
+  { id: 'nightlife', label: 'Nightlife', img: '/media/diathesi-gia-krasi-potiri.webp', size: 160, tip: ['Η Δράμα μετά τις εννιά', 'Ένα ποτήρι δραμινό κρασί, τσίπουρο με παρέα ή ένα μπαρ για να κλείσει η βραδιά. Για τα οινοποιεία, κανόνισε πρώτα την ώρα της δοκιμής.'] },
+  { id: 'coffee', label: 'Για καφέ', img: '/media/diathesi-gia-kafe-flitzani.webp', size: 160, tip: ['Καφές και περπάτημα', 'Κάνε πρώτα έναν μικρό κύκλο γύρω από τα νερά της Αγίας Βαρβάρας και διάλεξε μετά τραπέζι, από τη μεριά που σου άρεσε περισσότερο η θέα.'] },
+  SEASONAL,
+  { id: 'trips', label: 'Εκδρομές', img: '/media/thermes-piges-drama-exofyllo-gourna-atmos.webp', size: 941, tip: ['Λίγο έξω από την πόλη', 'Χιόνι στο Φαλακρό, ζεστό νερό στις πηγές, ένα χωριό με τζάκι. Εξορμήσεις μιας μέρας από τη Δράμα, με ό,τι χρειάζεται να ξέρεις πριν φύγεις.'] },
+  { id: 'free', label: 'Δωρεάν', img: '/media/diathesi-dorean-pinakida-open.webp', size: 800, tip: ['Φωτογραφική βόλτα', 'Πάρε το κινητό σου και αναζήτησε τρεις λεπτομέρειες της πόλης: ένα παλιό γράμμα σε επιγραφή, μια αντανάκλαση και τη σκιά ενός μπαλκονιού.'] },
+] as const;
+const MOOD_NAMES: Record<string, string> = Object.fromEntries([...GUIDE_MOODS, RAIN, ...SEASONS].map(m => [m.id, m.label]));
+// Παλιά links των οδηγών (πριν τις 16/12/2026) που οδηγούν πλέον σε νέα κατηγορία.
+const MOOD_ALIASES: Record<string, string> = { wine: 'nightlife', shops: 'food' };
 const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου ετοιμάζονται.';
 
 // Το «MORE DRAMA, less drama», το άτυπο About: κεντρικό feature της αρχικής.
@@ -216,6 +238,11 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
   const peopleStory = isPeople ? story : featureStory;
   const peopleLink = peopleStory ? storyUrl(peopleStory) : '/people/';
   if (key === 'guides') {
+    $('#guides43 .gchoices').html(GUIDE_MOODS.map(m => `<a href="#${m.id}"><img alt="" width="${m.size}" height="${m.size}" src="${m.img}"><span>${escape(m.label)}</span></a>`).join(''));
+    $('#guides43 .tip44').remove();
+    $('#guides43 .gchoices').after(GUIDE_MOODS.map(m => `<div class="tip44" hidden data-tip="${m.id}"><h3>${escape(m.tip[0])}</h3><p>${escape(m.tip[1])}</p></div>`).join(''));
+    // Τα παλιά #wine / #shops γίνονται #nightlife / #food πριν τρέξει το φίλτρο της σελίδας.
+    $('#guides43').prepend(`<script>{const a=${JSON.stringify(MOOD_ALIASES)}[location.hash.slice(1)];if(a)history.replaceState(null,'','#'+a)}</script>`);
     $('.gmheading h2').text('Τι να κάνεις στη Δράμα;');
     $('.clear44').removeAttr('hidden').text('Κάνε κλικ εδώ για να δεις όλες τις επιλογές της πόλης')
       .wrap('<p class="guideInstructions"></p>')
@@ -479,12 +506,9 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     tip.children('details, .checkrow, button, small, output').wrapAll('<div class="tipActions"></div>');
     const intro = $('#community .communitygrid > div').first().addClass('tipIntro');
     tip.prepend(intro);
-    const moods = ['kids', 'wine', 'coffee', 'shops', 'rain', 'free'];
-    $('#mood-list .mood').each((i, el) => {
-      const item = $(el);
-      const label = item.clone().children().remove().end().text().trim();
-      item.replaceWith(`<a class="mood" href="/guides/#${moods[i]}">${item.children('span').toString()}<b class="moodLabel">${escape(label)} ↗</b></a>`);
-    });
+    // Οι κατηγορίες των οδηγών στην αρχική: ίδιες με τη σελίδα /guides/.
+    $('#mood-list').html(GUIDE_MOODS.map(m => `<a class="mood" href="/guides/#${m.id}"><span><img alt="" width="${m.size}" height="${m.size}" src="${m.img}"></span><b class="moodLabel">${escape(m.label)} ↗</b></a>`).join(''));
+    $('#city-guides .moodGuide').remove();
     $('script').each((_, el) => {
       const code = $(el).html() || '';
       $(el).html(code.replace(/for\(const mood of document\.querySelectorAll\('\.mood'\)\).*?;\n/, '')
