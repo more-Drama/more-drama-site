@@ -153,7 +153,7 @@ function blocksHtml(story: Story) {
         text.push(`<p class="answer"><a href="${escape(item.href)}">${escape(item.text)} ↗</a></p>`);
       } else if (item.type === 'image') {
         const fig = `${imageHtml(item.image)}<figcaption>${escape(item.image.caption)}</figcaption>${item.image.text ? `<p class="imageStory">${escape(item.image.text)}</p>` : ''}</figure>`;
-        pictures.push(`<figure>${fig}`);
+        pictures.push(`<figure${item.image.framed ? ' class="framed"' : ''}>${fig}`);
         if (block.polaroids) continue;
         // Στο κινητό οι φωτογραφίες ενός κομματιού μπαίνουν εκεί που είναι στο κείμενο, όχι όλες μαζί στο τέλος.
         text.push(`<figure class="flowFig">${fig}`);

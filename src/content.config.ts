@@ -13,6 +13,8 @@ const image = z.object({
   placeholder: z.boolean().optional(),
   // true = δείχνει ολόκληρη τη φωτογραφία, χωρίς κόψιμο από τη διάταξη.
   natural: z.boolean().optional(),
+  // true = η εικόνα έχει ήδη δικό της πλαίσιο polaroid (π.χ. οι εικονογραφήσεις της Ονειρούπολης)· δεν μπαίνει δεύτερο λευκό πλαίσιο.
+  framed: z.boolean().optional(),
 });
 const stories = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/stories', generateId: ({ entry }) => entry.replace(/\.json$/, '') }),
