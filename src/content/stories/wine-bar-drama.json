@@ -13,6 +13,7 @@
   "cardIntro": "Wine bars στην πόλη και οινοποιεία για ένα Σάββατο, με όσα λένε όσοι έχουν πάει.",
   "signature": "Σύνταξη more Drama",
   "author": "Σύνταξη more Drama",
+  "credit": "Εικονογραφήσεις: more Drama",
   "displayDate": "Χειμώνας",
   "disclaimer": "Βαθμολογίες, κριτικές και ωράρια από το Google, όπως ήταν τον Δεκέμβριο του 2026.",
   "seo": {
@@ -21,11 +22,12 @@
     "keyword": "wine bar Δράμα"
   },
   "cover": {
-    "src": "/media/krasi-drama-oinopoieia-eikonografiseis-exofyllo.webp",
-    "alt": "Εικονογράφηση: έξι στιγμές από τα οινοποιεία και τα wine bars της Δράμας, από τραπέζια οινογνωσίας και ράφια με κρασιά μέχρι το κτήμα ανάμεσα στους αμπελώνες",
-    "caption": "Οινογευσίες, κελάρια και αμπελώνες της Δράμας.",
-    "width": 1536,
-    "height": 1024
+    "src": "/media/krasi-drama-wine-bar-hydrama-oinogeusia-exofyllo.webp",
+    "alt": "Εικονογράφηση πάνω σε φωτογραφία: γυναίκα σε λευκές χειρόγραφες γραμμές γεμίζει ποτήρι από το μηχάνημα οινογευσίας στο Wine Warehouse του Hydrama, με δύο ποτήρια κρασί και πιατέλα τυριών στο ξύλινο τραπέζι",
+    "caption": "Self-service οινογευσία στο Wine Warehouse του Hydrama.",
+    "width": 1535,
+    "height": 1025,
+    "focus": "50% 78%"
   },
   "blocks": [
     {
