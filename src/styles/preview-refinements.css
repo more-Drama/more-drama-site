@@ -653,3 +653,7 @@ img.naturalPhoto{aspect-ratio:var(--ar,auto)!important;height:auto!important;obj
 .journal .polaroids figure.framed img{aspect-ratio:auto!important;object-fit:contain}
 .journal .polaroids figure.framed figcaption{font-size:20px!important;margin-top:4px}
 .journal .polaroids figure.framed + figure.framed{margin-top:-1%}
+/* Ίδιο ύψος για όλες τις framed polaroid, ώστε μια πιο ψηλή εικόνα να μη φαίνεται μεγαλύτερη. */
+.journal .polaroids figure.framed{width:min-content;max-width:100%}
+.journal .polaroids figure.framed img{height:300px!important;width:auto!important;max-width:none}
+@media(max-width:640px){.journal .polaroids figure.framed img{height:250px!important}}
