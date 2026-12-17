@@ -192,8 +192,9 @@ function blocksHtml(story: Story) {
 // Πραγματικά άρθρα (όχι demo), με τη σειρά του `order`. Από εδώ γεμίζουν η αρχική, οι 5 κόσμοι,
 // οι σελίδες των κόσμων και οι Οδηγοί. Τα παλιά εικονικά άρθρα της μακέτας δεν εμφανίζονται πουθενά.
 type World = 'people' | 'finds' | 'lifestyle' | 'culture' | 'connection';
-const WORLD_NAMES: Record<World, string> = { people: 'more People', finds: 'more Finds', lifestyle: 'more Lifestyle', culture: 'more Culture', connection: 'more Connection' };
-const worldOf = (s: Story): World => s.world ?? (s.category === 'people' ? 'people' : 'culture');
+type StorySection = World | 'guides';
+const WORLD_NAMES: Record<StorySection, string> = { people: 'more People', finds: 'more Finds', lifestyle: 'more Lifestyle', culture: 'more Culture', connection: 'more Connection', guides: 'Οδηγοί' };
+const worldOf = (s: Story): StorySection => s.world ?? (s.category === 'people' ? 'people' : 'culture');
 async function sortedStories() {
   return (await publishedStories()).map(entry => entry.data)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title, 'el'));
@@ -228,7 +229,7 @@ const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου �
 // Το «MORE DRAMA, less drama», το άτυπο About: κεντρικό feature της αρχικής.
 const ABOUT_SLUG = 'more-drama-less-drama';
 
-// Σειρά προβολής των επίκαιρων άρθρων μόνο στην αρχική.
+// Σειρά προβολής των επίκαιρων άρθρων στο «more to Explore» της αρχικής.
 // Επανεξετάζεται με κάθε δημοσίευση και όταν περνά η περίοδος που καλύπτουν.
 const HOME_STORY_PRIORITY = [
   'drama-choris-aftokinito',
@@ -311,8 +312,8 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
       feature.remove();
     }
     // Τα θέματα κάτω από το «more people»: μόνο πραγματικά άρθρα, μοιρασμένα σε τρεις στήλες.
-    const pieces = stories.filter(s => worldOf(s) !== 'people');
-    const seen = new Set<World>();
+    const pieces = stories.filter(s => !['people', 'guides'].includes(worldOf(s)));
+    const seen = new Set<StorySection>();
     const piece = (s: Story) => {
       const w = worldOf(s);
       const id = seen.has(w) ? '' : ` id="${w}"`;
@@ -390,13 +391,15 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     // Ο συντακτικός κόσμος είναι ανεξάρτητος από τη διαδρομή του άρθρου.
     const storyWorld = worldOf(story);
     const worldLabel = WORLD_NAMES[storyWorld].replace(/^more /, '<em>more</em> ');
+    const guideMood = storyWorld === 'guides' ? story.moods?.[0] : undefined;
     const series = isPeople && story.kicker && !/^more people$/i.test(story.kicker) ? ` · ${escape(story.kicker)}` : '';
-    $('.coverInner > small').html(worldLabel + series);
+    const guideLabel = guideMood ? ` · ${escape(MOOD_NAMES[guideMood])}` : '';
+    $('.coverInner > small').html(worldLabel + guideLabel + series);
     if (!isPeople) {
       $('.storyPitch').remove();
-      $('.discoverMore').attr('href', `/${storyWorld}/`);
+      $('.discoverMore').attr('href', `/${storyWorld}/${guideMood ? `#${guideMood}` : ''}`);
       $('.discoverMore small').html(worldLabel);
-      $('.discoverMore strong').text('Ανακάλυψε κι άλλες ιστορίες της πόλης ↗');
+      $('.discoverMore strong').text(storyWorld === 'guides' ? 'Δες κι άλλους οδηγούς για τη Δράμα ↗' : 'Ανακάλυψε κι άλλες ιστορίες της πόλης ↗');
     }
     $('.discoverMore > img').remove();
     title = story.seo.title;
@@ -491,23 +494,14 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     items.children('#listTitle').after(view.cards);
     items.children('#listTitle').after(`<p data-weekend-empty${view.cards ? ' hidden' : ''}>Οι επόμενες επιλογές μας ετοιμάζονται. Μέχρι τότε, δες όλη την ατζέντα.</p>`);
     $('#weekend').append(`<script type="application/json" id="weekend-data">${jsSafe(data)}</script>`);
-    const priority = new Map(HOME_STORY_PRIORITY.map((slug, index) => [slug, index]));
-    const homeStories = [...stories].sort(
-      (a, b) => (priority.get(a.slug) ?? priority.size) - (priority.get(b.slug) ?? priority.size)
-    );
-    // «Νέες περιπλανήσεις»: τρία άρθρα με προτεραιότητα στα επίκαιρα και όσα έχουν φωτογραφία.
-    // Το «MORE DRAMA, less drama» είναι στο κεντρικό feature.
-    const others = homeStories.filter(s => worldOf(s) !== 'people' && s.slug !== ABOUT_SLUG);
+    // «Νέες περιπλανήσεις»: τρία πραγματικά άρθρα, πρώτα όσα έχουν ήδη φωτογραφία.
+    // Το «MORE DRAMA, less drama» (το άτυπο About) είναι στο κεντρικό feature, άρα όχι και εδώ.
+    const others = stories.filter(s => worldOf(s) !== 'people' && s.slug !== ABOUT_SLUG);
     const wander = [...others.filter(s => !s.cover.placeholder), ...others.filter(s => s.cover.placeholder)].slice(0, 3);
-    const firstUnprioritized = wander.findIndex(s => !priority.has(s.slug));
-    if (featureStory && aboutStory && (firstUnprioritized >= 0 || wander.length < 3)) {
-      const slot = wander.findIndex(s => s.slug === 'karavakia-agias-varvaras-drama' && !priority.has(s.slug));
-      if (slot >= 0) {
-        wander[slot] = featureStory;
-      } else {
-        wander.splice(firstUnprioritized < 0 ? wander.length : firstUnprioritized, 0, featureStory);
-        wander.splice(3);
-      }
+    // Η συνέντευξη της Βασιλικής μπαίνει στις περιπλανήσεις, στη θέση των καραβακιών (ή πρώτη, αν δεν υπάρχουν).
+    if (featureStory && aboutStory) {
+      const slot = wander.findIndex(s => s.slug.startsWith('karavakia-agias-varvaras'));
+      if (slot >= 0) wander[slot] = featureStory; else wander.splice(0, 0, featureStory).length && wander.splice(3);
     }
     const wanderCaption = (s: Story) => `<figcaption><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])}</small><h3><a href="${storyUrl(s)}">${escape(s.title)}</a></h3><p>${escape(s.cardIntro)}</p></figcaption>`;
     const wanderImage = (s: Story) => `<a href="${storyUrl(s)}" tabindex="-1" aria-hidden="true">${imageHtml(s.cover).replace('<img ', '<img class="wanderphoto" ')}</a>`;
@@ -518,7 +512,11 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     if (wander[2]) $('.cutwater').replaceWith(`<figure class="cutwaterStory"><div class="waterCrop">${wanderImage(wander[2])}</div>${wanderCaption(wander[2])}</figure>`);
     else $('.cutwater').remove();
     if (!wander.length) $('.cutpage').remove();
-    // «more to Explore»: όλα τα πραγματικά άρθρα, ως κανονικοί σύνδεσμοι.
+    // «more to Explore»: όλα τα πραγματικά άρθρα, με τα επίκαιρα πρώτα.
+    const priority = new Map(HOME_STORY_PRIORITY.map((slug, index) => [slug, index]));
+    const homeStories = [...stories].sort(
+      (a, b) => (priority.get(a.slug) ?? priority.size) - (priority.get(b.slug) ?? priority.size)
+    );
     $('#latest-blog .rail').html(homeStories.map(s => `<li><a class="readCard" href="${storyUrl(s)}"><span class="picture">${imageHtml(s.cover)}</span><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])} · ${escape(s.displayDate)}</small><strong>${escape(s.title)}</strong></a></li>`).join(''));
     $('#reader').remove();
     $('footer').first().html('<a href="/contact/">Συνεργασίες</a> · Τα φωτογραφικά κοντινά των διαθέσεων δημιουργήθηκαν με AI. Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Agia_Varvara_Park_and_Saint_Barbara_Church_in_Drama.jpg">Мико / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Περικοπή και σκίαση.');
