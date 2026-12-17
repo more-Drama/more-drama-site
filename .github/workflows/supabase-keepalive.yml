@@ -1,0 +1,44 @@
+# Supabase keep-alive: το δωρεάν πλάνο του Supabase βάζει σε παύση το project «more-drama»
+# (qgjvdxgcgvlkuwgjlack) μετά από 7 μέρες χωρίς δραστηριότητα. Αυτό το workflow τρέχει στο cloud
+# του GitHub κάθε 3 μέρες, ανεξάρτητα από οποιονδήποτε υπολογιστή, και κάνει μία αθώα ανάγνωση:
+# ζητά μία γραμμή από τον πίνακα form_requests με το δημόσιο (publishable/anon) κλειδί.
+# Το RLS δεν επιτρέπει στο anon να διαβάσει τίποτα, οπότε η απάντηση είναι «permission denied»
+# από την ίδια τη βάση: αυτό αρκεί για να μετρήσει ως δραστηριότητα. Δεν γράφει, δεν στέλνει email.
+# Χρειάζεται το GitHub secret SUPABASE_PUBLISHABLE_KEY (Supabase → Project Settings → API Keys).
+# Χειροκίνητα: Actions → Supabase keep-alive → Run workflow.
+name: Supabase keep-alive
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://qgjvdxgcgvlkuwgjlack.supabase.co
+      SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Ανάγνωση από τη βάση
+        run: |
+          set -u
+          if [ -z "${SUPABASE_KEY// /}" ]; then
+            echo "::error::Λείπει το secret SUPABASE_PUBLISHABLE_KEY"; exit 1
+          fi
+          headers=(-H "apikey: ${SUPABASE_KEY}")
+          # Τα παλιά anon κλειδιά (JWT) θέλουν και Authorization header.
+          case "$SUPABASE_KEY" in eyJ*) headers+=(-H "Authorization: Bearer ${SUPABASE_KEY}");; esac
+          for attempt in 1 2 3; do
+            code=$(curl -sS -o body.json -w '%{http_code}' --max-time 30 "${headers[@]}" \
+              "${SUPABASE_URL}/rest/v1/form_requests?select=id&limit=1" || echo 000)
+            echo "Προσπάθεια ${attempt}: HTTP ${code}"
+            # 200 = η βάση απάντησε· 401/403 με κωδικό Postgres 42501 = η βάση απάντησε «permission denied» (αναμενόμενο λόγω RLS).
+            if [ "$code" = 200 ] || grep -q '"42501"' body.json 2>/dev/null; then
+              echo "Η βάση απάντησε. Το project μένει ενεργό."; exit 0
+            fi
+            head -c 300 body.json 2>/dev/null; echo
+            sleep 20
+          done
+          echo "::error::Το Supabase δεν απάντησε όπως περιμέναμε (HTTP ${code}). Μήπως είναι ήδη σε παύση ή άλλαξε το κλειδί;"
+          exit 1
