@@ -57,6 +57,7 @@ const stories = defineCollection({
         z.object({ type: z.literal('list'), ordered: z.boolean().default(false), items: z.array(z.string()).min(1) }),
         z.object({ type: z.literal('link'), text: z.string(), href: z.string() }),
         z.object({ type: z.literal('agenda'), view: z.enum(['now', 'full']) }),
+        z.object({ type: z.literal('eleftheria') }),
         // Κουτί «Αυτό το Σαββατοκύριακο στο Ολύμπια», από το src/data/olympia.json (ενημερώνεται αυτόματα).
         z.object({ type: z.literal('cinema') }),
         // Video από YouTube (μόνο το id). Μπαίνει με youtube-nocookie και lazy loading· caption = πηγή/δημιουργός.
