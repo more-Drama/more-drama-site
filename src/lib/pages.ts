@@ -4,6 +4,7 @@ import imageSizes from '../templates/image-sizes.json';
 import { allEvents, individualEvents, manual, program, eventParts, eventUrl, MONTHS, DOW, PROGRAM_URL, type EventItem } from './events';
 import { sectionMeta, eventMeta } from './metadata';
 import olympiaData from '../data/olympia.json';
+import { eleftheriaHtml, ELEFTHERIA_SCRIPT } from './eleftheria-agenda.mjs';
 import weekendEditions from '../data/weekend-picks.json';
 import { eligibleEvent } from './weekend.mjs';
 import { weekendView } from './weekend-view.mjs';
@@ -143,6 +144,8 @@ function blocksHtml(story: Story) {
         continue;
       } else if (item.type === 'agenda') {
         text.push(agendaHtml(item.view));
+      } else if (item.type === 'eleftheria') {
+        text.push(eleftheriaHtml());
       } else if (item.type === 'cinema') {
         text.push(cinemaHtml());
       } else if (item.type === 'youtube') {
@@ -402,6 +405,7 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     $('.opening,.contactSheet,.closing,.recipe').remove();
     $('.noteJ').before(blocksHtml(story));
     if (story.blocks.some(b => b.items.some(i => i.type === 'agenda'))) $('body').append(AGENDA_SCRIPT);
+    if (story.blocks.some(b => b.items.some(i => i.type === 'eleftheria'))) $('body').append(ELEFTHERIA_SCRIPT);
     if (story.blocks.some(b => b.items.some(i => i.type === 'cinema'))) $('body').append(CINEMA_SCRIPT);
     if (story.credit) $('.leadJ').after(`<p class="creditJ">${escape(story.credit)}</p>`);
     if (story.disclaimer) $('.noteJ').text(story.disclaimer); else $('.noteJ').remove();
