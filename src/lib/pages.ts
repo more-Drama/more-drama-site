@@ -144,6 +144,8 @@ function blocksHtml(story: Story) {
         continue;
       } else if (item.type === 'agenda') {
         text.push(agendaHtml(item.view));
+      } else if (item.type === 'callout') {
+        text.push(`<aside class="storyCallout"><p class="answer">${inline(item.text)}</p></aside>`);
       } else if (item.type === 'eleftheria') {
         text.push(eleftheriaHtml());
       } else if (item.type === 'cinema') {
