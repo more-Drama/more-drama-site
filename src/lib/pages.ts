@@ -1,7 +1,7 @@
 import { load } from 'cheerio';
 import refinements from '../styles/preview-refinements.css?raw';
 import imageSizes from '../templates/image-sizes.json';
-import { allEvents, individualEvents, manual, program, eventParts, eventUrl, MONTHS, DOW, PROGRAM_URL, type EventItem } from './events';
+import { allEvents, individualEvents, manual, program, eventParts, eventDateLabel, eventUrl, MONTHS, DOW, PROGRAM_URL, type EventItem } from './events';
 import { sectionMeta, eventMeta } from './metadata';
 import olympiaData from '../data/olympia.json';
 import { eleftheriaHtml, ELEFTHERIA_SCRIPT } from './eleftheria-agenda.mjs';
@@ -338,8 +338,8 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     pane.find('details.event').remove();
     pane.append(allEvents.map(e => {
       const p = eventParts(e);
-      const meta = [e.time, e.place].filter(Boolean).join(' · ');
-      return `<details class="event" id="event-${escape(e.id)}" data-date="${e.date}"><summary><time datetime="${e.date}"><b>${p.day}</b><i>/${p.month}</i><small>${p.dow}</small></time><span><strong>${escape(e.title)}</strong><small>${escape(meta)}</small></span></summary><p>${escape(e.desc)}</p><p><a class="eventLink" data-event="${escape(e.id)}" href="${eventUrl(e)}">Δες την εκδήλωση ↗</a>${e.article && storyPaths.has(e.article.href) ? ` · <a class="eventStory" href="${escape(e.article.href)}">Διάβασε την ιστορία: ${escape(e.article.title)} ↗</a>` : ''}</p></details>`;
+      const meta = [e.endDate ? `Έως ${eventParts({ ...e, date: e.endDate }).day}/${eventParts({ ...e, date: e.endDate }).month}` : '', e.schedule || e.time, e.place].filter(Boolean).join(' · ');
+      return `<details class="event" id="event-${escape(e.id)}" data-date="${e.date}"${e.endDate ? ` data-end-date="${e.endDate}"` : ''}${e.schedule ? ' data-schedule="true"' : ''}><summary><time datetime="${e.date}"><b>${p.day}</b><i>/${p.month}</i><small>${p.dow}</small></time><span><strong>${escape(e.title)}</strong><small>${escape(meta)}</small></span></summary><p>${escape(e.desc)}</p><p><a class="eventLink" data-event="${escape(e.id)}" href="${eventUrl(e)}">Δες την εκδήλωση ↗</a>${e.article && storyPaths.has(e.article.href) ? ` · <a class="eventStory" href="${escape(e.article.href)}">Διάβασε την ιστορία: ${escape(e.article.title)} ↗</a>` : ''}</p></details>`;
     }).join(''));
     $('script').each((_, el) => {
       const code = $(el).html() || '';
@@ -353,8 +353,8 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     // Serve the full event in the HTML. The shared noindex page only handles
     // old bookmarks in local previews and the calendar's daily summaries.
     const details = (e: EventItem) => ({
-      id: e.id, date: e.date, title: e.title, long: eventParts(e).long,
-      hour: e.time || 'Υπό επιβεβαίωση', place: e.place, price: e.price, desc: e.desc,
+      id: e.id, date: e.date, title: e.title, long: eventDateLabel(e),
+      hour: e.schedule || e.time || 'Υπό επιβεβαίωση', place: e.place, price: e.price, desc: e.desc,
       organizer: e.organizer || '', article: e.article && storyPaths.has(e.article.href) ? e.article : null,
     });
     if (event) {
@@ -368,8 +368,10 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
       if (item.article) {
         $('.eventStory').removeAttr('hidden').find('a').attr('href', item.article.href).text(`Διάβασε την ιστορία: ${item.article.title} ↗︎`);
       }
-      $('.backEvents').attr('href', `/events/?view=month&anchor=${item.date}&day=${item.date}#event-${item.id}`);
-      $('.detailBody').attr({ 'data-id': item.id, 'data-date': item.date });
+      const today = athensToday();
+      const calendarDate = event.endDate && item.date <= today && event.endDate >= today ? today : item.date;
+      $('.backEvents').attr('href', `/events/?view=month&anchor=${calendarDate}&day=${calendarDate}#event-${item.id}`);
+      $('.detailBody').attr({ 'data-id': item.id, 'data-date': calendarDate });
     } else {
       const data = Object.fromEntries(allEvents.map(e => [e.id, details(e)]));
       $('.detailBody').after(`<script id="agenda-details" type="application/json">${jsSafe(data)}</script>`);

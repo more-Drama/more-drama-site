@@ -1,8 +1,9 @@
 import eventsData from '../data/events.json';
 import programData from '../data/oneiroupoli-2026.json';
 import { eligibleEvent } from './weekend.mjs';
+import { eleftheriaEvents } from './eleftheria-agenda.mjs';
 
-export type EventItem = { id: string; date: string; time?: string; title: string; place: string; price: string; organizer?: string; desc: string; source?: string; verify?: string; christmas?: boolean; article?: { title: string; href: string } };
+export type EventItem = { id: string; date: string; endDate?: string; time?: string; schedule?: string; title: string; place: string; price: string; organizer?: string; desc: string; source?: string; verify?: string; christmas?: boolean; article?: { title: string; href: string } };
 export const DOW = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'];
 export const MONTHS = ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου', 'Μαΐου', 'Ιουνίου', 'Ιουλίου', 'Αυγούστου', 'Σεπτεμβρίου', 'Οκτωβρίου', 'Νοεμβρίου', 'Δεκεμβρίου'];
 // Το επίσημο πρόγραμμα της Ονειρούπολης ζει στο src/data/oneiroupoli-2026.json.
@@ -31,7 +32,11 @@ for (const p of program.filter(p => p.title)) {
     desc: p.text, christmas: true, source: 'Επίσημο πρόγραμμα Ονειρούπολης 2026–2027', article: { title: 'Πρόγραμμα Ονειρούπολης 2026–2027', href: PROGRAM_URL },
   });
 }
-export const allEvents = [...manual, ...programEvents].sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+export const allEvents = [...manual, ...programEvents, ...eleftheriaEvents()].sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+export function eventDateLabel(e: EventItem) {
+  const start = eventParts(e).long;
+  return e.endDate && e.endDate !== e.date ? `${start} – ${eventParts({ ...e, date: e.endDate }).long}` : start;
+}
 export function eventParts(e: EventItem) {
   const [y, m, d] = e.date.split('-').map(Number);
   const dow = DOW[new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay()];

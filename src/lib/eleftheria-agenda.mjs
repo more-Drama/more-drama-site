@@ -147,6 +147,39 @@ export function eleftheriaHtml(today = athensDate()) {
     section('Σαββατοκύριακα γευσιγνωσίας', tasting.map(([start,end,text]) => ({start,end,text}))),
     section('Εκθέσεις', exhibits.map(([start,end,text]) => ({start,end,text})), 'Ώρες λειτουργίας: 11:00–13:00 και 17:30–20:30'),
   ].join('');
-  return `<div class="agendaNow eleftheriaAgenda" data-eleftheria><div class="agHead"><h2 class="elTitle">Πρόγραμμα στην Ελευθερία</h2><p class="agRange">Πολιτιστικό Κέντρο Ελευθερία · 11/12/2026–3/1/2027</p></div>${sections}<p class="elEmpty"${sections?' hidden':''}>Το πρόγραμμα της Ελευθερίας ολοκληρώθηκε για φέτος.</p><p class="elSource">Πηγή: αφίσα προγράμματος του Πολιτιστικού Κέντρου · <a href="${SOURCE}" target="_blank" rel="noopener">Ονειρούπολη</a>. Το πρόγραμμα ενδέχεται να τροποποιηθεί.</p></div>`;
+  return `<div class="agendaNow eleftheriaAgenda" data-eleftheria><div class="agHead"><h2 class="elTitle">Πρόγραμμα στην Ελευθερία</h2><p class="agRange">Πολιτιστικό Κέντρο Ελευθερία · 11/12/2026–3/1/2027</p></div>${sections}<p class="elEmpty"${sections?' hidden':''}>Το πρόγραμμα της Ελευθερίας ολοκληρώθηκε για φέτος.</p><p class="elSource">Πηγή: αφίσα προγράμματος του Πολιτιστικού Κέντρου · <a href="${SOURCE}" target="_blank" rel="noopener">Ονειρούπολη</a>. Το πρόγραμμα ενδέχεται να τροποποιηθεί. <a href="/events/">Δες όλες τις εκδηλώσεις στην ατζέντα</a>.</p></div>`;
 }
 export const ELEFTHERIA_SCRIPT = `<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});for(const box of document.querySelectorAll('[data-eleftheria]')){box.querySelectorAll('li[data-end]').forEach(row=>{if(row.dataset.end<t)row.remove()});box.querySelectorAll('.elSection').forEach(section=>{if(!section.querySelector('li'))section.remove()});box.querySelector('.elEmpty').hidden=!!box.querySelector('.elSection')}})()</script>`;
+
+export const ELEFTHERIA_PLACE = 'Πολιτιστικό Κέντρο Ελευθερία';
+const baseEvent = {
+  place: ELEFTHERIA_PLACE,
+  price: 'Δεν αναφέρεται',
+  christmas: true,
+  source: 'Αφίσα προγράμματος Πολιτιστικού Κέντρου Ελευθερία · Ονειρούπολη 2026–2027 · ' + SOURCE,
+  article: { title: 'Πρόγραμμα Ονειρούπολης 2026–2027', href: '/culture/programma-oneiroupolis-drama/' },
+};
+// Μία καταχώριση ανά δράση. Οι εκθέσεις και οι γευσιγνωσίες έχουν
+// ημερομηνία λήξης, όχι αντίγραφα σε κάθε ημέρα του ημερολογίου.
+export function eleftheriaEvents() {
+  const special = events.map(([date, schedule, title]) => {
+    const multiple = schedule.includes('&');
+    const time = multiple ? schedule.match(/\d{2}:\d{2}/)[0] : schedule;
+    return {
+      ...baseEvent, id: `eleftheria-${date}-${time.replace(/\D/g,'')}`, date, title, time,
+      ...(multiple ? { schedule } : {}),
+      desc: `${title}, στο Πολιτιστικό Κέντρο Ελευθερία στο πλαίσιο της Ονειρούπολης.${multiple ? ' Ώρες: ' + schedule + '.' : ''} Το πρόγραμμα ενδέχεται να τροποποιηθεί.`,
+    };
+  });
+  const tastings = tasting.map(([date,endDate,participants]) => ({
+    ...baseEvent, id: `eleftheria-gefsignosia-${date}`, date, endDate,
+    title: `Γευσιγνωσία στην Ελευθερία: ${participants}`,
+    desc: `Σαββατοκύριακο γευσιγνωσίας με ${participants} στο Πολιτιστικό Κέντρο Ελευθερία. Οι ώρες δεν αναφέρονται στην αφίσα. Το πρόγραμμα ενδέχεται να τροποποιηθεί.`,
+  }));
+  const exhibitions = exhibits.map(([date,endDate,title]) => ({
+    ...baseEvent, id: `eleftheria-ekthesi-${date}`, date, endDate, title,
+    schedule: '11:00–13:00 & 17:30–20:30',
+    desc: `${title} στο Πολιτιστικό Κέντρο Ελευθερία. Ώρες επισκέψεων: 11:00–13:00 και 17:30–20:30. Το πρόγραμμα ενδέχεται να τροποποιηθεί.`,
+  }));
+  return [...special,...tastings,...exhibitions];
+}

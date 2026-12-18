@@ -68,7 +68,8 @@ test('each standalone event has crawlable HTML, matching local time and venue, a
     assert.equal(schema.location.name, $('[data-field=place]').text());
     assert.equal(schema.location.address.addressCountry, 'GR');
     assert.equal(schema.startDate.slice(0, 10), date);
-    const times = $('[data-field=hour]').text().match(/\b\d{1,2}:\d{2}\b/g) || [];
+    if (row.attr('data-end-date')) assert.equal(schema.endDate.slice(0, 10), row.attr('data-end-date'));
+    const times = row.attr('data-schedule') ? [] : ($('[data-field=hour]').text().match(/\b\d{1,2}:\d{2}\b/g) || []);
     for (const [i, time] of times.entries()) {
       const iso = i === 0 ? schema.startDate : schema.endDate;
       assert.equal(new Date(iso).toLocaleTimeString('sv-SE', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/Athens' }), time.padStart(5, '0'));
