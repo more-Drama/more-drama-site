@@ -53,7 +53,7 @@ const stories = defineCollection({
       polaroids: z.boolean().optional(),
       items: z.array(z.discriminatedUnion('type', [
         z.object({ type: z.literal('image'), image }),
-        z.object({ type: z.enum(['heading', 'paragraph', 'quote']), text: z.string() }),
+        z.object({ type: z.enum(['heading', 'paragraph', 'quote', 'callout']), text: z.string() }),
         z.object({ type: z.literal('list'), ordered: z.boolean().default(false), items: z.array(z.string()).min(1) }),
         z.object({ type: z.literal('link'), text: z.string(), href: z.string() }),
         z.object({ type: z.literal('agenda'), view: z.enum(['now', 'full']) }),
