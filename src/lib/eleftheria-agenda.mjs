@@ -147,14 +147,15 @@ export function eleftheriaHtml(today = athensDate()) {
     section('Σαββατοκύριακα γευσιγνωσίας', tasting.map(([start,end,text]) => ({start,end,text}))),
     section('Εκθέσεις', exhibits.map(([start,end,text]) => ({start,end,text})), 'Ώρες λειτουργίας: 11:00–13:00 και 17:30–20:30'),
   ].join('');
-  return `<div class="agendaNow eleftheriaAgenda" data-eleftheria><div class="agHead"><h2 class="elTitle">Πρόγραμμα στην Ελευθερία</h2><p class="agRange">Πολιτιστικό Κέντρο Ελευθερία · 11/12/2026–3/1/2027</p></div>${sections}<p class="elEmpty"${sections?' hidden':''}>Το πρόγραμμα της Ελευθερίας ολοκληρώθηκε για φέτος.</p><p class="elSource">Πηγή: αφίσα προγράμματος του Πολιτιστικού Κέντρου · <a href="${SOURCE}" target="_blank" rel="noopener">Ονειρούπολη</a>. Το πρόγραμμα ενδέχεται να τροποποιηθεί. <a href="/events/">Δες όλες τις εκδηλώσεις στην ατζέντα</a>.</p></div>`;
+  return `<div class="agendaNow eleftheriaAgenda" data-eleftheria><div class="agHead"><h2 class="elTitle">Πρόγραμμα στην Ελευθερία</h2><p class="agRange">Πολιτιστικό Κέντρο Ελευθερία · 11/12/2026–3/1/2027</p><p class="elNote"><strong>Δωρεάν συμμετοχή σε όλες τις δράσεις</strong></p></div>${sections}<p class="elEmpty"${sections?' hidden':''}>Το πρόγραμμα της Ελευθερίας ολοκληρώθηκε για φέτος.</p><p class="elSource">Πηγή: αφίσα προγράμματος του Πολιτιστικού Κέντρου · <a href="${SOURCE}" target="_blank" rel="noopener">Ονειρούπολη</a>. Το πρόγραμμα ενδέχεται να τροποποιηθεί. <a href="/events/">Δες όλες τις εκδηλώσεις στην ατζέντα</a>.</p></div>`;
 }
 export const ELEFTHERIA_SCRIPT = `<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});for(const box of document.querySelectorAll('[data-eleftheria]')){box.querySelectorAll('li[data-end]').forEach(row=>{if(row.dataset.end<t)row.remove()});box.querySelectorAll('.elSection').forEach(section=>{if(!section.querySelector('li'))section.remove()});box.querySelector('.elEmpty').hidden=!!box.querySelector('.elSection')}})()</script>`;
 
 export const ELEFTHERIA_PLACE = 'Πολιτιστικό Κέντρο Ελευθερία';
 const baseEvent = {
   place: ELEFTHERIA_PLACE,
-  price: 'Δεν αναφέρεται',
+  // Η δωρεάν συμμετοχή σε όλες τις δράσεις επιβεβαιώθηκε από τη σύνταξη (18/12/2026).
+  price: 'Δωρεάν',
   christmas: true,
   source: 'Αφίσα προγράμματος Πολιτιστικού Κέντρου Ελευθερία · Ονειρούπολη 2026–2027 · ' + SOURCE,
   article: { title: 'Πρόγραμμα Ονειρούπολης 2026–2027', href: '/culture/programma-oneiroupolis-drama/' },
