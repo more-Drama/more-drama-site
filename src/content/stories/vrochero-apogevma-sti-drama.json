@@ -201,7 +201,6 @@
     {
       "layout": "opening",
       "side": "left",
-      "polaroids": true,
       "items": [
         {
           "type": "heading",
@@ -210,23 +209,12 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/ntinos-zacharoplasteio-drama-prosopsi.webp",
-            "alt": "Το ζαχαροπλαστείο Ντίνος στην Ελ. Βενιζέλου στη Δράμα, βράδυ με βροχή",
-            "caption": "Ελ. Βενιζέλου 93",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
-          }
-        },
-        {
-          "type": "image",
-          "image": {
-            "src": "/media/ntinos-zacharoplasteio-drama-vitrina.webp",
-            "alt": "Η βιτρίνα με τα γλυκά στο ζαχαροπλαστείο Ντίνος στη Δράμα",
-            "caption": "Η βιτρίνα",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
+            "src": "/media/ntinos-zacharoplasteio-drama-vitrina-vrochi.webp",
+            "alt": "Εικονογράφηση: το ζαχαροπλαστείο Ντίνος στην Ελ. Βενιζέλου στη Δράμα, βράδυ με βροχή, με χριστουγεννιάτικα φώτα στη βιτρίνα και λευκές γραμμές σκίτσου",
+            "caption": "Ο Ντίνος, βράδυ με βροχή",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
           }
         },
         {
@@ -236,34 +224,6 @@
         {
           "type": "paragraph",
           "text": "Διάλεξε την πάστα της αρεσκείας σου και απόλαυσέ τη στον δρόμο για το σπίτι. Κι επειδή θα χρειαστείς και τα δύο σου χέρια, χωθείτε κάτω από μία ομπρέλα. Το βράδυ κλείνει πιο όμορφα. Και πιο ζεστά."
-        }
-      ]
-    },
-    {
-      "layout": "opening",
-      "polaroids": true,
-      "items": [
-        {
-          "type": "image",
-          "image": {
-            "src": "/media/ntinos-drama-sokolatina.webp",
-            "alt": "Σοκολατίνα από το ζαχαροπλαστείο Ντίνος στη Δράμα",
-            "caption": "Η σοκολατίνα",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
-          }
-        },
-        {
-          "type": "image",
-          "image": {
-            "src": "/media/ntinos-drama-glyka-pastes.webp",
-            "alt": "Πάστες και γλυκά από το ζαχαροπλαστείο Ντίνος στη Δράμα",
-            "caption": "Η πάστα της επιλογής σου",
-            "width": 1200,
-            "height": 1200,
-            "placeholder": true
-          }
         },
         {
           "type": "paragraph",
@@ -281,7 +241,8 @@
           "type": "paragraph",
           "text": "**Ωράριο:** Σύμφωνα με το Google, ανοιχτό ως τις 22:30. Για σίγουρα, τηλεφώνησε στο 2521 034184."
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
