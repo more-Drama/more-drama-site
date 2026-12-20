@@ -375,6 +375,23 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
       if (event.christmas && storyPaths.has(hub) && item.article?.href !== hub) {
         $('.eventStory').last().after(`<p class="eventStory eventGuide"><a href="${hub}">Όλος ο οδηγός: Χριστούγεννα στη Δράμα, με ωράριο, παγοδρόμιο και Πρωτοχρονιά ↗︎</a></p>`);
       }
+      // Από το Google έρχονται και σε εκδηλώσεις που πέρασαν: σημάδι «Έγινε» και οι επόμενες εκδηλώσεις, για να μη φύγει ο αναγνώστης.
+      // Οι σελίδες χτίζονται στο deploy, οπότε το τι έχει περάσει το ξαναελέγχει και ο browser.
+      const eventEnd = event.endDate || event.date;
+      const doneLabel = (() => { const { day, month } = eventParts({ ...event, date: eventEnd }); return `${day}/${Number(month)}`; })();
+      $('.ename').after(`<p class="eventDone" data-end="${eventEnd}"${eventEnd < athensToday() ? '' : ' hidden'}>Η εκδήλωση έγινε στις ${doneLabel}. <a href="#next-events">Δες τι παίζει τις επόμενες μέρες ↓</a></p>`);
+      const nextEvents = individualEvents.filter(e => e.id !== event.id && (e.endDate || e.date) >= athensToday()).slice(0, 12);
+      const nextItems = nextEvents.map(e => {
+        const { day, month, dow } = eventParts(e);
+        const meta = [e.schedule || e.time, e.place].filter(Boolean).join(' · ');
+        // Ό,τι κρατά πολλές μέρες και έχει ήδη ξεκινήσει δείχνει «έως» και την τελευταία μέρα.
+        const ongoing = e.endDate && e.date < athensToday() ? eventParts({ ...e, date: e.endDate }) : null;
+        const when = ongoing ? `<b>έως ${ongoing.day}/${ongoing.month}</b>` : `<b>${day}/${month}</b> ${dow.slice(0, 3)}`;
+        return `<li data-end="${e.endDate || e.date}"><time datetime="${e.date}">${when}</time><span><a href="${eventUrl(e)}">${escape(e.title)}</a><small>${escape(meta)}</small></span></li>`;
+      }).join('');
+      $('.detailBody').append(`<section class="nextEvents" id="next-events"><h2>Τι παίζει τις επόμενες μέρες</h2><ol>${nextItems}</ol><p><a href="/events/">Όλες οι εκδηλώσεις στη Δράμα ↗︎</a></p></section>`);
+      $('head').append(`<style>.eventDone{margin:10px 0 18px;padding:12px 14px;background:color-mix(in srgb,#7a9ea6 18%,#f5f0e8);border-left:3px solid #3f6068;font-size:.95rem}.eventDone a{font-weight:600}.nextEvents{margin-top:44px;padding-top:22px;border-top:1px solid #2b2b2b33}.nextEvents h2{font-size:1.35rem;margin:0 0 14px}.nextEvents ol{list-style:none;margin:0 0 16px;padding:0}.nextEvents li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid #2b2b2b1a}.nextEvents li:nth-child(n+4){display:none}.nextEvents time{flex:0 0 74px;font-size:.9rem}.nextEvents span{display:flex;flex-direction:column}.nextEvents small{opacity:.75}</style>`);
+      $('body').append(`<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});const d=document.querySelector('.eventDone');if(d)d.hidden=d.dataset.end>=t;const s=document.querySelector('.nextEvents');if(!s)return;let n=0;for(const li of s.querySelectorAll('li')){const show=li.dataset.end>=t&&n<3;if(show)n++;li.style.display=show?'flex':'none'}if(!n)s.querySelector('ol').remove()})()</script>`);
       const today = athensToday();
       const calendarDate = event.endDate && item.date <= today && event.endDate >= today ? today : item.date;
       $('.backEvents').attr('href', `/events/?view=month&anchor=${calendarDate}&day=${calendarDate}#event-${item.id}`);

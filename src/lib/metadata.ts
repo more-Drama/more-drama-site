@@ -85,7 +85,10 @@ export function structuredData(url: string, story?: Story, event?: EventItem) {
         ? { '@type': 'Organization', name: event.organizer } : undefined,
     };
   }
-  if (!story) return;
+  if (!story) {
+    // Η αρχική λέει στο Google το όνομα του site, για να εμφανίζεται «more Drama» αντί για more-drama.gr.
+    return url === SITE_ORIGIN + '/' ? { ...base, '@type': 'WebSite', name: 'more Drama', alternateName: ['moredrama', 'more-drama.gr'] } : undefined;
+  }
   const publisher = { '@type': 'Organization', name: 'more Drama', url: SITE_ORIGIN + '/' };
   if (story.rootUrl && story.slug === 'more-drama-less-drama') {
     return { ...base, '@type': 'AboutPage', name: story.title, description: story.seo.description, about: publisher };
