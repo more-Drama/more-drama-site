@@ -94,6 +94,8 @@ export function structuredData(url: string, story?: Story, event?: EventItem) {
     ...base, '@type': 'Article', headline: story.title, description: story.seo.description,
     mainEntityOfPage: url, publisher,
     image: story.cover.placeholder ? undefined : SITE_ORIGIN + story.cover.src,
+    datePublished: story.published ? story.published + 'T09:00:00+02:00' : undefined,
+    dateModified: (story.updated || story.published) ? (story.updated || story.published) + 'T09:00:00+02:00' : undefined,
     author: story.author ? {
       '@type': story.author === 'Σύνταξη more Drama' ? 'Organization' : 'Person',
       name: story.author,

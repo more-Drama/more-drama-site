@@ -15,6 +15,9 @@ const indexable = template !== 'event' || Boolean(event);
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname.endsWith('/') ? pathname : pathname + '/', SITE_ORIGIN);
 const schema = structuredData(canonical.href, story?.data, event);
+// Κάρτα για shares (Messenger, Viber, Facebook, Instagram DM): εξώφυλλο της ιστορίας ή η φωτογραφία της αρχικής.
+const shareImage = new URL(story && !story.data.cover.placeholder ? story.data.cover.src : '/media/piges-agias-varvaras-drama-antanakliseis.webp', SITE_ORIGIN).href;
+const shareAlt = story && !story.data.cover.placeholder ? story.data.cover.alt : 'Αντανακλάσεις στις πηγές της Αγίας Βαρβάρας στη Δράμα';
 ---
 <!doctype html>
 <html lang="el">
@@ -26,6 +29,15 @@ const schema = structuredData(canonical.href, story?.data, event);
     {indexable && <link rel="canonical" href={canonical.href} />}
     <meta name="description" content={page.description} />
     <title>{page.title}</title>
+    <meta property="og:site_name" content="more Drama" />
+    <meta property="og:locale" content="el_GR" />
+    <meta property="og:type" content={story ? 'article' : 'website'} />
+    <meta property="og:title" content={page.title} />
+    <meta property="og:description" content={page.description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
     <style is:inline set:html={page.styles}></style>
   </head>
