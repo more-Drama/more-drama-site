@@ -71,6 +71,9 @@ const stories = defineCollection({
       ])),
     })),
     seo: z.object({ title: z.string(), description: z.string(), keyword: z.string() }),
+    // Ημερομηνίες για την Google (ISO, π.χ. 2026-12-20). updated = τελευταία ουσιαστική ενημέρωση.
+    published: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     disclaimer: z.string(),
   }),
 });

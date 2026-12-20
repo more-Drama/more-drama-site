@@ -370,6 +370,11 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
       if (item.article) {
         $('.eventStory').removeAttr('hidden').find('a').attr('href', item.article.href).text(`Διάβασε την ιστορία: ${item.article.title} ↗︎`);
       }
+      // Οι χριστουγεννιάτικες εκδηλώσεις φέρνουν τα περισσότερα κλικ από την Google: στέλνουν τον αναγνώστη και στον οδηγό των γιορτών.
+      const hub = '/culture/xristougenna-drama-oneiroupoli/';
+      if (event.christmas && storyPaths.has(hub) && item.article?.href !== hub) {
+        $('.eventStory').last().after(`<p class="eventStory eventGuide"><a href="${hub}">Όλος ο οδηγός: Χριστούγεννα στη Δράμα, με ωράριο, παγοδρόμιο και Πρωτοχρονιά ↗︎</a></p>`);
+      }
       const today = athensToday();
       const calendarDate = event.endDate && item.date <= today && event.endDate >= today ? today : item.date;
       $('.backEvents').attr('href', `/events/?view=month&anchor=${calendarDate}&day=${calendarDate}#event-${item.id}`);
