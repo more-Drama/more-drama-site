@@ -23,9 +23,9 @@ const stories = defineCollection({
     status: z.enum(['draft', 'published']),
     category: z.enum(['people', 'culture']),
     kicker: z.string().optional(),
-    // Ο κόσμος όπου εμφανίζεται το άρθρο (κάρτες στην αρχική, στους 5 κόσμους και στη σελίδα του κόσμου).
+    // Η συντακτική ενότητα του άρθρου. Με guides εμφανίζεται στους Οδηγούς και στην αρχική.
     // Δεν αλλάζει το URL. Χωρίς τιμή: people → people, culture → culture.
-    world: z.enum(['people', 'finds', 'lifestyle', 'culture', 'connection']).optional(),
+    world: z.enum(['people', 'finds', 'lifestyle', 'culture', 'connection', 'guides']).optional(),
     // Διαθέσεις των Οδηγών όπου εμφανίζεται το άρθρο.
     moods: z.array(z.enum(['kids', 'food', 'nightlife', 'coffee', 'rain', 'christmas', 'trips', 'free'])).optional(),
     order: z.number().optional(),

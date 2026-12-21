@@ -197,8 +197,9 @@ function blocksHtml(story: Story) {
 // Πραγματικά άρθρα (όχι demo), με τη σειρά του `order`. Από εδώ γεμίζουν η αρχική, οι 5 κόσμοι,
 // οι σελίδες των κόσμων και οι Οδηγοί. Τα παλιά εικονικά άρθρα της μακέτας δεν εμφανίζονται πουθενά.
 type World = 'people' | 'finds' | 'lifestyle' | 'culture' | 'connection';
-const WORLD_NAMES: Record<World, string> = { people: 'more People', finds: 'more Finds', lifestyle: 'more Lifestyle', culture: 'more Culture', connection: 'more Connection' };
-const worldOf = (s: Story): World => s.world ?? (s.category === 'people' ? 'people' : 'culture');
+type StorySection = World | 'guides';
+const WORLD_NAMES: Record<StorySection, string> = { people: 'more People', finds: 'more Finds', lifestyle: 'more Lifestyle', culture: 'more Culture', connection: 'more Connection', guides: 'Οδηγοί' };
+const worldOf = (s: Story): StorySection => s.world ?? (s.category === 'people' ? 'people' : 'culture');
 async function sortedStories() {
   return (await publishedStories()).map(entry => entry.data)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title, 'el'));
@@ -307,8 +308,8 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
       feature.remove();
     }
     // Τα θέματα κάτω από το «more people»: μόνο πραγματικά άρθρα, μοιρασμένα σε τρεις στήλες.
-    const pieces = stories.filter(s => worldOf(s) !== 'people');
-    const seen = new Set<World>();
+    const pieces = stories.filter(s => !['people', 'guides'].includes(worldOf(s)));
+    const seen = new Set<StorySection>();
     const piece = (s: Story) => {
       const w = worldOf(s);
       const id = seen.has(w) ? '' : ` id="${w}"`;
@@ -409,13 +410,17 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     $('.journal').addClass(isPeople ? 'peopleStory' : 'cultureStory').attr('data-journal', story.category);
     // Σειρά του more People (π.χ. NO DRAMA) δίπλα στον κόσμο.
     const series = isPeople && story.kicker && !/^more people$/i.test(story.kicker) ? ` · ${escape(story.kicker)}` : '';
-    $('.coverInner > small').html((isPeople ? '<em>more</em> People' : '<em>more</em> Culture') + series);
+    const isGuide = worldOf(story) === 'guides';
+    const guideTopic = story.kicker?.replace(/^Οδηγός\s*·\s*/, '');
+    const guideLabel = guideTopic ? `Οδηγοί · ${escape(guideTopic)}` : 'Οδηγοί';
+    $('.coverInner > small').html((isGuide ? guideLabel : isPeople ? '<em>more</em> People' : '<em>more</em> Culture') + series);
     if (!isPeople) {
       $('.storyPitch').remove();
-      $('.discoverMore').attr('href', '/culture/');
-      $('.discoverMore small').html('<em>more</em> Culture');
-      $('.discoverMore strong').text('Ανακάλυψε κι άλλες ιστορίες της πόλης ↗');
+      $('.discoverMore').attr('href', isGuide ? '/guides/' : '/culture/');
+      $('.discoverMore small').html(isGuide ? 'Οδηγοί' : '<em>more</em> Culture');
+      $('.discoverMore strong').text(isGuide ? 'Δες κι άλλους οδηγούς για τη Δράμα ↗' : 'Ανακάλυψε κι άλλες ιστορίες της πόλης ↗');
     }
+    if (isGuide) $('.folioJ a').attr('href', '/guides/').text('← Οι Οδηγοί');
     $('.discoverMore > img').remove();
     title = story.seo.title;
     description = story.seo.description;
@@ -512,7 +517,7 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     $('#weekend').append(`<script type="application/json" id="weekend-data">${jsSafe(data)}</script>`);
     // «Νέες περιπλανήσεις»: τρία πραγματικά άρθρα, πρώτα όσα έχουν ήδη φωτογραφία.
     // Το «MORE DRAMA, less drama» (το άτυπο About) είναι στο κεντρικό feature, άρα όχι και εδώ.
-    const others = stories.filter(s => worldOf(s) !== 'people' && s.slug !== ABOUT_SLUG);
+    const others = stories.filter(s => !['people', 'guides'].includes(worldOf(s)) && s.slug !== ABOUT_SLUG);
     const wander = [...others.filter(s => !s.cover.placeholder), ...others.filter(s => s.cover.placeholder)].slice(0, 3);
     // Η συνέντευξη της Βασιλικής μπαίνει στις περιπλανήσεις, στη θέση των καραβακιών (ή πρώτη, αν δεν υπάρχουν).
     if (featureStory && aboutStory) {
@@ -528,8 +533,22 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     if (wander[2]) $('.cutwater').replaceWith(`<figure class="cutwaterStory"><div class="waterCrop">${wanderImage(wander[2])}</div>${wanderCaption(wander[2])}</figure>`);
     else $('.cutwater').remove();
     if (!wander.length) $('.cutpage').remove();
-    // «more to Explore»: όλα τα πραγματικά άρθρα, ως κανονικοί σύνδεσμοι.
-    $('#latest-blog .rail').html(stories.map(s => `<li><a class="readCard" href="${storyUrl(s)}"><span class="picture">${imageHtml(s.cover)}</span><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])} · ${escape(s.displayDate)}</small><strong>${escape(s.title)}</strong></a></li>`).join(''));
+    // «more to Explore»: βάλε ψηλά τα καινούρια και τα επίκαιρα άρθρα.
+    // Κάθε δημοσίευση ή εποχική επικαιροποίηση ανανεώνει αυτή τη σειρά.
+    const homePriority = [
+      'piges-agias-varvaras-drama',
+      ...(today <= '2027-01-03' ? [
+        'drama-choris-aftokinito',
+        'xristougenna-drama-oneiroupoli',
+        'programma-oneiroupolis-drama',
+        'oneiroupoli-drama-dorean-draseis',
+      ] : []),
+      ...(today <= '2026-12-25' ? ['dora-apo-ti-drama'] : []),
+      'marmarino-spiti-drama',
+    ];
+    const homeRank = new Map(homePriority.map((slug, index) => [slug, index]));
+    const homeStories = [...stories].sort((a, b) => (homeRank.get(a.slug) ?? homeRank.size) - (homeRank.get(b.slug) ?? homeRank.size));
+    $('#latest-blog .rail').html(homeStories.map(s => `<li><a class="readCard" href="${storyUrl(s)}"><span class="picture">${imageHtml(s.cover)}</span><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])} · ${escape(s.displayDate)}</small><strong>${escape(s.title)}</strong></a></li>`).join(''));
     $('#reader').remove();
     $('footer').first().html('<a href="/contact/">Συνεργασίες</a> · Τα φωτογραφικά κοντινά των διαθέσεων δημιουργήθηκαν με AI. Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Agia_Varvara_Park_and_Saint_Barbara_Church_in_Drama.jpg">Мико / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Περικοπή και σκίαση.');
     $('body').append('<script src="/wanderings-type.js"></script><script src="/home-type.js"></script>');
