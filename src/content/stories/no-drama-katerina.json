@@ -73,15 +73,16 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/no-drama-katerina-kokteil-drama-skitso-polaroid.webp",
-            "alt": "Δύο πολύχρωμα frozen κοκτέιλ με λάιμ σε τραπεζάκι έξω, με λευκές γραμμές σκίτσου, σε κάδρο polaroid",
+            "src": "/media/no-drama-katerina-kokteil-drama-skitso.webp",
+            "alt": "Δύο πολύχρωμα frozen κοκτέιλ με λάιμ σε τραπεζάκι έξω, με λευκές γραμμές σκίτσου",
             "width": 1254,
             "height": 1254,
-            "caption": "Φωτογραφία: more Drama",
+            "caption": "Κάτι δροσερό, με λάιμ",
             "natural": true
           }
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -132,15 +133,16 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/no-drama-katerina-parea-krasi-drama-skitso-polaroid.webp",
-            "alt": "Η Κατερίνα με τέσσερις φίλες της γύρω από τραπέζι με ποτήρια κρασί, ένα βράδυ έξω, με λευκές γραμμές σκίτσου, σε κάδρο polaroid",
+            "src": "/media/no-drama-katerina-parea-krasi-drama-skitso.webp",
+            "alt": "Η Κατερίνα με τέσσερις φίλες της γύρω από τραπέζι με ποτήρια κρασί, ένα βράδυ έξω, με λευκές γραμμές σκίτσου",
             "width": 1254,
             "height": 1254,
-            "caption": "Φωτογραφία: more Drama",
+            "caption": "Η νέα παρέα",
             "natural": true
           }
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -218,15 +220,16 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/no-drama-katerina-portraito-iliovasilema-skitso-polaroid.webp",
-            "alt": "Η Κατερίνα χαμογελαστή στο ηλιοβασίλεμα, με γρασίδι και λίμνη πίσω της, με λευκές γραμμές σκίτσου, σε κάδρο polaroid",
+            "src": "/media/no-drama-katerina-portraito-iliovasilema-skitso.webp",
+            "alt": "Η Κατερίνα χαμογελαστή στο ηλιοβασίλεμα, με γρασίδι και λίμνη πίσω της, με λευκές γραμμές σκίτσου",
             "width": 1254,
             "height": 1254,
-            "caption": "Φωτογραφία: more Drama",
+            "caption": "Χωρίς δράμα",
             "natural": true
           }
         }
-      ]
+      ],
+      "polaroids": true
     },
     {
       "layout": "opening",
@@ -273,15 +276,16 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/agia-varvara-drama-limni-ydrama-skitso-polaroid.webp",
-            "alt": "Η λίμνη της Αγίας Βαρβάρας στη Δράμα με τα πλατάνια και το λευκό κτίριο του Ύδραμα, με λευκές γραμμές σκίτσου, σε κάδρο polaroid",
+            "src": "/media/agia-varvara-drama-limni-ydrama-skitso.webp",
+            "alt": "Η λίμνη της Αγίας Βαρβάρας στη Δράμα με τα πλατάνια και το λευκό κτίριο του Ύδραμα, με λευκές γραμμές σκίτσου",
             "width": 1254,
             "height": 1254,
-            "caption": "Φωτογραφία: more Drama",
+            "caption": "Τα νερά της Αγίας Βαρβάρας",
             "natural": true
           }
         }
-      ]
+      ],
+      "polaroids": true
     }
   ],
   "seo": {
