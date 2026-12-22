@@ -726,3 +726,7 @@ img.naturalPhoto{aspect-ratio:var(--ar,auto)!important;height:auto!important;obj
 }
 .journal .timeline:after{content:'';position:absolute;left:50%;bottom:-34px;width:30px;height:46px;transform:translateX(-50%);background:url(/media/eleftheria-timeline/velos.webp) center bottom/contain no-repeat}
 @media(max-width:760px){.journal .timeline:after{left:10px;width:24px;height:38px}}
+.journal .tlRed{background:#b9452f}
+.journal .tlRed .tlMark{filter:brightness(0) invert(.96)}
+.journal .tlRed a,.journal .tlRed a:visited{color:#fff!important;text-decoration-color:rgba(255,255,255,.75)!important}
+.journal .tlRed strong{color:#fff}

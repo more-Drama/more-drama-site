@@ -48,6 +48,8 @@ const stories = defineCollection({
       yearImage: z.string().optional(),
       label: z.string().optional(),
       dark: z.boolean().optional(),
+      // red: στάση σε κόκκινη λωρίδα (το κόκκινο του carousel).
+      red: z.boolean().optional(),
       // Στο desktop: 'left' βάζει τη φωτογραφία αριστερά (στο κινητό μένει κείμενο και από κάτω φωτογραφία).
       side: z.enum(['left', 'right']).optional(),
       // true = το κείμενο πιάνει όλο το πλάτος του άρθρου.

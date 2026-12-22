@@ -152,7 +152,7 @@ function timelineStopHtml(block: Story['blocks'][number], index: number) {
     ? `<img class="tlYearArt" src="${escape(block.yearImage)}" alt="" width="500" height="240" loading="lazy"><span class="tlSr">${year}</span>`
     : year;
   const side = `<div class="tlSide">${year ? `<p class="tlYear">${yearArt}</p>` : ''}${block.label ? `<p class="tlLabel">${escape(block.label)}</p>` : ''}${pictures.join('')}</div>`;
-  const classes = ['tlStop', index % 2 ? 'tlB' : 'tlA', block.dark ? 'tlDark' : ''].filter(Boolean).join(' ');
+  const classes = ['tlStop', index % 2 ? 'tlB' : 'tlA', block.dark ? 'tlDark' : '', block.red ? 'tlDark tlRed' : ''].filter(Boolean).join(' ');
   return `<section class="${classes}"><span class="tlMark" aria-hidden="true"></span>${side}<div class="tlText">${text.join('')}</div></section>`;
 }
 
