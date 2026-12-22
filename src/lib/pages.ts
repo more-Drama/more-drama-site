@@ -147,7 +147,7 @@ function blocksHtml(story: Story) {
       } else if (item.type === 'callout') {
         text.push(`<aside class="storyCallout"><p class="answer">${inline(item.text)}</p></aside>`);
       } else if (item.type === 'eleftheria') {
-        text.push(eleftheriaHtml());
+        text.push(eleftheriaHtml(undefined, item.days));
       } else if (item.type === 'cinema') {
         text.push(cinemaHtml());
       } else if (item.type === 'youtube') {

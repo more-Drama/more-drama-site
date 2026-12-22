@@ -682,3 +682,4 @@ img.naturalPhoto{aspect-ratio:var(--ar,auto)!important;height:auto!important;obj
 .eleftheriaAgenda .elSource a{color:#f7f1e4}
 .eleftheriaAgenda .elEmpty[hidden]{display:none}
 @media(max-width:640px){.eleftheriaAgenda .elSection li{grid-template-columns:78px minmax(0,1fr);gap:10px;font-size:14px}}
+.journal .eleftheriaAgenda .elSource a{color:#f3d9a4}

@@ -23,3 +23,14 @@ test('multi-day entries include interior days and expire after the last date', (
   assert.match(eleftheriaHtml('2026-12-18'),/Έκθεση φωτογραφίας/);
   assert.match(eleftheriaHtml('2026-12-18'),/Δωρεάν συμμετοχή σε όλες τις δράσεις/);
 });
+test('the "next days" box shows only what falls in the window', () => {
+  const soon = eleftheriaHtml('2026-12-21', 3);
+  assert.match(soon, /Τις επόμενες 3 μέρες στην Ελευθερία/);
+  assert.match(soon, /Ωδή στην ποίηση/);
+  assert.match(soon, /Η τυχερή μου μέρα/);
+  assert.match(soon, /Η ιστορία ενός κτιρίου/);
+  assert.doesNotMatch(soon, /Εργαστήριο κολάζ/);
+  assert.match(soon, /Χειροποίητου|χειροποίητου/);
+  assert.doesNotMatch(soon, /id="programma-eleftherias"/);
+  assert.match(eleftheriaHtml('2027-01-04', 3), /Δεν υπάρχει δράση/);
+});
