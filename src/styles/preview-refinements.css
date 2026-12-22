@@ -683,3 +683,50 @@ img.naturalPhoto{aspect-ratio:var(--ar,auto)!important;height:auto!important;obj
 .eleftheriaAgenda .elEmpty[hidden]{display:none}
 @media(max-width:640px){.eleftheriaAgenda .elSection li{grid-template-columns:78px minmax(0,1fr);gap:10px;font-size:14px}}
 .journal .eleftheriaAgenda .elSource a{color:#f3d9a4}
+/* Γραμμή χρόνου μέσα σε άρθρο (layout "timeline"): μία γραμμή στο χέρι που κατεβαίνει, στάσεις εναλλάξ δεξιά/αριστερά. */
+.journal .timeline{--tl-line:url(/media/eleftheria-timeline/grammi.webp);position:relative;margin:clamp(40px,7vw,96px) 0}
+.journal .timeline:before{content:'';position:absolute;top:0;bottom:0;left:50%;width:21px;transform:translateX(-50%);background:var(--tl-line) repeat-y center top/21px auto;pointer-events:none}
+.journal .tlStop{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(56px,9vw,120px);align-items:start;padding:clamp(36px,5vw,64px) 0}
+.journal .tlMark{position:absolute;left:50%;top:calc(clamp(36px,5vw,64px) + 34px);width:30px;height:30px;transform:translate(-50%,-50%) rotate(-4deg);background:url(/media/eleftheria-timeline/x.webp) center/contain no-repeat;z-index:1}
+.journal .tlA .tlSide{grid-column:1;text-align:right}
+.journal .tlA .tlText{grid-column:2}
+.journal .tlB .tlSide{grid-column:2;grid-row:1}
+.journal .tlB .tlText{grid-column:1;grid-row:1}
+.journal .tlYear{margin:0;line-height:0}
+.journal .tlYearArt{height:clamp(84px,9vw,124px);width:auto;display:inline-block}
+.journal .tlSr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.journal .tlLabel{font:700 clamp(28px,3vw,40px)/1.05 var(--md-font-handwritten)!important;color:#2b2b2b;margin:6px 0 26px}
+.journal .tlText h2{font:normal clamp(23px,2.6vw,34px)/1.14 Georgia,serif;margin:0 0 .55em}
+.journal .tlText h2:not(:first-child){margin-top:1.3em}
+.journal .tlText .answer{max-width:46ch}
+.journal .tlSide figure{display:inline-block;width:min(100%,400px);background:#fff;padding:12px 12px 10px;box-shadow:0 10px 26px rgba(43,43,43,.18),0 1px 3px rgba(43,43,43,.12);transform:rotate(-2.5deg);text-align:center}
+.journal .tlB .tlSide figure{transform:rotate(2.5deg)}
+.journal .tlSide figure + figure{margin-top:28px}
+.journal .tlSide figure img{width:100%;height:auto;aspect-ratio:1/1!important;object-fit:cover;display:block}
+.journal .tlSide figcaption{font:700 21px/1.25 var(--md-font-handwritten)!important;color:#2b2b2b;margin:10px 2px 2px}
+.journal .tlDark{background:#161514;color:#f5f0e8;margin:0 calc(50% - 50vw);padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%)}
+.journal .timeline .tlDark{margin-inline:calc(-1 * max(6vw,(100vw - 1040px)/2));padding-inline:max(6vw,(100vw - 1040px)/2)}
+.journal .tlDark:before{content:'';position:absolute;top:0;bottom:0;left:50%;width:21px;transform:translateX(-50%);background:url(/media/eleftheria-timeline/grammi-anoixti.webp) repeat-y center top/21px auto}
+.journal .tlDark .tlYearArt{filter:invert(1) brightness(.96)}
+.journal .tlDark .tlLabel,.journal .tlDark h2,.journal .tlDark .answer{color:#f5f0e8}
+.journal .tlDark figure{background:#2a2826}
+.journal .tlDark figcaption{color:#f5f0e8}
+.journal .tlText a{color:inherit}
+@media(max-width:760px){
+  .journal .timeline:before,.journal .tlDark:before{left:9px}
+  .journal .tlStop{grid-template-columns:minmax(0,1fr);padding:28px 0 28px 40px}
+  .journal .tlA .tlSide,.journal .tlB .tlSide,.journal .tlA .tlText,.journal .tlB .tlText{grid-column:1;grid-row:auto;text-align:left}
+  .journal .tlMark{left:10px;top:calc(28px + 30px);width:24px;height:24px}
+  .journal .tlYearArt{height:78px}
+  .journal .tlLabel{font-size:28px!important;margin-bottom:14px}
+  .journal .tlSide figure{width:min(86%,340px);margin:4px 0 24px}
+  .journal .timeline .tlDark{margin-inline:-6.5vw;padding-left:calc(6.5vw + 40px);padding-right:6.5vw}
+  .journal .tlDark:before{left:calc(6.5vw + 9px)}
+  .journal .tlDark .tlMark{left:calc(6.5vw + 10px)}
+}
+.journal .timeline:after{content:'';position:absolute;left:50%;bottom:-34px;width:30px;height:46px;transform:translateX(-50%);background:url(/media/eleftheria-timeline/velos.webp) center bottom/contain no-repeat}
+@media(max-width:760px){.journal .timeline:after{left:10px;width:24px;height:38px}}
+.journal .tlRed{background:#b9452f}
+.journal .tlRed .tlMark{filter:brightness(0) invert(.96)}
+.journal .tlRed a,.journal .tlRed a:visited{color:#fff!important;text-decoration-color:rgba(255,255,255,.75)!important}
+.journal .tlRed strong{color:#fff}
