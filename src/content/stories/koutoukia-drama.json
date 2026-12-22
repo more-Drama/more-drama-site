@@ -12,8 +12,8 @@
   "author": "Σύνταξη more Drama",
   "displayDate": "Χειμώνας",
   "seo": {
-    "title": "Κουτούκια και ταβέρνες στη Δράμα: 10 ταβερνάκια | more Drama",
-    "description": "Τα πιο παρεΐστικα κουτούκια της Δράμας για κρέατα και μεζέ: από τα στενά της Αμύντα μέχρι τους Κομνηνούς και τη Νέα Αμισό. Βαθμολογίες Google, διευθύνσεις και τι να παραγγείλεις.",
+    "title": "Ταβέρνες στη Δράμα: 10 κουτούκια για σουτζουκάκια και μεζέ | more Drama",
+    "description": "Κουτούκια στη Δράμα για σουτζουκάκια και μεζέ: Ευ Ζην στου Αποστόλη, Στου Παστουρμά, Το Στέκι Που Λέγαμε, Σουρωτήρι κ.ά. Βαθμολογίες Google και τι να παραγγείλεις.",
     "keyword": "ταβέρνες Δράμα"
   },
   "disclaimer": "Βαθμολογίες, κριτικές και ωράρια από το Google, όπως ήταν τον Δεκέμβριο του 2026.",
@@ -89,7 +89,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Πού:** Βασιλίσσης Όλγας 38, Νέα Αμισός. {{rating:4.8|432}}"
+          "text": "**Πού:** Βασιλίσσης Όλγας 38, Νέα Αμισός. {{rating:4.8|432}} [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%A4%CE%BF%20%CE%A8%CE%B7%CF%83%CF%84%CE%AE%CF%81%CE%B9%2C%20%CE%92%CE%B1%CF%83%CE%B9%CE%BB%CE%AF%CF%83%CF%83%CE%B7%CF%82%20%CE%8C%CE%BB%CE%B3%CE%B1%CF%82%2038%2C%20%CE%9D%CE%AD%CE%B1%20%CE%91%CE%BC%CE%B9%CF%83%CF%8C%CF%82%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         },
         {
           "type": "paragraph",
@@ -141,7 +141,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Πού:** Καραολή και Δημητρίου 1. {{rating:4.8|290}}"
+          "text": "**Πού:** Καραολή και Δημητρίου 1. {{rating:4.8|290}} [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%A4%CE%BF%20%CE%A4%CF%81%CE%AF%CE%B3%CF%89%CE%BD%CE%BF%2C%20%CE%9A%CE%B1%CF%81%CE%B1%CE%BF%CE%BB%CE%AE%20%CE%BA%CE%B1%CE%B9%20%CE%94%CE%B7%CE%BC%CE%B7%CF%84%CF%81%CE%AF%CE%BF%CF%85%201%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         },
         {
           "type": "paragraph",
@@ -160,9 +160,9 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/ev-zin-apostoli-drama-pane-manitaria.webp",
-            "alt": "Εικονογράφηση: χρυσαφένιο πανέ με κρεμώδη σάλτσα μανιταριών και πατάτες στο Ευ Ζην στου Αποστόλη στη Δράμα",
-            "caption": "Πανέ με κρέμα μανιταριών",
+            "src": "/media/ev-zin-apostoli-drama-sala-parea-tsipouro.webp",
+            "alt": "Εικονογράφηση: παρέα γελά και τσουγκρίζει τσίπουρο με μεζέδες σε τραπέζι στη σάλα του Ευ Ζην στου Αποστόλη στη Δράμα, κάτω από λάμπες με σχοινί και χριστουγεννιάτικα στολίδια",
+            "caption": "Τσίπουρο με την παρέα",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -171,9 +171,9 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/ev-zin-apostoli-drama-kreas-avgo-mati.webp",
-            "alt": "Εικονογράφηση: μπολ με κρέας και καρότα, με τηγανητό αυγό μάτι από πάνω, στο Ευ Ζην στου Αποστόλη στη Δράμα",
-            "caption": "Αυγό μάτι πάνω στο κρέας",
+            "src": "/media/ev-zin-apostoli-drama-pane-manitaria.webp",
+            "alt": "Εικονογράφηση: χρυσαφένιο πανέ με κρεμώδη σάλτσα μανιταριών και πατάτες στο Ευ Ζην στου Αποστόλη στη Δράμα",
+            "caption": "Πανέ με κρέμα μανιταριών",
             "width": 1254,
             "height": 1254,
             "natural": true
@@ -189,7 +189,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Πού:** Ηπείρου 31. {{rating:4.9|101}}"
+          "text": "**Πού:** Ηπείρου 31. {{rating:4.9|101}} [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%95%CF%85%20%CE%96%CE%B7%CE%BD%20%CF%83%CF%84%CE%BF%CF%85%20%CE%91%CF%80%CE%BF%CF%83%CF%84%CF%8C%CE%BB%CE%B7%2C%20%CE%97%CF%80%CE%B5%CE%AF%CF%81%CE%BF%CF%85%2031%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         },
         {
           "type": "paragraph",
@@ -237,7 +237,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Πού:** Αμύντα 4. {{rating:4.7|1168}}"
+          "text": "**Πού:** Αμύντα 4. {{rating:4.7|1168}} [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%A4%CE%BF%20%CE%A4%CE%B1%CE%B2%CE%B5%CF%81%CE%BD%CE%AC%CE%BA%CE%B9%20%CF%84%CE%BF%CF%85%20%CE%94%CE%B1%CE%BC%CE%B9%CE%B1%CE%BD%CE%BF%CF%8D%2C%20%CE%91%CE%BC%CF%8D%CE%BD%CF%84%CE%B1%204%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         },
         {
           "type": "paragraph",
@@ -285,7 +285,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Πού:** Βασιλείου Βουλγαροκτόνου 99, Κομνηνοί. {{rating:4.7|1016}}"
+          "text": "**Πού:** Βασιλείου Βουλγαροκτόνου 99, Κομνηνοί. {{rating:4.7|1016}} [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%A3%CF%84%CE%BF%CF%85%20%CE%A0%CE%B1%CF%83%CF%84%CE%BF%CF%85%CF%81%CE%BC%CE%AC%2C%20%CE%92%CE%B1%CF%83%CE%B9%CE%BB%CE%B5%CE%AF%CE%BF%CF%85%20%CE%92%CE%BF%CF%85%CE%BB%CE%B3%CE%B1%CF%81%CE%BF%CE%BA%CF%84%CF%8C%CE%BD%CE%BF%CF%85%2099%2C%20%CE%9A%CE%BF%CE%BC%CE%BD%CE%B7%CE%BD%CE%BF%CE%AF%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         },
         {
           "type": "paragraph",
@@ -333,7 +333,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Πού:** Μητροπολίτου Αγαθαγγέλου 1. {{rating:4.7|366}}"
+          "text": "**Πού:** Μητροπολίτου Αγαθαγγέλου 1. {{rating:4.7|366}} [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%A4%CE%B5%CE%BC%CF%80%CE%B5%CE%BB%CE%B1%CF%81%CF%87%CE%B5%CE%AF%CE%BF%2C%20%CE%9C%CE%B7%CF%84%CF%81%CE%BF%CF%80%CE%BF%CE%BB%CE%AF%CF%84%CE%BF%CF%85%20%CE%91%CE%B3%CE%B1%CE%B8%CE%B1%CE%B3%CE%B3%CE%AD%CE%BB%CE%BF%CF%85%201%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         },
         {
           "type": "paragraph",
@@ -373,7 +373,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Ένας μικρός καφενές δίπλα στις πηγές της Αγίας Βαρβάρας, για όταν η παρέα θέλει και κάτι πέρα από το κλασικό ψητό."
+          "text": "Ένας μικρός καφενές δίπλα στις [πηγές της Αγίας Βαρβάρας](/culture/piges-agias-varvaras-drama/), για όταν η παρέα θέλει και κάτι πέρα από το κλασικό ψητό."
         },
         {
           "type": "paragraph",
@@ -381,7 +381,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Πού:** Θεοτοκόπουλου 6, κοντά στην Αγία Βαρβάρα. {{rating:4.7|211}}"
+          "text": "**Πού:** Θεοτοκόπουλου 6, κοντά στην Αγία Βαρβάρα. {{rating:4.7|211}} [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%B1%CF%8A%CE%BD%CF%84%CE%B1%CE%BD%CF%8C%CF%82%2C%20%CE%98%CE%B5%CE%BF%CF%84%CE%BF%CE%BA%CF%8C%CF%80%CE%BF%CF%85%CE%BB%CE%BF%CF%85%206%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         },
         {
           "type": "paragraph",
@@ -429,7 +429,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Πού:** Αμύντα, απέναντι από το Στέκι Που Λέγαμε. {{rating:4.5|355}}"
+          "text": "**Πού:** Αμύντα, απέναντι από το Στέκι Που Λέγαμε. {{rating:4.5|355}} [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%A3%CF%84%CE%BF%CF%85%20%CE%9A%CE%B1%CE%BB%CE%B7%CF%8E%CF%81%CE%B1%2C%20%CE%91%CE%BC%CF%8D%CE%BD%CF%84%CE%B1%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         },
         {
           "type": "paragraph",
@@ -477,7 +477,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Πού:** Αμύντα 64. {{rating:4.5|205}}"
+          "text": "**Πού:** Αμύντα 64. {{rating:4.5|205}} [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%A4%CE%BF%20%CE%A3%CF%84%CE%AD%CE%BA%CE%B9%20%CE%A0%CE%BF%CF%85%20%CE%9B%CE%AD%CE%B3%CE%B1%CE%BC%CE%B5%2C%20%CE%91%CE%BC%CF%8D%CE%BD%CF%84%CE%B1%2064%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         },
         {
           "type": "paragraph",
@@ -525,7 +525,7 @@
         },
         {
           "type": "paragraph",
-          "text": "**Πού:** Κώστα Βάρναλη 1, στον Δημοτικό Κήπο. {{rating:4.4|793}}"
+          "text": "**Πού:** Κώστα Βάρναλη 1, στον Δημοτικό Κήπο. {{rating:4.4|793}} [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%A3%CE%BF%CF%85%CF%81%CF%89%CF%84%CE%AE%CF%81%CE%B9%2C%20%CE%9A%CF%8E%CF%83%CF%84%CE%B1%20%CE%92%CE%AC%CF%81%CE%BD%CE%B1%CE%BB%CE%B7%201%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         },
         {
           "type": "paragraph",
@@ -548,6 +548,14 @@
         {
           "type": "paragraph",
           "text": "**Tip:** Τα περισσότερα είναι μικρά. Παρασκευή και Σάββατο βράδυ, ή Κυριακή μεσημέρι, ένα τηλέφωνο πριν σε γλιτώνει από την αναμονή."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Αν απόψε τραβάει η όρεξη για ιταλικά:** μαζέψαμε και τις [πιτσαρίες και τρατορίες της Δράμας](/culture/pitsaries-drama/) όπου κάθεσαι σε τραπέζι."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Κι ένα ποτήρι κρασί μετά;** Δες πού πίνεις [κρασί στη Δράμα](/culture/wine-bar-drama/), από wine bars στην πόλη μέχρι οινοποιεία για ένα Σάββατο."
         },
         {
           "type": "paragraph",
@@ -583,5 +591,9 @@
         }
       ]
     }
+  ],
+  "moods": [
+    "food",
+    "nightlife"
   ]
 }

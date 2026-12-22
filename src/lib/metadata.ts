@@ -1,6 +1,6 @@
 import { SITE_ORIGIN } from './seo.js';
 import type { Story } from './publication';
-import { eventParts, type EventItem } from './events';
+import { eventDateLabel, type EventItem } from './events';
 
 export const sectionMeta: Record<string, { title: string; description: string }> = {
   events: {
@@ -38,10 +38,9 @@ export const sectionMeta: Record<string, { title: string; description: string }>
 };
 
 export function eventMeta(event: EventItem) {
-  const { long } = eventParts(event);
-  const date = `${long} ${event.date.slice(0, 4)}`;
-  const when = [date, event.time].filter(Boolean).join(', ');
-  const admission = event.organizer?.startsWith('Παράλληλη') || !event.price ? '' : ` Είσοδος ${event.price.toLocaleLowerCase('el')}.`;
+  const date = `${eventDateLabel(event)} ${event.date.slice(0, 4)}`;
+  const when = [date, event.schedule || event.time].filter(Boolean).join(', ');
+  const admission = event.organizer?.startsWith('Παράλληλη') || !event.price || event.price === 'Δεν αναφέρεται' ? '' : ` Είσοδος ${event.price.toLocaleLowerCase('el')}.`;
   return {
     title: `${event.title} | Δράμα, ${event.date.split('-').reverse().join('/')}`,
     description: `${event.title} — ${when}. ${event.place}.${admission}`,
@@ -80,13 +79,16 @@ export function structuredData(url: string, story?: Story, event?: EventItem) {
     return {
       ...base, '@type': 'Event', name: event.title, description: event.desc,
       startDate: eventTime(event.date, start),
-      endDate: end ? eventTime(event.date, end) : undefined,
+      endDate: event.endDate ? eventTime(event.endDate, end) : !event.schedule && end ? eventTime(event.date, end) : undefined,
       location: venue(event),
       organizer: event.organizer && !event.organizer.startsWith('Παράλληλη εκδήλωση')
         ? { '@type': 'Organization', name: event.organizer } : undefined,
     };
   }
-  if (!story) return;
+  if (!story) {
+    // Η αρχική λέει στο Google το όνομα του site, για να εμφανίζεται «more Drama» αντί για more-drama.gr.
+    return url === SITE_ORIGIN + '/' ? { ...base, '@type': 'WebSite', name: 'more Drama', alternateName: ['moredrama', 'more-drama.gr'] } : undefined;
+  }
   const publisher = { '@type': 'Organization', name: 'more Drama', url: SITE_ORIGIN + '/' };
   if (story.rootUrl && story.slug === 'more-drama-less-drama') {
     return { ...base, '@type': 'AboutPage', name: story.title, description: story.seo.description, about: publisher };
@@ -95,6 +97,8 @@ export function structuredData(url: string, story?: Story, event?: EventItem) {
     ...base, '@type': 'Article', headline: story.title, description: story.seo.description,
     mainEntityOfPage: url, publisher,
     image: story.cover.placeholder ? undefined : SITE_ORIGIN + story.cover.src,
+    datePublished: story.published ? story.published + 'T09:00:00+02:00' : undefined,
+    dateModified: (story.updated || story.published) ? (story.updated || story.published) + 'T09:00:00+02:00' : undefined,
     author: story.author ? {
       '@type': story.author === 'Σύνταξη more Drama' ? 'Organization' : 'Person',
       name: story.author,

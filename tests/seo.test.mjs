@@ -68,7 +68,8 @@ test('each standalone event has crawlable HTML, matching local time and venue, a
     assert.equal(schema.location.name, $('[data-field=place]').text());
     assert.equal(schema.location.address.addressCountry, 'GR');
     assert.equal(schema.startDate.slice(0, 10), date);
-    const times = $('[data-field=hour]').text().match(/\b\d{1,2}:\d{2}\b/g) || [];
+    if (row.attr('data-end-date')) assert.equal(schema.endDate.slice(0, 10), row.attr('data-end-date'));
+    const times = row.attr('data-schedule') ? [] : ($('[data-field=hour]').text().match(/\b\d{1,2}:\d{2}\b/g) || []);
     for (const [i, time] of times.entries()) {
       const iso = i === 0 ? schema.startDate : schema.endDate;
       assert.equal(new Date(iso).toLocaleTimeString('sv-SE', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/Athens' }), time.padStart(5, '0'));
@@ -80,6 +81,41 @@ test('each standalone event has crawlable HTML, matching local time and venue, a
   }
   assert.deepEqual(paths.sort(), urls.filter(url => url.startsWith(origin + '/events/') && url !== origin + '/events/').sort());
   assert.equal(page('/event/')('script[type="application/ld+json"]').length, 0);
+});
+
+test('merged events redirect old pages and calendar links to the published replacement', async () => {
+  const cases = [
+    ['oneiroupoli-2026-12-19-1800-p2', 'christougenniatiki-giorti-mylopotamou-2026-12-19'],
+    ['oneiroupoli-2026-12-26-1700', 'non-christmas-special-cine-alexandros-2026-12-26'],
+  ];
+  for (const [old, current] of cases) {
+    const target = `${origin}/events/${current}/`;
+    assert.ok(urls.includes(target));
+    assert.ok(!urls.includes(`${origin}/events/${old}/`));
+    const filters = 'view=month&anchor=2026-12-08&day=';
+    for (const [path, query] of [
+      [`/events/${old}/`, ''],
+      [`/events/${old}?utm_source=calendar`, '?utm_source=calendar'],
+      [`/event/?id=${old}`, ''],
+      [`/event/?id=${old}&${filters}`, '?' + filters],
+      [`/event?${filters}&id=${old}`, '?' + filters],
+    ]) {
+      for (const method of ['GET', 'HEAD']) {
+        const response = await worker.fetch(new Request(origin + path, { method }), env);
+        assert.equal(response.status, 301, path);
+        assert.equal(response.headers.get('Location'), target + query, path);
+      }
+    }
+    assert.equal((await worker.fetch(new Request(target), env)).status, 200);
+    const retired = new Request(`${origin}/events/${old}/`);
+    const missing = { ...env, ASSETS: { fetch: () => new Response(null, { status: 404 }) } };
+    assert.equal((await worker.fetch(retired, missing)).status, 404);
+    assert.equal((await worker.fetch(new Request(retired, { method: 'POST' }), env)).status, 404);
+    const similar = new Request(`${origin}/events/${old}-other/?id=${old}`);
+    assert.equal((await worker.fetch(similar, env)).status, 404);
+    const preview = new Request(`https://preview.example.com/events/${old}/`);
+    assert.equal((await worker.fetch(preview, env)).status, 401);
+  }
 });
 
 test('production upgrades HTTP, keeps only the calendar canonical, and protects private previews', async () => {

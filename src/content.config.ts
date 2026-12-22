@@ -13,6 +13,8 @@ const image = z.object({
   placeholder: z.boolean().optional(),
   // true = δείχνει ολόκληρη τη φωτογραφία, χωρίς κόψιμο από τη διάταξη.
   natural: z.boolean().optional(),
+  // true = η εικόνα έχει ήδη δικό της πλαίσιο polaroid (π.χ. οι εικονογραφήσεις της Ονειρούπολης)· δεν μπαίνει δεύτερο λευκό πλαίσιο.
+  framed: z.boolean().optional(),
 });
 const stories = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/stories', generateId: ({ entry }) => entry.replace(/\.json$/, '') }),
@@ -21,11 +23,11 @@ const stories = defineCollection({
     status: z.enum(['draft', 'published']),
     category: z.enum(['people', 'culture']),
     kicker: z.string().optional(),
-    // Ο κόσμος όπου εμφανίζεται το άρθρο (κάρτες στην αρχική, στους 5 κόσμους και στη σελίδα του κόσμου).
+    // Η συντακτική ενότητα του άρθρου. Με guides εμφανίζεται στους Οδηγούς και στην αρχική.
     // Δεν αλλάζει το URL. Χωρίς τιμή: people → people, culture → culture.
-    world: z.enum(['people', 'finds', 'lifestyle', 'culture', 'connection']).optional(),
+    world: z.enum(['people', 'finds', 'lifestyle', 'culture', 'connection', 'guides']).optional(),
     // Διαθέσεις των Οδηγών όπου εμφανίζεται το άρθρο.
-    moods: z.array(z.enum(['kids', 'wine', 'coffee', 'shops', 'rain', 'free'])).optional(),
+    moods: z.array(z.enum(['kids', 'food', 'nightlife', 'coffee', 'rain', 'christmas', 'trips', 'free'])).optional(),
     order: z.number().optional(),
     // true = το άρθρο ζει στη ρίζα (/<slug>/) αντί για /culture/<slug>/.
     rootUrl: z.boolean().optional(),
@@ -51,10 +53,12 @@ const stories = defineCollection({
       polaroids: z.boolean().optional(),
       items: z.array(z.discriminatedUnion('type', [
         z.object({ type: z.literal('image'), image }),
-        z.object({ type: z.enum(['heading', 'paragraph', 'quote']), text: z.string() }),
+        z.object({ type: z.enum(['heading', 'paragraph', 'quote', 'callout']), text: z.string() }),
         z.object({ type: z.literal('list'), ordered: z.boolean().default(false), items: z.array(z.string()).min(1) }),
         z.object({ type: z.literal('link'), text: z.string(), href: z.string() }),
         z.object({ type: z.literal('agenda'), view: z.enum(['now', 'full']) }),
+        // Πρόγραμμα Πολιτιστικού Κέντρου Ελευθερία. days = μόνο οι επόμενες Ν μέρες (κουτί «επόμενες μέρες»).
+        z.object({ type: z.literal('eleftheria'), days: z.number().int().positive().max(14).optional() }),
         // Κουτί «Αυτό το Σαββατοκύριακο στο Ολύμπια», από το src/data/olympia.json (ενημερώνεται αυτόματα).
         z.object({ type: z.literal('cinema') }),
         // Video από YouTube (μόνο το id). Μπαίνει με youtube-nocookie και lazy loading· caption = πηγή/δημιουργός.
@@ -68,6 +72,9 @@ const stories = defineCollection({
       ])),
     })),
     seo: z.object({ title: z.string(), description: z.string(), keyword: z.string() }),
+    // Ημερομηνίες για την Google (ISO, π.χ. 2026-12-20). updated = τελευταία ουσιαστική ενημέρωση.
+    published: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     disclaimer: z.string(),
   }),
 });

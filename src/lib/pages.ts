@@ -1,9 +1,10 @@
 import { load } from 'cheerio';
 import refinements from '../styles/preview-refinements.css?raw';
 import imageSizes from '../templates/image-sizes.json';
-import { allEvents, individualEvents, manual, program, eventParts, eventUrl, MONTHS, DOW, PROGRAM_URL, type EventItem } from './events';
+import { allEvents, individualEvents, manual, program, eventParts, eventDateLabel, eventUrl, MONTHS, DOW, PROGRAM_URL, type EventItem } from './events';
 import { sectionMeta, eventMeta } from './metadata';
 import olympiaData from '../data/olympia.json';
+import { eleftheriaHtml, ELEFTHERIA_SCRIPT } from './eleftheria-agenda.mjs';
 import weekendEditions from '../data/weekend-picks.json';
 import { eligibleEvent } from './weekend.mjs';
 import { weekendView } from './weekend-view.mjs';
@@ -143,6 +144,10 @@ function blocksHtml(story: Story) {
         continue;
       } else if (item.type === 'agenda') {
         text.push(agendaHtml(item.view));
+      } else if (item.type === 'callout') {
+        text.push(`<aside class="storyCallout"><p class="answer">${inline(item.text)}</p></aside>`);
+      } else if (item.type === 'eleftheria') {
+        text.push(eleftheriaHtml(undefined, item.days));
       } else if (item.type === 'cinema') {
         text.push(cinemaHtml());
       } else if (item.type === 'youtube') {
@@ -153,7 +158,7 @@ function blocksHtml(story: Story) {
         text.push(`<p class="answer"><a href="${escape(item.href)}">${escape(item.text)} ↗</a></p>`);
       } else if (item.type === 'image') {
         const fig = `${imageHtml(item.image)}<figcaption>${escape(item.image.caption)}</figcaption>${item.image.text ? `<p class="imageStory">${escape(item.image.text)}</p>` : ''}</figure>`;
-        pictures.push(`<figure>${fig}`);
+        pictures.push(`<figure${item.image.framed ? ' class="framed"' : ''}>${fig}`);
         if (block.polaroids) continue;
         // Στο κινητό οι φωτογραφίες ενός κομματιού μπαίνουν εκεί που είναι στο κείμενο, όχι όλες μαζί στο τέλος.
         text.push(`<figure class="flowFig">${fig}`);
@@ -192,13 +197,38 @@ function blocksHtml(story: Story) {
 // Πραγματικά άρθρα (όχι demo), με τη σειρά του `order`. Από εδώ γεμίζουν η αρχική, οι 5 κόσμοι,
 // οι σελίδες των κόσμων και οι Οδηγοί. Τα παλιά εικονικά άρθρα της μακέτας δεν εμφανίζονται πουθενά.
 type World = 'people' | 'finds' | 'lifestyle' | 'culture' | 'connection';
-const WORLD_NAMES: Record<World, string> = { people: 'more People', finds: 'more Finds', lifestyle: 'more Lifestyle', culture: 'more Culture', connection: 'more Connection' };
-const worldOf = (s: Story): World => s.world ?? (s.category === 'people' ? 'people' : 'culture');
+type StorySection = World | 'guides';
+const WORLD_NAMES: Record<StorySection, string> = { people: 'more People', finds: 'more Finds', lifestyle: 'more Lifestyle', culture: 'more Culture', connection: 'more Connection', guides: 'Οδηγοί' };
+const worldOf = (s: Story): StorySection => s.world ?? (s.category === 'people' ? 'people' : 'culture');
 async function sortedStories() {
   return (await publishedStories()).map(entry => entry.data)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title, 'el'));
 }
-const MOOD_NAMES: Record<string, string> = { kids: 'Με παιδιά', wine: 'Για κρασί', coffee: 'Για καφέ', shops: 'Για ψώνια', rain: 'Με βροχή', free: 'Δωρεάν' };
+// Οι κατηγορίες των οδηγών (/guides/#<id>), με τη σειρά που εμφανίζονται στους οδηγούς και στην αρχική.
+// Τα άρθρα μπαίνουν σε κατηγορία από το πεδίο moods της ιστορίας. Το «Δωρεάν» δείχνει ΜΟΝΟ δωρεάν εκδηλώσεις.
+// Εποχική θέση: μία κατηγορία που αλλάζει με την εποχή (SMJ 16/12/2026). Μπαίνει η πρώτη της SEASONS
+// που η σημερινή μέρα (ώρα Αθήνας, την ώρα του build) πέφτει μέσα στο διάστημα from–to (ΜΜ-ΗΗ, μπορεί να περνά την αλλαγή του χρόνου).
+// Αλλιώς μπαίνει το «Με βροχή». Για νέα εποχή (π.χ. Απόκριες, καλοκαίρι), πρόσθεσε μια γραμμή εδώ και το id στο content.config.ts.
+const SEASONS = [
+  { id: 'christmas', label: 'Χριστούγεννα', from: '11-20', to: '01-07', img: '/media/odigoi-xristougenna-dentro-fotakia-chioni.webp', size: 1000, alt: 'Χιονισμένο χριστουγεννιάτικο δέντρο με κουκουνάρια και ζεστά φωτάκια, ενώ πέφτει χιόνι', tip: ['Γιορτές στη Δράμα', 'Η Ονειρούπολη, τα καραβάκια στα νερά της Αγίας Βαρβάρας, τα έθιμα του Δωδεκαημέρου και ό,τι άλλο κάνει τη Δράμα να μοιάζει με γιορτή αυτές τις μέρες.'] },
+] as const;
+const RAIN = { id: 'rain', label: 'Με βροχή', img: '/media/diathesi-me-vrochi-galotses.webp', size: 800, alt: 'Πράσινες γαλότσες και καμπαρντίνα πάνω από λακκούβα με βροχή και φθινοπωρινά φύλλα', tip: ['Η βροχή από το παράθυρο', 'Κράτησε τη βόλτα μικρή. Διάλεξε μια στάση για καφέ κοντά στις πηγές και παρατήρησε πώς αλλάζουν τα χρώματα στην πρόσοψη της καπναποθήκης.'] } as const;
+const inSeason = (today: string, from: string, to: string) => { const md = today.slice(5); return from <= to ? md >= from && md <= to : md >= from || md <= to; };
+const SEASONAL = SEASONS.find(x => inSeason(athensToday(), x.from, x.to)) ?? RAIN;
+const GUIDE_MOODS = [
+  { id: 'kids', label: 'Με παιδιά', img: '/media/diathesi-me-paidia-cheri-gonea.webp', size: 800, alt: 'Παιδικό χέρι κρατά το χέρι ενός γονιού σε βόλτα', tip: ['Περίπατος στις πηγές', 'Ξεκινήστε από τη γέφυρα της Αγίας Βαρβάρας. Αφήστε τα παιδιά να βρουν την ίδια εικόνα δύο φορές: μία στην όχθη και μία μέσα στο νερό.'] },
+  { id: 'food', label: 'Για φαγητό', img: '/media/odigoi-fagito-taverna-trapezi-psathines-karekles.webp', size: 1000, alt: 'Ξύλινο τραπέζι ταβέρνας με ψάθινες καρέκλες σε αυλή, με πράσινα παντζούρια και κρεμαστά σκόρδα στον τοίχο', tip: ['Τι τρώμε απόψε;', 'Πίτσα με ξυλόφουρνο, μεζέδες σε παλιό ταβερνάκι ή κάτι γρήγορο στο χέρι. Τα μέρη που θα πρότεινες κι εσύ σε έναν φίλο που έρχεται στη Δράμα.'] },
+  { id: 'nightlife', label: 'Drama Nightlife', img: '/media/odigoi-nightlife-propoli-potiria-krasi.webp', size: 1000, alt: 'Παρέα τσουγκρίζει ποτήρια με κόκκινο και λευκό κρασί πάνω από στρωμένο τραπέζι', tip: ['Η Δράμα μετά τις εννιά', 'Ένα ποτήρι δραμινό κρασί, τσίπουρο με παρέα ή ένα μπαρ για να κλείσει η βραδιά. Για τα οινοποιεία, κανόνισε πρώτα την ώρα της δοκιμής.'] },
+  { id: 'coffee', label: 'Για καφέ', img: '/media/diathesi-gia-kafe-flitzani.webp', size: 160, alt: 'Φλιτζάνι καφέ με καϊμάκι σε μπλε-λευκό πιατάκι, πάνω σε μαρμάρινο τραπέζι', tip: ['Καφές και περπάτημα', 'Κάνε πρώτα έναν μικρό κύκλο γύρω από τα νερά της Αγίας Βαρβάρας και διάλεξε μετά τραπέζι, από τη μεριά που σου άρεσε περισσότερο η θέα.'] },
+  SEASONAL,
+  // Το «Με βροχή» μένει πάντα στους οδηγούς (SMJ 16/12/2026: 8 κάρτες, όχι 7). Όταν η εποχική θέση είναι ήδη η βροχή, δεν μπαίνει δεύτερη φορά.
+  ...(SEASONAL.id === 'rain' ? [] : [RAIN]),
+  { id: 'trips', label: 'Εκδρομές', img: '/media/odigoi-ekdromes-paidi-fotografiki-mixani-monopati.webp', size: 1000, alt: 'Παιδί με καπέλο φωτογραφίζει με μια μηχανή σε πράσινο μονοπάτι στην εξοχή', tip: ['Λίγο έξω από την πόλη', 'Χιόνι στο Φαλακρό, ζεστό νερό στις πηγές, ένα χωριό με τζάκι. Εξορμήσεις μιας μέρας από τη Δράμα, με ό,τι χρειάζεται να ξέρεις πριν φύγεις.'] },
+  { id: 'free', label: 'Δωρεάν', img: '/media/diathesi-dorean-pinakida-open.webp', size: 800, alt: 'Ξύλινη πινακίδα OPEN σε τζαμαρία, κάτω από κλαδιά έλατου με κουκουνάρια', tip: ['Φωτογραφική βόλτα', 'Πάρε το κινητό σου και αναζήτησε τρεις λεπτομέρειες της πόλης: ένα παλιό γράμμα σε επιγραφή, μια αντανάκλαση και τη σκιά ενός μπαλκονιού.'] },
+] as const;
+const MOOD_NAMES: Record<string, string> = Object.fromEntries([...GUIDE_MOODS, RAIN, ...SEASONS].map(m => [m.id, m.label]));
+// Παλιά links των οδηγών (πριν τις 16/12/2026) που οδηγούν πλέον σε νέα κατηγορία.
+const MOOD_ALIASES: Record<string, string> = { wine: 'nightlife', shops: 'food' };
 const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου ετοιμάζονται.';
 
 // Το «MORE DRAMA, less drama», το άτυπο About: κεντρικό feature της αρχικής.
@@ -216,6 +246,11 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
   const peopleStory = isPeople ? story : featureStory;
   const peopleLink = peopleStory ? storyUrl(peopleStory) : '/people/';
   if (key === 'guides') {
+    $('#guides43 .gchoices').html(GUIDE_MOODS.map(m => `<a href="#${m.id}"><img alt="${escape(m.alt)}" width="${m.size}" height="${m.size}" src="${m.img}"><span>${escape(m.label)}</span></a>`).join(''));
+    $('#guides43 .tip44').remove();
+    $('#guides43 .gchoices').after(GUIDE_MOODS.map(m => `<div class="tip44" hidden data-tip="${m.id}"><h3>${escape(m.tip[0])}</h3><p>${escape(m.tip[1])}</p></div>`).join(''));
+    // Τα παλιά #wine / #shops γίνονται #nightlife / #food πριν τρέξει το φίλτρο της σελίδας.
+    $('#guides43').prepend(`<script>{const a=${JSON.stringify(MOOD_ALIASES)}[location.hash.slice(1)];if(a)history.replaceState(null,'','#'+a)}</script>`);
     $('.gmheading h2').text('Τι να κάνεις στη Δράμα;');
     $('.clear44').removeAttr('hidden').text('Κάνε κλικ εδώ για να δεις όλες τις επιλογές της πόλης')
       .wrap('<p class="guideInstructions"></p>')
@@ -238,16 +273,16 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     // Οι ημερήσιες εγγραφές της Ονειρούπολης γίνονται μία γραμμή, για να μη γεμίζει η λίστα με την ίδια εκδήλωση.
     // Οι παράλληλες εκδηλώσεις της Ονειρούπολης μπαίνουν μόνο αν το πρόγραμμα γράφει ρητά ελεύθερη είσοδο.
     const surelyFree = (e: EventItem) => e.price === 'Δωρεάν' && (!e.organizer?.startsWith('Παράλληλη') || /ελεύθερη|δωρεάν/i.test(e.desc || ''));
-    const freeUpcoming = allEvents.filter(e => e.date >= athensToday() && surelyFree(e));
+    const freeUpcoming = allEvents.filter(e => (e.endDate || e.date) >= athensToday() && surelyFree(e));
     const freeList = freeUpcoming.filter(e => !e.id.startsWith('oneiroupoli-programma-')).slice(0, 8);
     const oneiroupoliDays = freeUpcoming.filter(e => e.id.startsWith('oneiroupoli-programma-'));
-    const freeItems = freeList.map(e => { const p = eventParts(e); return `<li data-date="${e.date}"><time datetime="${e.date}">${p.day.padStart(2, '0')}/${p.month}</time><span><a href="${eventUrl(e)}">${escape(e.title)}</a></span></li>`; });
+    const freeItems = freeList.map(e => { const p = eventParts(e); const ongoing = e.endDate && e.date < athensToday(); const date = ongoing ? e.endDate! : e.date; const end = eventParts({ ...e, date }); return `<li data-date="${date}"${e.endDate ? ` data-end-date="${e.endDate}"` : ''}><time datetime="${date}">${ongoing ? `έως ${end.day}/${end.month}` : `${p.day.padStart(2, '0')}/${p.month}`}</time><span><a href="${eventUrl(e)}">${escape(e.title)}</a></span></li>`; });
     if (oneiroupoliDays.length) {
       const last = eventParts(oneiroupoliDays[oneiroupoliDays.length - 1]);
       freeItems.push(`<li><time>έως ${last.day.padStart(2, '0')}/${last.month}</time><span><a href="${eventUrl(oneiroupoliDays[0])}">Ονειρούπολη: ανοιχτή κάθε μέρα, με δωρεάν δράσεις</a></span></li>`);
     }
     $('#guides43 .tip44[data-tip="free"]').removeClass('soon44').html('<h3>Μόνο δωρεάν</h3><p>Εδώ μπαίνουν μόνο εκδηλώσεις χωρίς εισιτήριο. Για τις ώρες και τις λεπτομέρειες, πάτα στην καθεμία.</p>');
-    $('#guides43 .grid44').after(`<section class="guideAgenda guideFree" data-tip="free" hidden aria-labelledby="guideFreeTitle"><div class="guideAgendaHead"><h2 id="guideFreeTitle">Δωρεάν εκδηλώσεις</h2><a href="/events/">Όλη η ατζέντα ↗</a></div>${freeItems.length ? `<ol>${freeItems.join('')}</ol>` : '<p>Αυτές τις μέρες δεν έχουμε δωρεάν εκδήλωση στην ατζέντα. Ξαναδές σύντομα.</p>'}<script>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});for(const li of document.querySelectorAll('.guideFree li[data-date]'))if(li.dataset.date<t)li.remove()}</script></section>`);
+    $('#guides43 .grid44').after(`<section class="guideAgenda guideFree" data-tip="free" hidden aria-labelledby="guideFreeTitle"><div class="guideAgendaHead"><h2 id="guideFreeTitle">Δωρεάν εκδηλώσεις</h2><a href="/events/">Όλη η ατζέντα ↗</a></div>${freeItems.length ? `<ol>${freeItems.join('')}</ol>` : '<p>Αυτές τις μέρες δεν έχουμε δωρεάν εκδήλωση στην ατζέντα. Ξαναδές σύντομα.</p>'}<script>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});for(const li of document.querySelectorAll('.guideFree li[data-date]'))if((li.dataset.endDate||li.dataset.date)<t)li.remove()}</script></section>`);
     const upcoming = allEvents.filter(e => e.date >= athensToday()).slice(0, 4)
       .map(e => { const p = eventParts(e); return [e.date, `${p.day.padStart(2, '0')}/${p.month}`, e.title]; });
     $('#guides43 .gindex > .gwrap').append(`<section class="guideAgenda" aria-labelledby="guideAgendaTitle"><div class="guideAgendaHead"><h2 id="guideAgendaTitle"><em>more</em> Events</h2><a href="/events/">Δες την ατζέντα ↗</a></div><ol>${upcoming.map(([date, label, title]) => `<li><time datetime="${date}">${label}</time><span>${escape(title)}</span></li>`).join('')}</ol></section>`);
@@ -273,8 +308,8 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
       feature.remove();
     }
     // Τα θέματα κάτω από το «more people»: μόνο πραγματικά άρθρα, μοιρασμένα σε τρεις στήλες.
-    const pieces = stories.filter(s => worldOf(s) !== 'people');
-    const seen = new Set<World>();
+    const pieces = stories.filter(s => !['people', 'guides'].includes(worldOf(s)));
+    const seen = new Set<StorySection>();
     const piece = (s: Story) => {
       const w = worldOf(s);
       const id = seen.has(w) ? '' : ` id="${w}"`;
@@ -306,8 +341,8 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     pane.find('details.event').remove();
     pane.append(allEvents.map(e => {
       const p = eventParts(e);
-      const meta = [e.time, e.place].filter(Boolean).join(' · ');
-      return `<details class="event" id="event-${escape(e.id)}" data-date="${e.date}"><summary><time datetime="${e.date}"><b>${p.day}</b><i>/${p.month}</i><small>${p.dow}</small></time><span><strong>${escape(e.title)}</strong><small>${escape(meta)}</small></span></summary><p>${escape(e.desc)}</p><p><a class="eventLink" data-event="${escape(e.id)}" href="${eventUrl(e)}">Δες την εκδήλωση ↗</a>${e.article && storyPaths.has(e.article.href) ? ` · <a class="eventStory" href="${escape(e.article.href)}">Διάβασε την ιστορία: ${escape(e.article.title)} ↗</a>` : ''}</p></details>`;
+      const meta = [e.endDate ? `Έως ${eventParts({ ...e, date: e.endDate }).day}/${eventParts({ ...e, date: e.endDate }).month}` : '', e.schedule || e.time, e.place, e.id.startsWith('eleftheria-') && e.price === 'Δωρεάν' ? 'Δωρεάν' : ''].filter(Boolean).join(' · ');
+      return `<details class="event" id="event-${escape(e.id)}" data-date="${e.date}"${e.endDate ? ` data-end-date="${e.endDate}"` : ''}${e.schedule ? ' data-schedule="true"' : ''}><summary><time datetime="${e.date}"><b>${p.day}</b><i>/${p.month}</i><small>${p.dow}</small></time><span><strong>${escape(e.title)}</strong><small>${escape(meta)}</small></span></summary><p>${escape(e.desc)}</p><p><a class="eventLink" data-event="${escape(e.id)}" href="${eventUrl(e)}">Δες την εκδήλωση ↗</a>${e.article && storyPaths.has(e.article.href) ? ` · <a class="eventStory" href="${escape(e.article.href)}">Διάβασε την ιστορία: ${escape(e.article.title)} ↗</a>` : ''}</p></details>`;
     }).join(''));
     $('script').each((_, el) => {
       const code = $(el).html() || '';
@@ -321,8 +356,8 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     // Serve the full event in the HTML. The shared noindex page only handles
     // old bookmarks in local previews and the calendar's daily summaries.
     const details = (e: EventItem) => ({
-      id: e.id, date: e.date, title: e.title, long: eventParts(e).long,
-      hour: e.time || 'Υπό επιβεβαίωση', place: e.place, price: e.price, desc: e.desc,
+      id: e.id, date: e.date, title: e.title, long: eventDateLabel(e),
+      hour: e.schedule || e.time || 'Υπό επιβεβαίωση', place: e.place, price: e.price, desc: e.desc,
       organizer: e.organizer || '', article: e.article && storyPaths.has(e.article.href) ? e.article : null,
     });
     if (event) {
@@ -336,8 +371,32 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
       if (item.article) {
         $('.eventStory').removeAttr('hidden').find('a').attr('href', item.article.href).text(`Διάβασε την ιστορία: ${item.article.title} ↗︎`);
       }
-      $('.backEvents').attr('href', `/events/?view=month&anchor=${item.date}&day=${item.date}#event-${item.id}`);
-      $('.detailBody').attr({ 'data-id': item.id, 'data-date': item.date });
+      // Οι χριστουγεννιάτικες εκδηλώσεις φέρνουν τα περισσότερα κλικ από την Google: στέλνουν τον αναγνώστη και στον οδηγό των γιορτών.
+      const hub = '/culture/xristougenna-drama-oneiroupoli/';
+      if (event.christmas && storyPaths.has(hub) && item.article?.href !== hub) {
+        $('.eventStory').last().after(`<p class="eventStory eventGuide"><a href="${hub}">Όλος ο οδηγός: Χριστούγεννα στη Δράμα, με ωράριο, παγοδρόμιο και Πρωτοχρονιά ↗︎</a></p>`);
+      }
+      // Από το Google έρχονται και σε εκδηλώσεις που πέρασαν: σημάδι «Έγινε» και οι επόμενες εκδηλώσεις, για να μη φύγει ο αναγνώστης.
+      // Οι σελίδες χτίζονται στο deploy, οπότε το τι έχει περάσει το ξαναελέγχει και ο browser.
+      const eventEnd = event.endDate || event.date;
+      const doneLabel = (() => { const { day, month } = eventParts({ ...event, date: eventEnd }); return `${day}/${Number(month)}`; })();
+      $('.ename').after(`<p class="eventDone" data-end="${eventEnd}"${eventEnd < athensToday() ? '' : ' hidden'}>Η εκδήλωση έγινε στις ${doneLabel}. <a href="#next-events">Δες τι παίζει τις επόμενες μέρες ↓</a></p>`);
+      const nextEvents = individualEvents.filter(e => e.id !== event.id && (e.endDate || e.date) >= athensToday()).slice(0, 12);
+      const nextItems = nextEvents.map(e => {
+        const { day, month, dow } = eventParts(e);
+        const meta = [e.schedule || e.time, e.place].filter(Boolean).join(' · ');
+        // Ό,τι κρατά πολλές μέρες και έχει ήδη ξεκινήσει δείχνει «έως» και την τελευταία μέρα.
+        const ongoing = e.endDate && e.date < athensToday() ? eventParts({ ...e, date: e.endDate }) : null;
+        const when = ongoing ? `<b>έως ${ongoing.day}/${ongoing.month}</b>` : `<b>${day}/${month}</b> ${dow.slice(0, 3)}`;
+        return `<li data-end="${e.endDate || e.date}"><time datetime="${e.date}">${when}</time><span><a href="${eventUrl(e)}">${escape(e.title)}</a><small>${escape(meta)}</small></span></li>`;
+      }).join('');
+      $('.detailBody').append(`<section class="nextEvents" id="next-events"><h2>Τι παίζει τις επόμενες μέρες</h2><ol>${nextItems}</ol><p><a href="/events/">Όλες οι εκδηλώσεις στη Δράμα ↗︎</a></p></section>`);
+      $('head').append(`<style>.eventDone{margin:10px 0 18px;padding:12px 14px;background:color-mix(in srgb,#7a9ea6 18%,#f5f0e8);border-left:3px solid #3f6068;font-size:.95rem}.eventDone a{font-weight:600}.nextEvents{margin-top:44px;padding-top:22px;border-top:1px solid #2b2b2b33}.nextEvents h2{font-size:1.35rem;margin:0 0 14px}.nextEvents ol{list-style:none;margin:0 0 16px;padding:0}.nextEvents li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid #2b2b2b1a}.nextEvents li:nth-child(n+4){display:none}.nextEvents time{flex:0 0 74px;font-size:.9rem}.nextEvents span{display:flex;flex-direction:column}.nextEvents small{opacity:.75}</style>`);
+      $('body').append(`<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});const d=document.querySelector('.eventDone');if(d)d.hidden=d.dataset.end>=t;const s=document.querySelector('.nextEvents');if(!s)return;let n=0;for(const li of s.querySelectorAll('li')){const show=li.dataset.end>=t&&n<3;if(show)n++;li.style.display=show?'flex':'none'}if(!n)s.querySelector('ol').remove()})()</script>`);
+      const today = athensToday();
+      const calendarDate = event.endDate && item.date <= today && event.endDate >= today ? today : item.date;
+      $('.backEvents').attr('href', `/events/?view=month&anchor=${calendarDate}&day=${calendarDate}#event-${item.id}`);
+      $('.detailBody').attr({ 'data-id': item.id, 'data-date': calendarDate });
     } else {
       const data = Object.fromEntries(allEvents.map(e => [e.id, details(e)]));
       $('.detailBody').after(`<script id="agenda-details" type="application/json">${jsSafe(data)}</script>`);
@@ -351,13 +410,17 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     $('.journal').addClass(isPeople ? 'peopleStory' : 'cultureStory').attr('data-journal', story.category);
     // Σειρά του more People (π.χ. NO DRAMA) δίπλα στον κόσμο.
     const series = isPeople && story.kicker && !/^more people$/i.test(story.kicker) ? ` · ${escape(story.kicker)}` : '';
-    $('.coverInner > small').html((isPeople ? '<em>more</em> People' : '<em>more</em> Culture') + series);
+    const isGuide = worldOf(story) === 'guides';
+    const guideTopic = story.kicker?.replace(/^Οδηγός\s*·\s*/, '');
+    const guideLabel = guideTopic ? `Οδηγοί · ${escape(guideTopic)}` : 'Οδηγοί';
+    $('.coverInner > small').html((isGuide ? guideLabel : isPeople ? '<em>more</em> People' : '<em>more</em> Culture') + series);
     if (!isPeople) {
       $('.storyPitch').remove();
-      $('.discoverMore').attr('href', '/culture/');
-      $('.discoverMore small').html('<em>more</em> Culture');
-      $('.discoverMore strong').text('Ανακάλυψε κι άλλες ιστορίες της πόλης ↗');
+      $('.discoverMore').attr('href', isGuide ? '/guides/' : '/culture/');
+      $('.discoverMore small').html(isGuide ? 'Οδηγοί' : '<em>more</em> Culture');
+      $('.discoverMore strong').text(isGuide ? 'Δες κι άλλους οδηγούς για τη Δράμα ↗' : 'Ανακάλυψε κι άλλες ιστορίες της πόλης ↗');
     }
+    if (isGuide) $('.folioJ a').attr('href', '/guides/').text('← Οι Οδηγοί');
     $('.discoverMore > img').remove();
     title = story.seo.title;
     description = story.seo.description;
@@ -373,6 +436,7 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     $('.opening,.contactSheet,.closing,.recipe').remove();
     $('.noteJ').before(blocksHtml(story));
     if (story.blocks.some(b => b.items.some(i => i.type === 'agenda'))) $('body').append(AGENDA_SCRIPT);
+    if (story.blocks.some(b => b.items.some(i => i.type === 'eleftheria'))) $('body').append(ELEFTHERIA_SCRIPT);
     if (story.blocks.some(b => b.items.some(i => i.type === 'cinema'))) $('body').append(CINEMA_SCRIPT);
     if (story.credit) $('.leadJ').after(`<p class="creditJ">${escape(story.credit)}</p>`);
     if (story.disclaimer) $('.noteJ').text(story.disclaimer); else $('.noteJ').remove();
@@ -453,7 +517,7 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     $('#weekend').append(`<script type="application/json" id="weekend-data">${jsSafe(data)}</script>`);
     // «Νέες περιπλανήσεις»: τρία πραγματικά άρθρα, πρώτα όσα έχουν ήδη φωτογραφία.
     // Το «MORE DRAMA, less drama» (το άτυπο About) είναι στο κεντρικό feature, άρα όχι και εδώ.
-    const others = stories.filter(s => worldOf(s) !== 'people' && s.slug !== ABOUT_SLUG);
+    const others = stories.filter(s => !['people', 'guides'].includes(worldOf(s)) && s.slug !== ABOUT_SLUG);
     const wander = [...others.filter(s => !s.cover.placeholder), ...others.filter(s => s.cover.placeholder)].slice(0, 3);
     // Η συνέντευξη της Βασιλικής μπαίνει στις περιπλανήσεις, στη θέση των καραβακιών (ή πρώτη, αν δεν υπάρχουν).
     if (featureStory && aboutStory) {
@@ -469,8 +533,22 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     if (wander[2]) $('.cutwater').replaceWith(`<figure class="cutwaterStory"><div class="waterCrop">${wanderImage(wander[2])}</div>${wanderCaption(wander[2])}</figure>`);
     else $('.cutwater').remove();
     if (!wander.length) $('.cutpage').remove();
-    // «more to Explore»: όλα τα πραγματικά άρθρα, ως κανονικοί σύνδεσμοι.
-    $('#latest-blog .rail').html(stories.map(s => `<li><a class="readCard" href="${storyUrl(s)}"><span class="picture">${imageHtml(s.cover)}</span><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])} · ${escape(s.displayDate)}</small><strong>${escape(s.title)}</strong></a></li>`).join(''));
+    // «more to Explore»: βάλε ψηλά τα καινούρια και τα επίκαιρα άρθρα.
+    // Κάθε δημοσίευση ή εποχική επικαιροποίηση ανανεώνει αυτή τη σειρά.
+    const homePriority = [
+      'piges-agias-varvaras-drama',
+      ...(today <= '2027-01-03' ? [
+        'drama-choris-aftokinito',
+        'xristougenna-drama-oneiroupoli',
+        'programma-oneiroupolis-drama',
+        'oneiroupoli-drama-dorean-draseis',
+      ] : []),
+      ...(today <= '2026-12-25' ? ['dora-apo-ti-drama'] : []),
+      'marmarino-spiti-drama',
+    ];
+    const homeRank = new Map(homePriority.map((slug, index) => [slug, index]));
+    const homeStories = [...stories].sort((a, b) => (homeRank.get(a.slug) ?? homeRank.size) - (homeRank.get(b.slug) ?? homeRank.size));
+    $('#latest-blog .rail').html(homeStories.map(s => `<li><a class="readCard" href="${storyUrl(s)}"><span class="picture">${imageHtml(s.cover)}</span><small>${escape(s.kicker || WORLD_NAMES[worldOf(s)])} · ${escape(s.displayDate)}</small><strong>${escape(s.title)}</strong></a></li>`).join(''));
     $('#reader').remove();
     $('footer').first().html('<a href="/contact/">Συνεργασίες</a> · Τα φωτογραφικά κοντινά των διαθέσεων δημιουργήθηκαν με AI. Φωτογραφία: <a href="https://commons.wikimedia.org/wiki/File:Agia_Varvara_Park_and_Saint_Barbara_Church_in_Drama.jpg">Мико / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Περικοπή και σκίαση.');
     $('body').append('<script src="/wanderings-type.js"></script><script src="/home-type.js"></script>');
@@ -479,12 +557,9 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     tip.children('details, .checkrow, button, small, output').wrapAll('<div class="tipActions"></div>');
     const intro = $('#community .communitygrid > div').first().addClass('tipIntro');
     tip.prepend(intro);
-    const moods = ['kids', 'wine', 'coffee', 'shops', 'rain', 'free'];
-    $('#mood-list .mood').each((i, el) => {
-      const item = $(el);
-      const label = item.clone().children().remove().end().text().trim();
-      item.replaceWith(`<a class="mood" href="/guides/#${moods[i]}">${item.children('span').toString()}<b class="moodLabel">${escape(label)} ↗</b></a>`);
-    });
+    // Οι κατηγορίες των οδηγών στην αρχική: ίδιες με τη σελίδα /guides/.
+    $('#mood-list').html(GUIDE_MOODS.map(m => `<a class="mood" href="/guides/#${m.id}"><span><img alt="${escape(m.alt)}" width="${m.size}" height="${m.size}" src="${m.img}"></span><b class="moodLabel">${escape(m.label)} ↗</b></a>`).join(''));
+    $('#city-guides .moodGuide').remove();
     $('script').each((_, el) => {
       const code = $(el).html() || '';
       $(el).html(code.replace(/for\(const mood of document\.querySelectorAll\('\.mood'\)\).*?;\n/, '')
