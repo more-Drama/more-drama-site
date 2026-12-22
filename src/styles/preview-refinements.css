@@ -730,3 +730,7 @@ img.naturalPhoto{aspect-ratio:var(--ar,auto)!important;height:auto!important;obj
 .journal .tlRed .tlMark{filter:brightness(0) invert(.96)}
 .journal .tlRed a,.journal .tlRed a:visited{color:#fff!important;text-decoration-color:rgba(255,255,255,.75)!important}
 .journal .tlRed strong{color:#fff}
+/* Μετά από γραμμή χρόνου: το πρόγραμμα της Ελευθερίας στο κόκκινο του carousel. */
+.journal .timeline ~ .opening .agendaNow.eleftheriaAgenda{background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.12) 0 2px,transparent 3px) 0 0/46px 46px,linear-gradient(160deg,#c24b33,#b9452f 60%,#a33b27);box-shadow:inset 0 0 0 2px #f5f0e8,inset 0 0 0 6px #b9452f,inset 0 0 0 7px rgba(245,240,232,.6)}
+.journal .timeline ~ .opening .eleftheriaAgenda h3,.journal .timeline ~ .opening .eleftheriaAgenda time,.journal .timeline ~ .opening .eleftheriaAgenda .elSource a{color:#fff3dc!important}
+.journal .timeline ~ .opening .eleftheriaAgenda li{border-color:rgba(255,243,220,.3)}
