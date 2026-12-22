@@ -136,20 +136,30 @@ const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',
 const shortDate = d => { const [,m,day] = d.split('-'); return +day+'/'+(+m); };
 const dateRange = (a,b) => a.slice(0,7) === b.slice(0,7) ? `${+a.slice(8)}–${shortDate(b)}` : `${shortDate(a)}–${shortDate(b)}`;
 export const athensDate = () => new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});
-export function eleftheriaHtml(today = athensDate()) {
+const addDays = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+// days = προαιρετικό παράθυρο ημερών από σήμερα (π.χ. 3 = σήμερα και οι δύο επόμενες).
+// Χωρίς days δείχνει όλο το πρόγραμμα που δεν έχει περάσει.
+export function eleftheriaHtml(today = athensDate(), days) {
+  const limit = days ? addDays(today, days - 1) : '';
   const section = (title, rows, note = '') => {
-    const active = rows.filter(r => r.end >= today);
+    const active = rows.filter(r => r.end >= today && (!limit || r.start <= limit));
     if (!active.length) return '';
-    return `<section class="elSection"><h3>${esc(title)}</h3>${note ? `<p class="elNote">${esc(note)}</p>` : ''}<ol>${active.map(r => `<li data-end="${r.end}"><div class="elWhen"><time datetime="${r.start}">${r.start === r.end ? shortDate(r.start) : dateRange(r.start,r.end)}</time>${r.time ? `<span>${esc(r.time)}</span>` : ''}</div><div>${esc(r.text)}</div></li>`).join('')}</ol></section>`;
+    return `<section class="elSection"><h3>${esc(title)}</h3>${note ? `<p class="elNote">${esc(note)}</p>` : ''}<ol>${active.map(r => `<li data-start="${r.start}" data-end="${r.end}"><div class="elWhen"><time datetime="${r.start}">${r.start === r.end ? shortDate(r.start) : dateRange(r.start,r.end)}</time>${r.time ? `<span>${esc(r.time)}</span>` : ''}</div><div>${esc(r.text)}</div></li>`).join('')}</ol></section>`;
   };
   const sections = [
     section('Εκδηλώσεις', events.map(([start,time,text]) => ({start,end:start,time,text}))),
     section('Σαββατοκύριακα γευσιγνωσίας', tasting.map(([start,end,text]) => ({start,end,text}))),
     section('Εκθέσεις', exhibits.map(([start,end,text]) => ({start,end,text})), 'Ώρες λειτουργίας: 11:00–13:00 και 17:30–20:30'),
   ].join('');
+  if (days) {
+    return `<section id="epomenes-meres-eleftheria" class="agendaNow eleftheriaAgenda elSoon" aria-labelledby="titlos-epomenes-meres-eleftheria" data-eleftheria data-days="${days}"><div class="agHead"><h2 id="titlos-epomenes-meres-eleftheria" class="elTitle">Τις επόμενες ${days} μέρες στην Ελευθερία</h2><p class="elNote"><strong>Δωρεάν συμμετοχή σε όλες τις δράσεις</strong></p></div>${sections}<p class="elEmpty"${sections?' hidden':''}>Δεν υπάρχει δράση στην Ελευθερία αυτές τις μέρες.</p><p class="elSource"><a href="#programma-eleftherias">Όλο το πρόγραμμα, πιο κάτω ↓</a></p></section>`;
+  }
   return `<section id="programma-eleftherias" class="agendaNow eleftheriaAgenda" aria-labelledby="titlos-programmatos-eleftherias" data-eleftheria><div class="agHead"><h2 id="titlos-programmatos-eleftherias" class="elTitle">Πρόγραμμα στην Ελευθερία</h2><p class="agRange">Πολιτιστικό Κέντρο Ελευθερία · 11/12/2026–3/1/2027</p><p class="elNote"><strong>Δωρεάν συμμετοχή σε όλες τις δράσεις</strong></p></div>${sections}<p class="elEmpty"${sections?' hidden':''}>Το πρόγραμμα της Ελευθερίας ολοκληρώθηκε για φέτος.</p><p class="elSource">Πηγή: αφίσα προγράμματος του Πολιτιστικού Κέντρου · <a href="${SOURCE}" target="_blank" rel="noopener">Ονειρούπολη</a>. Το πρόγραμμα ενδέχεται να τροποποιηθεί. <a href="/events/">Δες όλες τις εκδηλώσεις στην ατζέντα</a>.</p></section>`;
 }
-export const ELEFTHERIA_SCRIPT = `<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});for(const box of document.querySelectorAll('[data-eleftheria]')){box.querySelectorAll('li[data-end]').forEach(row=>{if(row.dataset.end<t)row.remove()});box.querySelectorAll('.elSection').forEach(section=>{if(!section.querySelector('li'))section.remove()});box.querySelector('.elEmpty').hidden=!!box.querySelector('.elSection')}})()</script>`;
+// Η σελίδα χτίζεται μία φορά. Στον browser το script κρύβει όσα πέρασαν· στο κουτί «επόμενες μέρες»
+// ξαναγεμίζει τις γραμμές από το πλήρες πρόγραμμα της ίδιας σελίδας (αν υπάρχει) και κρατά μόνο όσες
+// πέφτουν στο παράθυρο, ώστε να μένει σωστό και τις μέρες μετά το build.
+export const ELEFTHERIA_SCRIPT = `<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});const add=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};const full=document.getElementById('programma-eleftherias');for(const box of document.querySelectorAll('[data-eleftheria]')){const n=+box.dataset.days||0;const lim=n?add(t,n-1):'';if(n&&full){box.querySelectorAll('.elSection').forEach(s=>s.remove());const anchor=box.querySelector('.elEmpty');full.querySelectorAll('.elSection').forEach(fs=>box.insertBefore(fs.cloneNode(true),anchor))}box.querySelectorAll('li[data-end]').forEach(row=>{if(row.dataset.end<t||(lim&&row.dataset.start>lim))row.remove()});box.querySelectorAll('.elSection').forEach(section=>{if(!section.querySelector('li'))section.remove()});box.querySelector('.elEmpty').hidden=!!box.querySelector('.elSection')}})()</script>`;
 
 export const ELEFTHERIA_PLACE = 'Πολιτιστικό Κέντρο Ελευθερία';
 const baseEvent = {
