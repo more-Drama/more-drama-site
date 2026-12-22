@@ -7,12 +7,30 @@ const publicHost = new URL(SITE_ORIGIN).hostname;
 const publicNewsletterPaths = new Set([NEWSLETTER_PATH.slice(0, -1), NEWSLETTER_PATH, '/newsletter.js', '/media/more-drama-logo-white-color.png', '/favicon.ico']);
 const intakePaths = new Set(['/api/forms', '/api/forms/config']);
 const contactPagePaths = new Set([CONTACT_PATH.slice(0, -1), CONTACT_PATH]);
+// These Oneiroupoli listings were merged into the organisers' event pages.
+const mergedEventIds = new Map([
+  ['oneiroupoli-2026-12-19-1800-p2', 'christougenniatiki-giorti-mylopotamou-2026-12-19'],
+  ['oneiroupoli-2026-12-26-1700', 'non-christmas-special-cine-alexandros-2026-12-26'],
+]);
 const publicContactAssets = new Set([
   '/form-intake.js',
   '/media/4ad7cb9f3c490269.ttf', '/media/ce3ff2cd19cea5ef.ttf', '/media/d72970860d190dd0.ttf',
   '/media/epicheirimatias-anoigei-katastima.png', '/media/more-partners-gyrisma-katastima.png',
   '/media/proetoimasia-ekdilosis-trapezi-karekles.png', '/media/schediasmos-paketou-provolis.png',
 ]);
+
+function eventRedirectTarget(url) {
+  const legacy = url.pathname === '/event/' || url.pathname === '/event';
+  const id = legacy ? url.searchParams.get('id') : /^\/events\/([^/]+)\/?$/.exec(url.pathname)?.[1];
+  // Only the shared detail page accepts arbitrary published IDs. Standalone
+  // paths redirect exclusively on an exact match to a retired ID.
+  const slug = mergedEventIds.get(id) ?? (legacy ? id : null);
+  if (!slug || slug.startsWith('oneiroupoli-programma-') || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
+  const target = new URL(`/events/${slug}/`, SITE_ORIGIN);
+  target.search = url.search;
+  if (legacy) target.searchParams.delete('id');
+  return target;
+}
 
 function publicPage(request, response, { contactOnly = false, analytics = false } = {}) {
   if (request.method !== 'GET' || !response.ok || !response.headers.get('Content-Type')?.includes('text/html')) return response;
@@ -48,18 +66,11 @@ export default {
     if (publicSite && read && url.pathname === '/events/' && /^\?view=(week|weekend|month)$/.test(url.search)) {
       return Response.redirect(SITE_ORIGIN + '/events/#' + url.search.slice(1), 301);
     }
-    // Only redirect legacy IDs that resolve to an actual published asset.
-    // The daily schedules still use the shared, non-indexed detail page.
-    if (publicSite && read && (url.pathname === '/event/' || url.pathname === '/event')) {
-      const id = url.searchParams.get('id');
-      if (id && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && !id.startsWith('oneiroupoli-programma-')) {
-        const target = new URL(`/events/${id}/`, SITE_ORIGIN);
+    if (publicSite && read && url.pathname.startsWith('/event')) {
+      const target = eventRedirectTarget(url);
+      if (target) {
         const page = await env.ASSETS.fetch(new Request(target, { method: 'HEAD' }));
-        if (page.status === 200) {
-          url.searchParams.delete('id');
-          target.search = url.search;
-          return Response.redirect(target.href, 301);
-        }
+        if (page.status === 200) return Response.redirect(target.href, 301);
       }
     }
     const publicContact = onProduction && env.PUBLIC_CONTACT === 'true' && formsReady(env) && env.FORM_MAIL?.send;
