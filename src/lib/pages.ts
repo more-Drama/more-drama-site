@@ -131,8 +131,40 @@ function cinemaHtml() {
   return `<div class="cinemaNow" data-cinema data-start="${weekStart}" data-end="${weekEnd}"><div class="cnHead"><p class="cnKicker">Αυτό το Σαββατοκύριακο στο Ολύμπια</p><p class="cnRange">${dayLabel(weekend[0]).replace(/ [Α-Ωα-ωάέήίόύώϊϋΐΰ]+$/, '')} – ${dayLabel(weekend[2])}</p></div><div class="cnDays">${days.map(section).join('')}</div>${odd ? `<ul class="cnOdd">${odd}</ul>` : ''}<p class="cnStale" hidden>Το πρόγραμμα της νέας εβδομάδας ανεβαίνει κάθε Πέμπτη. Μέχρι να το δούμε εδώ, ρίξε μια ματιά στο <a href="${escape(source)}">freecinema.gr</a>.</p><p class="cnSource">Πηγή: <a href="${escape(source)}">freecinema.gr</a> · Τηλέφωνο Ολύμπια: <a href="tel:+30${OLYMPIA_PHONE.replace(/\s/g, '')}">${OLYMPIA_PHONE}</a>. Οι ώρες μπορεί να αλλάξουν, καλό είναι ένα τηλέφωνο πριν ξεκινήσεις.</p></div>`;
 }
 const CINEMA_SCRIPT = `<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});for(const box of document.querySelectorAll('[data-cinema]')){const days=[...box.querySelectorAll('.cnDay')];const k=box.querySelector('.cnKicker'),r=box.querySelector('.cnRange');if(t>box.dataset.end){days.forEach(s=>s.hidden=true);r.textContent='';k.textContent='Το σινεμά της εβδομάδας στο Ολύμπια';box.querySelector('.cnStale').hidden=false;continue}const wk=days.filter(s=>{const i=Math.round((new Date(s.dataset.date)-new Date(box.dataset.start))/864e5);return i>=1&&i<=3});let show=wk.filter(s=>s.dataset.date>=t);if(!show.length){show=days.filter(s=>s.dataset.date>=t);k.textContent='Μέχρι την Τετάρτη στο Ολύμπια';r.textContent=''}days.forEach(s=>s.hidden=!show.includes(s))}})()</script>`;
+// Στάση γραμμής χρόνου: στη μία πλευρά η χρονιά (πινελιά), η χειρόγραφη φράση και η εικόνα,
+// στην άλλη το κείμενο. Στο κινητό η γραμμή πάει στην αριστερή άκρη και όλα μπαίνουν σε μία στήλη.
+function timelineStopHtml(block: Story['blocks'][number], index: number) {
+  const text: string[] = [];
+  const pictures: string[] = [];
+  for (const item of block.items) {
+    if (item.type === 'image') {
+      pictures.push(`<figure>${imageHtml(item.image)}<figcaption>${escape(item.image.caption)}</figcaption></figure>`);
+    } else if (item.type === 'heading') {
+      text.push(`<h2>${escape(item.text)}</h2>`);
+    } else if (item.type === 'paragraph') {
+      text.push(`<p class="answer">${inline(item.text)}</p>`);
+    } else if (item.type === 'callout') {
+      text.push(`<aside class="storyCallout"><p class="answer">${inline(item.text)}</p></aside>`);
+    }
+  }
+  const year = block.year ? escape(block.year) : '';
+  const yearArt = block.yearImage
+    ? `<img class="tlYearArt" src="${escape(block.yearImage)}" alt="" width="500" height="240" loading="lazy"><span class="tlSr">${year}</span>`
+    : year;
+  const side = `<div class="tlSide">${year ? `<p class="tlYear">${yearArt}</p>` : ''}${block.label ? `<p class="tlLabel">${escape(block.label)}</p>` : ''}${pictures.join('')}</div>`;
+  const classes = ['tlStop', index % 2 ? 'tlB' : 'tlA', block.dark ? 'tlDark' : ''].filter(Boolean).join(' ');
+  return `<section class="${classes}"><span class="tlMark" aria-hidden="true"></span>${side}<div class="tlText">${text.join('')}</div></section>`;
+}
+
 function blocksHtml(story: Story) {
-  return story.blocks.map(block => {
+  let stop = 0;
+  return story.blocks.map((block, i) => {
+    if (block.layout === 'timeline') {
+      const prev = story.blocks[i - 1]?.layout === 'timeline';
+      const next = story.blocks[i + 1]?.layout === 'timeline';
+      if (!prev) stop = 0;
+      return `${prev ? '' : '<div class="timeline">'}${timelineStopHtml(block, stop++)}${next ? '' : '</div>'}`;
+    }
     if (block.layout === 'recipe') return recipeHtml(block);
     const text: string[] = [];
     const pictures: string[] = [];
