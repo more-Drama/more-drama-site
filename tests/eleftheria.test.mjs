@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { eleftheriaEvents, eleftheriaHtml } from '../src/lib/eleftheria-agenda.mjs';
-test('the 25 poster entries become unique calendar records, one per activity', () => {
+test('the 26 poster entries become unique calendar records, one per activity', () => {
   const all = eleftheriaEvents();
-  assert.equal(all.length,25);
-  assert.equal(new Set(all.map(e=>e.id)).size,25);
+  assert.equal(all.length,26);
+  assert.equal(new Set(all.map(e=>e.id)).size,26);
   assert.equal(all.filter(e=>e.endDate).length,7);
   assert.equal(all.filter(e=>e.schedule).length,5);
   assert.ok(all.every(e=>e.source && e.article && e.price==='Δωρεάν'));
