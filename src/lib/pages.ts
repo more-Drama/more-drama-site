@@ -408,6 +408,11 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
       if (event.christmas && storyPaths.has(hub) && item.article?.href !== hub) {
         $('.eventStory').last().after(`<p class="eventStory eventGuide"><a href="${hub}">Όλος ο οδηγός: Χριστούγεννα στη Δράμα, με ωράριο, παγοδρόμιο και Πρωτοχρονιά ↗︎</a></p>`);
       }
+      // Όσα γίνονται στην Ελευθερία στέλνουν τον αναγνώστη και στην ιστορία του κτιρίου.
+      const venueStory = '/culture/kafeneio-eleftheria-drama/';
+      if (event.id.startsWith('eleftheria-') && storyPaths.has(venueStory)) {
+        $('.eventStory').last().after(`<p class="eventStory eventVenue"><a href="${venueStory}">Ο χώρος: η ιστορία του Καφενείου Ελευθερία ↗︎</a></p>`);
+      }
       // Από το Google έρχονται και σε εκδηλώσεις που πέρασαν: σημάδι «Έγινε» και οι επόμενες εκδηλώσεις, για να μη φύγει ο αναγνώστης.
       // Οι σελίδες χτίζονται στο deploy, οπότε το τι έχει περάσει το ξαναελέγχει και ο browser.
       const eventEnd = event.endDate || event.date;
