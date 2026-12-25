@@ -736,3 +736,35 @@ img.naturalPhoto{aspect-ratio:var(--ar,auto)!important;height:auto!important;obj
 .journal .timeline ~ .opening .agendaNow.eleftheriaAgenda{background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.12) 0 2px,transparent 3px) 0 0/46px 46px,linear-gradient(160deg,#c24b33,#b9452f 60%,#a33b27);box-shadow:inset 0 0 0 2px #f5f0e8,inset 0 0 0 6px #b9452f,inset 0 0 0 7px rgba(245,240,232,.6)}
 .journal .timeline ~ .opening .eleftheriaAgenda h3,.journal .timeline ~ .opening .eleftheriaAgenda time,.journal .timeline ~ .opening .eleftheriaAgenda .elSource a{color:#fff3dc!important}
 .journal .timeline ~ .opening .eleftheriaAgenda li{border-color:rgba(255,243,220,.3)}
+
+/* Πρόγραμμα σε κουτί, σε όλο το πλάτος του άρθρου (SMJ 25/12/2026) */
+.journal .progBox{background:#fffdf8;border:1px solid rgba(32,38,40,.14);border-top:5px solid #b9452f;border-radius:14px;padding:clamp(22px,3.4vw,44px);box-shadow:0 10px 28px rgba(43,43,43,.07)}
+.journal .progBox h2{margin:0 0 10px}
+.journal .progBox .progLead{margin:0 0 18px;max-width:none;font-size:16.5px;line-height:1.6}
+.journal .progBox ol{list-style:none;margin:0;padding:0}
+.journal .progBox li{display:grid;grid-template-columns:130px 1fr auto;gap:24px;align-items:center;padding:15px 0;border-top:1px solid rgba(32,38,40,.13)}
+.journal .progBox time b{display:block;font:400 28px/1.1 Georgia,serif;color:#a33b27}
+.journal .progBox small{display:block;font:14.5px/1.45 Arial,sans-serif;color:#55605f;margin-top:3px}
+.journal .progBox li strong{font:400 20px/1.3 Georgia,serif}
+.journal .progBox li a,.journal .progBox p a{color:#234d57;text-decoration:underline;text-underline-offset:4px}
+.journal .progBox .progTime{font:700 17px/1.3 Arial,sans-serif;color:#292d2c;text-align:right}
+.journal .progBox .progNote{margin:0;padding-top:18px;border-top:1px solid rgba(32,38,40,.13);font-size:16px;line-height:1.6}
+.journal .progGrid{border-top-color:#3f6068}
+.journal .progGrid table{width:100%;border-collapse:collapse;font:16px/1.5 Arial,sans-serif}
+.journal .progGrid th,.journal .progGrid td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1px solid rgba(32,38,40,.13);font-weight:400}
+.journal .progGrid thead th{font:700 15px/1.4 Arial,sans-serif;color:#3f6068;border-top:0}
+.journal .progGrid tbody th{font:400 20px/1.3 Georgia,serif;width:24%}
+@media(max-width:640px){
+  .journal .progBox{padding:22px 18px}
+  .journal .progBox li{grid-template-columns:84px 1fr;gap:4px 14px;align-items:start}
+  .journal .progBox time{grid-row:span 2}
+  .journal .progBox time b{font-size:24px}
+  .journal .progBox .progTime{grid-column:2;text-align:left;font-size:16px}
+  .journal .progGrid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .journal .progGrid table,.journal .progGrid tbody,.journal .progGrid tr,.journal .progGrid td,.journal .progGrid tbody th{display:block;width:auto}
+  .journal .progGrid tr{border-top:1px solid rgba(32,38,40,.13);padding:14px 0}
+  .journal .progGrid tbody th,.journal .progGrid td{border:0;padding:0}
+  .journal .progGrid td{margin-top:7px;display:grid;grid-template-columns:96px 1fr;gap:10px}
+  .journal .progGrid td.isEmpty{display:none}
+  .journal .progGrid td::before{content:attr(data-day);font-weight:700;color:#3f6068}
+}
