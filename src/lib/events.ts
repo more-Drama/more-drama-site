@@ -25,7 +25,8 @@ for (const date of [...new Set(program.filter(p => !p.parallel).map(p => p.date)
   });
 }
 for (const p of program.filter(p => p.title)) {
-  if (manual.some(e => e.date === p.date && e.time === p.time)) continue;
+  // Μόνο καταχωρίσεις με christmas είναι η ίδια εκδήλωση. Μια άσχετη με ίδια μέρα και ώρα (π.χ. Προσοτσάνη 31/12) δεν κρύβει το πρόγραμμα.
+  if (manual.some(e => e.christmas && e.date === p.date && e.time === p.time)) continue;
   programEvents.push({
     id: `oneiroupoli-${p.date}-${slugTime(p.time)}${p.parallel ? '-p' + program.filter(q => q.parallel && q.date === p.date).indexOf(p) : ''}`,
     date: p.date, time: p.time, title: p.title!, place: p.place, price: 'Δωρεάν', organizer: p.parallel ? 'Παράλληλη εκδήλωση της Ονειρούπολης' : 'Δήμος Δράμας',
