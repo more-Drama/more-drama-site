@@ -75,6 +75,14 @@ const stories = defineCollection({
           date: z.string().optional(), day: z.string(), month: z.string().optional(), weekday: z.string().optional(),
           title: z.string(), meta: z.string().optional(), text: z.string(),
         })).min(1) }),
+        // Πρόγραμμα σε κουτί, σε όλο το πλάτος του άρθρου: μία γραμμή ανά εκδήλωση, με link στη σελίδα της στα Events.
+        z.object({ type: z.literal('programme'), title: z.string(), text: z.string().optional(), note: z.string().optional(), rows: z.array(z.object({
+          date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), time: z.string().optional(), title: z.string(), place: z.string(), href: z.string().optional(),
+        })).min(1) }),
+        // Πίνακας σε κουτί: μία γραμμή ανά μέρος, μία στήλη ανά μέρα. Στο κινητό κάθε γραμμή γίνεται κάρτα.
+        z.object({ type: z.literal('dayGrid'), title: z.string(), text: z.string().optional(), days: z.array(z.string()).min(1), rows: z.array(z.object({
+          name: z.string(), sub: z.string(), cells: z.array(z.string()),
+        })).min(1) }),
         z.object({ type: z.literal('recipe'), title: z.string(), ingredients: z.array(z.string()).min(1), steps: z.array(z.string()).min(1) }),
       ])),
     })),
