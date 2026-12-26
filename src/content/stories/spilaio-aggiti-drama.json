@@ -22,12 +22,12 @@
   },
   "disclaimer": "Ώρες, τιμές και βαθμολογίες όπως ήταν δημοσιευμένες τον Δεκέμβριο του 2026. Το σπήλαιο μπορεί να κλείσει όταν ανεβαίνει το ποτάμι.",
   "cover": {
-    "src": "/media/spilaio-aggiti-drama-aithousa-trochou.webp",
-    "alt": "Ο παλιός υδραυλικός τροχός μέσα στο Σπήλαιο Αγγίτη στη Δράμα, με το ποτάμι να τρέχει ορμητικά μπροστά του",
-    "caption": "Η Αίθουσα του Τροχού. Πηγή: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας",
-    "width": 900,
-    "height": 600,
-    "focus": "40% 50%"
+    "src": "/media/spilaio-aggiti-drama-diadromos-stalaktites.webp",
+    "alt": "Ο διάδρομος πάνω από το υπόγειο ποτάμι στο Σπήλαιο Αγγίτη στη Δράμα, ανάμεσα σε φωτισμένους σταλακτίτες",
+    "caption": "Ο διάδρομος πάνω από το ποτάμι. Πηγή: Σπήλαιο Αγγίτη (caveaggitis.gr) / © Prosotsani 2015",
+    "width": 1200,
+    "height": 801,
+    "focus": "50% 55%"
   },
   "blocks": [
     {
@@ -78,11 +78,11 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/spilaio-aggiti-drama-tetragono.webp",
-            "alt": "Ο διάδρομος με τα κάγκελα πάνω από το υπόγειο ποτάμι στο Σπήλαιο Αγγίτη",
-            "caption": "Πάνω από το ποτάμι",
-            "width": 786,
-            "height": 786,
+            "src": "/media/spilaio-aggiti-drama-antanaklasi-nero.webp",
+            "alt": "Σταλακτίτες που καθρεφτίζονται στα ήρεμα νερά του υπόγειου ποταμού στο Σπήλαιο Αγγίτη",
+            "caption": "Το ποτάμι, σε ήσυχη μέρα",
+            "width": 750,
+            "height": 750,
             "natural": true
           }
         },
@@ -123,11 +123,11 @@
         {
           "type": "image",
           "image": {
-            "src": "/media/spilaio-aggiti-drama-antanaklasi-nero.webp",
-            "alt": "Σταλακτίτες που καθρεφτίζονται στα ήρεμα νερά του υπόγειου ποταμού στο Σπήλαιο Αγγίτη",
-            "caption": "Και η αντανάκλασή τους",
-            "width": 750,
-            "height": 750,
+            "src": "/media/spilaio-aggiti-drama-aithousa-trochou.webp",
+            "alt": "Ο παλιός υδραυλικός τροχός μέσα στο Σπήλαιο Αγγίτη στη Δράμα, με το ποτάμι να τρέχει ορμητικά μπροστά του",
+            "caption": "Ο τροχός",
+            "width": 600,
+            "height": 600,
             "natural": true
           }
         },
@@ -254,5 +254,5 @@
       ]
     }
   ],
-  "credit": "Φωτογραφίες: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας"
+  "credit": "Εξώφυλλο: Σπήλαιο Αγγίτη (caveaggitis.gr) / © Prosotsani 2015. Υπόλοιπες φωτογραφίες: Visit Drama (visit-drama.com) / © Ένωση Ξενοδόχων Ν. Δράμας"
 }
