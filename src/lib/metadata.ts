@@ -37,12 +37,43 @@ export const sectionMeta: Record<string, { title: string; description: string }>
   },
 };
 
+// Το Google κόβει τίτλους πάνω από ~60 χαρακτήρες: οι μεγάλοι κρατούν το πρώτο κομμάτι του ονόματος και σύντομη ημερομηνία.
+const TITLE_MAX = 65;
+function eventTitle(event: EventItem) {
+  const [y, m, d] = event.date.split('-');
+  const full = `${event.title} | Δράμα, ${d}/${m}/${y}`;
+  if (full.length <= TITLE_MAX) return full;
+  const suffix = ` | Δράμα, ${Number(d)}/${Number(m)}`;
+  const room = TITLE_MAX - suffix.length;
+  const balanced = (t: string) => (t.match(/«/g) || []).length === (t.match(/»/g) || []).length;
+  if (event.title.length <= room) return event.title + suffix;
+  // Πρώτα δοκιμάζει να κόψει σε φυσικό σημείο (άνω τελεία, παύλα, κόμμα), μετά σε λέξη.
+  const cuts = [...event.title.matchAll(/:\s| – | - |, /g)].map(x => x.index!).filter(i => i >= 18 && i <= room);
+  const natural = cuts.map(i => event.title.slice(0, i)).filter(balanced).pop();
+  if (natural) return natural + suffix;
+  // Ένα όνομα σε εισαγωγικά δεν μένει μισό: κλείνει ολόκληρο, ή σε κόμμα/άνω τελεία μέσα του, ή κόβεται πριν από αυτό.
+  const open = event.title.lastIndexOf('«', room);
+  const close = event.title.indexOf('»', open);
+  if (open > 0 && close > room) {
+    if (close < room + 6) return event.title.slice(0, close + 1) + suffix;
+    const inner = [...event.title.slice(0, room + 4).matchAll(/,\s|:\s/g)].map(x => x.index!).filter(i => i > open + 3).pop();
+    if (inner) return event.title.slice(0, inner) + '»' + suffix;
+  }
+  const words = event.title.split(' ');
+  let short = '';
+  for (const w of words) { if ((short + ' ' + w).trim().length > room - 1) break; short = (short + ' ' + w).trim(); }
+  if (!balanced(short)) short = short.slice(0, short.lastIndexOf('«'));
+  const loose = /\s+(?:του|της|των|τον|την|το|τα|τη|οι|ο|η|στο|στον|στην|στη|στα|στις|στους|με|και|&|για|από|σε|–|-|:)$/;
+  while (loose.test(short)) short = short.replace(loose, '');
+  return short.replace(/[\s,:–-]+$/, '') + '…' + suffix;
+}
+
 export function eventMeta(event: EventItem) {
   const date = `${eventDateLabel(event)} ${event.date.slice(0, 4)}`;
   const when = [date, event.schedule || event.time].filter(Boolean).join(', ');
   const admission = event.organizer?.startsWith('Παράλληλη') || !event.price || event.price === 'Δεν αναφέρεται' ? '' : ` Είσοδος ${event.price.toLocaleLowerCase('el')}.`;
   return {
-    title: `${event.title} | Δράμα, ${event.date.split('-').reverse().join('/')}`,
+    title: eventTitle(event),
     description: `${event.title} — ${when}. ${event.place}.${admission}`,
   };
 }
