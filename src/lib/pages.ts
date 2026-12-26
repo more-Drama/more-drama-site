@@ -418,6 +418,16 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
       if (event.id.startsWith('eleftheria-') && storyPaths.has(venueStory)) {
         $('.eventStory').last().after(`<p class="eventStory eventVenue"><a href="${venueStory}">Ο χώρος: η ιστορία του Καφενείου Ελευθερία ↗︎</a></p>`);
       }
+      // Οι σελίδες εκδηλώσεων είναι ψηλά στο Google: στέλνουν τον αναγνώστη και στους οδηγούς της πόλης για πριν ή μετά.
+      const outOfTown = /Πύργ|Καλή Βρύση|Δοξάτ|Γρανίτη|Οινότρια|Κύργια|Oenops|Μυλοποτάμ|Προσοτσάν|Φαλακρ|Αγγίτη|Βώλακ|Καλλιφύτ|Μεγαλόκαμπ|Περιθώρι|Κεφαλάρι|Μοναστηράκι|Ξηροπόταμ|Πετρούσα|Choros Drama|Ρέμα/;
+      const hour = Number((event.time || '').split(':')[0]);
+      const evening = hour >= 17;
+      const nearby = evening
+        ? { href: '/culture/koutoukia-drama/', text: 'Για μετά: φαγητό και τσίπουρο σε κουτούκια της πόλης ↗︎' }
+        : { href: '/culture/cozy-kafe-drama/', text: 'Για πριν ή μετά: ζεστός καφές σε cozy καφέ της πόλης ↗︎' };
+      if (event.time && !outOfTown.test(event.place) && storyPaths.has(nearby.href) && !(event.id.startsWith('eleftheria-') && !evening)) {
+        $('.eventStory').last().after(`<p class="eventStory eventNearby"><a href="${nearby.href}">${nearby.text}</a></p>`);
+      }
       // Από το Google έρχονται και σε εκδηλώσεις που πέρασαν: σημάδι «Έγινε» και οι επόμενες εκδηλώσεις, για να μη φύγει ο αναγνώστης.
       // Οι σελίδες χτίζονται στο deploy, οπότε το τι έχει περάσει το ξαναελέγχει και ο browser.
       const eventEnd = event.endDate || event.date;
