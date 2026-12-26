@@ -266,6 +266,8 @@ const GUIDE_MOODS = [
 const MOOD_NAMES: Record<string, string> = Object.fromEntries([...GUIDE_MOODS, RAIN, ...SEASONS].map(m => [m.id, m.label]));
 // Παλιά links των οδηγών (πριν τις 16/12/2026) που οδηγούν πλέον σε νέα κατηγορία.
 const MOOD_ALIASES: Record<string, string> = { wine: 'nightlife', shops: 'food' };
+// Ποιο άρθρο είναι «Στο προσκήνιο» σε κάθε κόσμο. Χωρίς τιμή μπαίνει το πρώτο κατά `order`.
+const WORLD_LEADS: Partial<Record<World, string>> = { culture: 'xeimerina-ethima-drama' };
 const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου ετοιμάζονται.';
 
 // Το «MORE DRAMA, less drama», το άτυπο About: κεντρικό feature της αρχικής.
@@ -507,7 +509,7 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
       description = 'Γνώρισε τους ανθρώπους της Δράμας μέσα από συνεντεύξεις, πορτρέτα και ιστορίες του more People.';
     }
     const list = isPeopleWorld ? people : stories.filter(s => worldOf(s) === worldPage);
-    const lead = isPeopleWorld ? featureStory : list[0];
+    const lead = isPeopleWorld ? featureStory : list.find(s => s.slug === WORLD_LEADS[worldPage]) ?? list[0];
     const split = $('.split36').first();
     const topics = $('.peopleEd .topics');
     const cards = topics.find('.findsGrid, .spread');
