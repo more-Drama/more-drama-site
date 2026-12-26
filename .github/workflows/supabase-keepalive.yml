@@ -1,15 +1,12 @@
-# Supabase keep-alive: το δωρεάν πλάνο του Supabase βάζει σε παύση το project «more-drama»
-# (qgjvdxgcgvlkuwgjlack) μετά από 7 μέρες χωρίς δραστηριότητα. Αυτό το workflow τρέχει στο cloud
-# του GitHub κάθε 3 μέρες, ανεξάρτητα από οποιονδήποτε υπολογιστή, και κάνει μία αθώα ανάγνωση:
-# ζητά μία γραμμή από τον πίνακα form_requests με το δημόσιο (publishable/anon) κλειδί.
-# Το RLS δεν επιτρέπει στο anon να διαβάσει τίποτα, οπότε η απάντηση είναι «permission denied»
-# από την ίδια τη βάση: αυτό αρκεί για να μετρήσει ως δραστηριότητα. Δεν γράφει, δεν στέλνει email.
-# Χρειάζεται το GitHub secret SUPABASE_PUBLISHABLE_KEY (Supabase → Project Settings → API Keys).
-# Χειροκίνητα: Actions → Supabase keep-alive → Run workflow.
+# Supabase Free projects can pause after insufficient database activity.
+# A few genuine database reads per day usually help, but are not a guarantee.
+# The separate singleton contains no personal data and is read-only for anon.
+# First resume the project and apply supabase/migrations/0005_keepalive.sql.
+# GitHub secret: SUPABASE_PUBLISHABLE_KEY (existing publishable/anon key).
 name: Supabase keep-alive
 on:
   schedule:
-    - cron: '17 6 */3 * *'
+    - cron: '17 6,12,18 * * *'
   workflow_dispatch:
 permissions: {}
 jobs:
@@ -20,25 +17,40 @@ jobs:
       SUPABASE_URL: https://qgjvdxgcgvlkuwgjlack.supabase.co
       SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
     steps:
-      - name: Ανάγνωση από τη βάση
+      - name: Verified database read
         run: |
-          set -u
-          if [ -z "${SUPABASE_KEY// /}" ]; then
-            echo "::error::Λείπει το secret SUPABASE_PUBLISHABLE_KEY"; exit 1
+          #!/usr/bin/env bash
+          # Query only the dedicated non-sensitive singleton, never form_requests.
+          set -euo pipefail
+          
+          : "${SUPABASE_URL:?Missing SUPABASE_URL}"
+          : "${SUPABASE_KEY:?Missing SUPABASE_PUBLISHABLE_KEY}"
+          if [[ -z "${SUPABASE_KEY//[[:space:]]/}" ]]; then
+            echo '::error::Missing SUPABASE_PUBLISHABLE_KEY'
+            exit 1
           fi
+          
+          body=$(mktemp)
+          trap 'rm -f "$body"' EXIT
           headers=(-H "apikey: ${SUPABASE_KEY}")
-          # Τα παλιά anon κλειδιά (JWT) θέλουν και Authorization header.
+          # Legacy anon JWT keys additionally require Authorization.
           case "$SUPABASE_KEY" in eyJ*) headers+=(-H "Authorization: Bearer ${SUPABASE_KEY}");; esac
+          
           for attempt in 1 2 3; do
-            code=$(curl -sS -o body.json -w '%{http_code}' --max-time 30 "${headers[@]}" \
-              "${SUPABASE_URL}/rest/v1/form_requests?select=id&limit=1" || echo 000)
-            echo "Προσπάθεια ${attempt}: HTTP ${code}"
-            # 200 = η βάση απάντησε· 401/403 με κωδικό Postgres 42501 = η βάση απάντησε «permission denied» (αναμενόμενο λόγω RLS).
-            if [ "$code" = 200 ] || grep -q '"42501"' body.json 2>/dev/null; then
-              echo "Η βάση απάντησε. Το project μένει ενεργό."; exit 0
+            : > "$body"
+            if code=$(curl -sS -o "$body" -w '%{http_code}' --max-time 30 "${headers[@]}" \
+              "${SUPABASE_URL%/}/rest/v1/more_drama_keepalive?select=id&id=eq.1"); then
+              echo "Attempt ${attempt}: HTTP ${code}"
+              if [[ "$code" == 200 ]] && jq -e 'type == "array" and length == 1 and .[0] == {"id": 1}' "$body" >/dev/null 2>&1; then
+                echo 'Verified a real database read of the heartbeat row.'
+                exit 0
+              fi
+              echo 'Heartbeat row not confirmed (non-200 or unexpected response).'
+            else
+              echo "Attempt ${attempt}: network request failed."
             fi
-            head -c 300 body.json 2>/dev/null; echo
-            sleep 20
+            if [[ "$attempt" != 3 ]]; then sleep 20; fi
           done
-          echo "::error::Το Supabase δεν απάντησε όπως περιμέναμε (HTTP ${code}). Μήπως είναι ήδη σε παύση ή άλλαξε το κλειδί;"
+          
+          echo '::error::Supabase heartbeat failed. Check whether the project is active, migration 0005 was applied, and the publishable key is valid.'
           exit 1
