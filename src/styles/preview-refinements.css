@@ -714,6 +714,9 @@ img.naturalPhoto{aspect-ratio:var(--ar,auto)!important;height:auto!important;obj
 .journal .tlDark figure{background:#2a2826}
 .journal .tlDark figcaption{color:#f5f0e8}
 .journal .tlText a{color:inherit}
+/* Σκούρες στάσεις: ευανάγνωστα links και πλαίσια Tip. */
+.journal .tlDark .tlText a,.journal .tlDark .tlText a:visited{color:#f3d9a4!important;text-decoration-color:rgba(243,217,164,.7)!important}
+.journal .tlDark .storyCallout{background:#2a2826;border-inline-start-color:#f3d9a4}
 @media(max-width:760px){
   .journal .timeline:before,.journal .tlDark:before{left:9px}
   .journal .tlStop{grid-template-columns:minmax(0,1fr);padding:28px 0 28px 40px}
