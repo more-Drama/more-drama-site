@@ -771,3 +771,5 @@ img.naturalPhoto{aspect-ratio:var(--ar,auto)!important;height:auto!important;obj
   .journal .progGrid td.isEmpty{display:none}
   .journal .progGrid td::before{content:attr(data-day);font-weight:700;color:#3f6068}
 }
+/* Κινητό: η δεύτερη polaroid δεν σκεπάζει τη λεζάντα της πρώτης */
+@media(max-width:640px){.journal .polaroids figure:not(.framed):nth-child(n+2){margin-top:22px}}

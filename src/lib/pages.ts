@@ -588,6 +588,7 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     // «more to Explore»: βάλε ψηλά τα καινούρια και τα επίκαιρα άρθρα.
     // Κάθε δημοσίευση ή εποχική επικαιροποίηση ανανεώνει αυτή τη σειρά.
     const homePriority = [
+      'mouseia-drama',
       'piges-agias-varvaras-drama',
       ...(today <= '2027-01-03' ? [
         'drama-choris-aftokinito',
