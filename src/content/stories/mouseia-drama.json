@@ -97,9 +97,20 @@
         {
           "type": "image",
           "image": {
+            "src": "/media/marmarino-spiti-drama-prosopsi-skitso.webp",
+            "alt": "Εικονογράφηση: το Μαρμάρινο Σπίτι στη Δράμα απ’ έξω, με το πέτρινο μονοπάτι και το γρασίδι της αυλής",
+            "caption": "Απ’ έξω",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
             "src": "/media/mouseio-fotografikon-michanon-drama-prothiki.webp",
             "alt": "Εικονογράφηση: προθήκη με παλιές φωτογραφικές μηχανές κάτω από τη ζωγραφισμένη οροφή του Μαρμάρινου Σπιτιού στη Δράμα",
-            "caption": "Οι μηχανές, κάτω από τη ζωγραφισμένη οροφή",
+            "caption": "Οι μηχανές",
             "width": 1254,
             "height": 1254,
             "natural": true
