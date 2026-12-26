@@ -1,0 +1,324 @@
+{
+  "slug": "mouseia-drama",
+  "status": "published",
+  "category": "culture",
+  "world": "culture",
+  "moods": [
+    "rain"
+  ],
+  "kicker": "Οδηγός · Μουσεία",
+  "order": 4.5,
+  "title": "Μουσεία στη Δράμα για μια πρωινή βόλτα",
+  "intro": "Ο Διόνυσος, μια ατμομηχανή, εκατοντάδες φωτογραφικές μηχανές, μια αρκούδα και ένα οχυρό. Πέντε μουσεία στην πόλη και στον νομό, με ώρες και εισιτήρια, και μερικοί ακόμα χώροι που αξίζει να ξέρεις.",
+  "cardIntro": "Τρία μουσεία στην πόλη, δύο στον νομό και μερικοί ακόμα χώροι, με ώρες και εισιτήρια.",
+  "signature": "Σύνταξη more Drama",
+  "author": "Σύνταξη more Drama",
+  "displayDate": "Δράμα και νομός",
+  "seo": {
+    "title": "Μουσεία στη Δράμα: ώρες, εισιτήρια, τι θα δεις | more Drama",
+    "description": "Μουσεία στη Δράμα και στον νομό: Αρχαιολογικό, Φωτογραφικών Μηχανών, Τραίνων, Φυσικής Ιστορίας και Οχυρό Λίσσε, με ώρες, εισιτήρια και τηλέφωνα.",
+    "keyword": "μουσεία στη Δράμα"
+  },
+  "disclaimer": "Ωράρια και εισιτήρια από τους φορείς και τον τοπικό Τύπο, όπως ήταν τον Δεκέμβριο του 2026.",
+  "cover": {
+    "src": "/media/archaiologiko-mouseio-dramas-aithrio-exofyllo.webp",
+    "alt": "Εικονογράφηση: το στεγασμένο αίθριο του Αρχαιολογικού Μουσείου Δράμας, με μαρμάρινο ακέφαλο άγαλμα στο κέντρο, κίονες και επιτύμβιες στήλες κάτω από τη γυάλινη στέγη",
+    "caption": "Το αίθριο του Αρχαιολογικού Μουσείου Δράμας. Εικονογράφηση more Drama, από φωτογραφία © Υπουργείο Πολιτισμού και Αθλητισμού, Εφορεία Αρχαιοτήτων Δράμας",
+    "width": 1672,
+    "height": 941,
+    "focus": "50% 70%"
+  },
+  "blocks": [
+    {
+      "layout": "opening",
+      "items": [
+        {
+          "type": "paragraph",
+          "text": "«Έχουμε μουσεία στη Δράμα;» Έχουμε, και μάλιστα πιο διαφορετικά μεταξύ τους απ’ όσο θα περίμενες. Τα τρία είναι μέσα στην πόλη, τα άλλα δύο θέλουν μια μικρή εκδρομή."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Η καλύτερη μέρα:** Πέμπτη ή Σάββατο πρωί. Τότε είναι ανοιχτά και τα τρία της πόλης. Ξεκίνα από το Μουσείο Τραίνων, που έχει τις λιγότερες ώρες."
+        }
+      ]
+    },
+    {
+      "layout": "opening",
+      "polaroids": true,
+      "items": [
+        {
+          "type": "heading",
+          "text": "1. Αρχαιολογικό Μουσείο Δράμας"
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/archaiologiko-mouseio-dramas-aithrio-agalma.webp",
+            "alt": "Εικονογράφηση: μαρμάρινο ακέφαλο άγαλμα ανάμεσα σε βωμούς και επιτύμβιες στήλες στο αίθριο του Αρχαιολογικού Μουσείου Δράμας",
+            "caption": "Το αίθριο",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/archaiologiko-mouseio-dramas-aithousa-ekthesis.webp",
+            "alt": "Εικονογράφηση: αίθουσα της έκθεσης στο Αρχαιολογικό Μουσείο Δράμας, με προθήκες, κομμάτι κίονα και πορτοκαλί και μπλε τοίχους",
+            "caption": "Στις αίθουσες του μουσείου",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Από τα ίχνη των παλαιολιθικών κυνηγών στις πηγές του Αγγίτη μέχρι τα νομίσματα του 13ου αιώνα. Στάσου στην αναπαράσταση της νεολιθικής κατοικίας και στην [προτομή του Διονύσου](https://www.proinos-typos.gr/anoikta-moyseia-amp-politistikoi-choroi-to-archaiologiko-moyseio-dramas-kai-i-megali-istoria-tis-periochis-sto-plaisio-toy-10oy-perifereiakoy-festival-via-egnatia/)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Πού:** Πατριάρχου Διονυσίου 2. {{rating:4.7|439}}"
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ωράριο χειμώνα (1/11–31/3):** κάθε μέρα 08:00–17:00, Τρίτη 11:00–17:00. Κλειστό 25 και 26 Δεκεμβρίου και την Πρωτοχρονιά. **Εισιτήριο:** 5€, δωρεάν την πρώτη και την τρίτη Κυριακή του μήνα από Νοέμβριο έως Μάρτιο. Τηλ. 25210 31365. [Site](https://efadramas.gr/mouseio/episkepsi/)"
+        }
+      ]
+    },
+    {
+      "layout": "opening",
+      "polaroids": true,
+      "items": [
+        {
+          "type": "heading",
+          "text": "2. Μουσείο Φωτογραφικών Μηχανών"
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/mouseio-fotografikon-michanon-drama-prothiki.webp",
+            "alt": "Εικονογράφηση: προθήκη με παλιές φωτογραφικές μηχανές κάτω από τη ζωγραφισμένη οροφή του Μαρμάρινου Σπιτιού στη Δράμα",
+            "caption": "Οι μηχανές, κάτω από τη ζωγραφισμένη οροφή",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Μέσα στο Μαρμάρινο Σπίτι, δίπλα στις πηγές της Αγίας Βαρβάρας. Εκατοντάδες φωτογραφικές μηχανές σε ένα αρχοντικό του 1875, με τη φροντίδα της [ΚΥΚΛΩΨ](https://cyclops-amke.gr/). Η [ιστορία του σπιτιού](/culture/marmarino-spiti-drama/) αξίζει δικό της διάβασμα."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Τώρα:** ως τις 31 Ιανουαρίου, η [φωτογραφική έκθεση του Παύλου Κοζαλίδη](https://cyclops-amke.gr/2026/11/09/ekthesi-fotografias-toy-nikoy-petroy-me-titlo-eikones-apo-tin-afriki-2/) «Αναζητώντας τη χαμένη πατρίδα»."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ωράριο:** Τετάρτη έως Κυριακή 10:00–14:00 και 17:00–21:00. {{rating:5.0|57}} Είσοδος ελεύθερη. Τηλ. 25210 47781."
+        }
+      ]
+    },
+    {
+      "layout": "opening",
+      "polaroids": true,
+      "items": [
+        {
+          "type": "heading",
+          "text": "3. Μουσείο Τραίνων Δράμας"
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/mouseio-trainon-dramas-grafeio-grafomichanes.webp",
+            "alt": "Εικονογράφηση: παλιό γραφείο με γραφομηχανές, ξύλινο τηλέφωνο τοίχου και κάδρα με ατμομηχανές, στο Μουσείο Τραίνων Δράμας",
+            "caption": "Το γραφείο",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/mouseio-trainon-dramas-fanari-vagoni.webp",
+            "alt": "Εικονογράφηση: φανάρι σιδηροδρόμου αναμμένο πάνω σε προθήκη, με πράσινο βαγόνι και τροχούς πίσω, στο Μουσείο Τραίνων Δράμας",
+            "caption": "Το φανάρι",
+            "width": 1208,
+            "height": 1302,
+            "natural": true
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Στην παλιά αποθήκη εμπορευμάτων του σταθμού, οι εθελοντές του [«Ήφαιστου»](https://ifaistosmtd.gr/) μάζεψαν και επισκεύασαν ό,τι κινδύνευε να χαθεί: τηλέγραφους, εκδοτήρια, μια αίθουσα αναμονής με τις βαλίτσες της. Ανάμεσα στα οχήματα, [ατμομηχανές και μια τραπεζαρία του Orient Express](https://greekcitytimes.com/2026/11/07/drama-train-museum/) του 1926."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Πού:** Δίπλα στον σιδηροδρομικό σταθμό, με πρόσβαση για αμαξίδιο."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ωράριο:** Τρίτη, Πέμπτη και Σάββατο 10:00–12:00. Τηλ. 25210 37671. [Επίσκεψη](https://ifaistosmtd.gr/episkepsi/)"
+        }
+      ]
+    },
+    {
+      "layout": "opening",
+      "polaroids": true,
+      "items": [
+        {
+          "type": "heading",
+          "text": "4. Μουσείο Φυσικής Ιστορίας, στο Παρανέστι"
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/mouseio-fysikis-istorias-paranesti-arkouda-elafi.webp",
+            "alt": "Εικονογράφηση: αρκούδα, ελάφι και κουκουβάγια στον κορμό ενός δέντρου, σε διόραμα του Μουσείου Φυσικής Ιστορίας στο Παρανέστι",
+            "caption": "Η αρκούδα",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/mouseio-fysikis-istorias-paranesti-agriogourouno-lykos.webp",
+            "alt": "Εικονογράφηση: αγριογούρουνο και λύκος ανάμεσα σε κορμούς δέντρων, στο Μουσείο Φυσικής Ιστορίας στο Παρανέστι",
+            "caption": "Το αγριογούρουνο και ο λύκος",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Η Ροδόπη σε μικρογραφία: ένα μεγάλο ανάγλυφο του βουνού στην είσοδο, πετρώματα, απολιθώματα και τα ζώα του δάσους στα διοράματά τους. Με παιδιά, το συνδυάζεις με τις άλλες ιδέες από τον [χειμώνα στη Δράμα με παιδιά](/culture/xeimonas-drama-me-paidia/)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ωράριο:** Τρίτη έως Σάββατο 08:00–14:30, Κυριακή 11:00–14:30. **Εισιτήριο:** 3€. Πάρε τηλέφωνο πριν ξεκινήσεις: 25240 21010. [Site](https://visit.paranesti.gr/visit/3051)"
+        }
+      ]
+    },
+    {
+      "layout": "opening",
+      "polaroids": true,
+      "items": [
+        {
+          "type": "heading",
+          "text": "5. Οχυρό Λίσσε, στο Νευροκόπι"
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/oxyro-lisse-drama-stoa-skala.webp",
+            "alt": "Εικονογράφηση: σκάλα μέσα στη στοά του Οχυρού Λίσσε στο Νευροκόπι, με θολωτή οροφή, φώτα και κόκκινη λωρίδα στον τοίχο",
+            "caption": "Στη στοά",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "/media/oxyro-lisse-drama-mouseio-germaniki-stoli.webp",
+            "alt": "Εικονογράφηση: γερμανική στολή και εξοπλισμός του Β΄ Παγκοσμίου Πολέμου στο μουσείο του Οχυρού Λίσσε",
+            "caption": "Γερμανική στολή, στο μουσείο",
+            "width": 1254,
+            "height": 1254,
+            "natural": true
+          }
+        },
+        {
+          "type": "paragraph",
+          "text": "Το οχυρό της Γραμμής Μεταξά που αντιστάθηκε στη γερμανική εισβολή τον Απρίλιο του 1941. Σήμερα μπαίνεις στη στοά με ξεναγό και στο μουσείο ένα [ολόγραμμα στρατιώτη](https://nevrokopi.gr/gnoriste-to-neyrokopi/lisse/) σου διηγείται τη μάχη. Παιδιά κάτω των 10 μένουν στον χώρο του μουσείου. Αν ανεβαίνεις προς τα εκεί, δες κι άλλες [χειμωνιάτικες εξορμήσεις έξω από την πόλη](/culture/xeimonas-exo-apo-tin-poli-drama/)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Ξεναγήσεις:** Δευτέρα έως Παρασκευή 09:00, 11:00 και 13:00, Σαββατοκύριακα και αργίες 10:00, 12:00 και 14:00. Είσοδος ελεύθερη. Με χιόνι ή παγετό τηλεφώνησε πρώτα: 25230 23822. [Site](https://www.lisse.gr)"
+        }
+      ]
+    },
+    {
+      "layout": "opening",
+      "wide": true,
+      "cards": true,
+      "items": [
+        {
+          "type": "heading",
+          "text": "Κι άλλοι χώροι για να ξέρεις"
+        },
+        {
+          "type": "paragraph",
+          "text": "Δεν έχουν όλοι σταθερό ωράριο. Σε κάποιους θέλει ένα τηλέφωνο πριν πας."
+        },
+        {
+          "type": "heading",
+          "text": "Σαντιρβάν"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Παλιό τζαμί](https://visit-drama.com/place/mousoulmanika-temeni-dramas/) μέσα στην πόλη, σήμερα εκθεσιακός χώρος. Ως τις 9 Μαΐου 2027 φιλοξενεί [«Το νήμα» του Χρήστου Μποκόρου](https://www.culturenow.gr/xristos-mpokoros-to-nima-mia-synomilia-me-erga-apo-tin-pinakothiki-gkika-ekthesi-sto-santirvan-sti-drama/)."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Πού:** Αγαμέμνονος και Αρμέν 46. {{rating:4.9|231}} Πέμπτη έως Σάββατο 10:00–14:00 και 17:30–20:30, Κυριακή 11:00–14:00 και 17:30–20:30. Είσοδος ελεύθερη."
+        },
+        {
+          "type": "heading",
+          "text": "Μουσείο Εκκλησιαστικής Τέχνης"
+        },
+        {
+          "type": "paragraph",
+          "text": "[Εικόνες, βημόθυρα](https://visit-drama.com/place/mouseio-ekklisiastikis-technis-dramas/) και τα άμφια του Χρυσοστόμου Σμύρνης, σε πέντε ορόφους."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Πού:** Ελ. Βενιζέλου 168. Για ώρες, τηλ. 25210 32362."
+        },
+        {
+          "type": "heading",
+          "text": "Λαογραφικό του Λυκείου Ελληνίδων"
+        },
+        {
+          "type": "paragraph",
+          "text": "Φορεσιές από χωριά της Δράμας, έπιπλα και μια λατέρνα. Κατόπιν επικοινωνίας με το Λύκειο, τηλ. 25210 39167."
+        },
+        {
+          "type": "heading",
+          "text": "Λαογραφικό Μουσείο Προσοτσάνης"
+        },
+        {
+          "type": "paragraph",
+          "text": "Η καθημερινή ζωή από τα μέσα του 19ου αιώνα ως το 1950, σε διώροφο σπίτι. [Κατόπιν ραντεβού](https://www.proinos-typos.gr/laografiko-moyseio-prosotsanis-agrotika-ergaleia-varelia-gia-krasi-kofinia-gia-kapno-kai-alla-skeyi-apomeinaria-mias-allis-epochis/), τηλ. 25210 35103."
+        },
+        {
+          "type": "heading",
+          "text": "Λαογραφική συλλογή Μοναστηρακίου"
+        },
+        {
+          "type": "paragraph",
+          "text": "Μια συλλογή στο χωριό των Αράπηδων. [Κατόπιν ραντεβού](https://www.proinos-typos.gr/moyseia-kai-ekthesiakoi-choroi-anoigoyn-tis-pyles-gia-ton-politismo-kai-tin-istoria-tis-dramas-paroysiasi-simera-toy-moyseioy-fotografias-kai-fotografikon-michanon-kai-toy-politistikoy-choroy-santirva/)."
+        }
+      ]
+    },
+    {
+      "layout": "closing",
+      "items": [
+        {
+          "type": "heading",
+          "text": "Και μετά;"
+        },
+        {
+          "type": "paragraph",
+          "text": "Αν βρέχει, συνέχισε με [καφέ, σινεμά και πίτσα](/culture/vrochero-apogevma-sti-drama/). Αν έχει ήλιο, οι [πηγές της Αγίας Βαρβάρας](/culture/piges-agias-varvaras-drama/) είναι ακριβώς έξω από την πόρτα του Μαρμάρινου Σπιτιού."
+        }
+      ]
+    }
+  ],
+  "credit": "Εικονογραφήσεις: more Drama. Το αίθριο βασίζεται σε φωτογραφία © Υπουργείο Πολιτισμού και Αθλητισμού, Εφορεία Αρχαιοτήτων Δράμας"
+}
