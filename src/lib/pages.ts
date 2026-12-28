@@ -110,8 +110,7 @@ function agendaHtml(view: string) {
 const AGENDA_SCRIPT = `<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});const add=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};const fmt=d=>{const[y,m,dd]=d.split('-');return +dd+'/'+(+m)};for(const box of document.querySelectorAll('[data-agenda]')){const days=[...box.querySelectorAll('.agDay')];days.forEach(s=>{if(s.dataset.date<t)s.remove()});const left=[...box.querySelectorAll('.agDay')];if(box.dataset.agenda==='full'){if(!left.length)box.querySelector('.agEmpty').hidden=false;continue}if(!left.length){box.remove();continue}const dow=new Date(t+'T12:00:00Z').getUTCDay();let start=t,end=add(t,(7-dow)%7);if(left[0].dataset.date>end){start=left[0].dataset.date;end=add(start,6)}left.forEach(s=>{if(s.dataset.date>end)s.remove()});box.querySelector('.agRange').textContent=(start===t?'Αυτή την εβδομάδα · ':'Ξεκινά σύντομα · ')+fmt(start)+(end!==start?' – '+fmt(end):'')}})()</script>`;
 // Πρόγραμμα κινηματογράφου Ολύμπια. Το src/data/olympia.json ενημερώνεται αυτόματα από το
 // scripts/update-olympia.mjs (GitHub Action κάθε μέρα). Στο HTML μπαίνει όλη η εβδομάδα (Πέμπτη–Τετάρτη)·
-// στον browser φαίνονται Παρασκευή–Κυριακή, μετά την Κυριακή οι μέρες ως την Τετάρτη, και αν το πρόγραμμα
-// έχει λήξει, ένα σημείωμα με link στην πηγή.
+// κρατάμε τις μέρες από σήμερα και μετά και ανανεώνουμε την προβολή σε αποθηκευμένες σελίδες.
 type OlympiaFilm = { title: string; original?: string; genre?: string; duration?: string; schedule: string; shows: Record<string, string[]>; unparsed?: boolean };
 const olympia = olympiaData as { source: string; weekStart: string; weekEnd: string; films: OlympiaFilm[] };
 const OLYMPIA_PHONE = '2521 037237';
@@ -119,18 +118,42 @@ function cinemaHtml() {
   const { weekStart, weekEnd, films, source } = olympia;
   const days: string[] = [];
   for (let d = weekStart; d <= weekEnd; ) { days.push(d); const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); d = x.toISOString().slice(0, 10); }
-  const weekend = days.slice(1, 4);
+  const today = athensToday();
+  const upcoming = days.filter(d => d >= today && films.some(f => f.shows[d]?.length));
+  const range = upcoming.length > 1
+    ? dayLabel(upcoming[0]) + ' – ' + dayLabel(upcoming.at(-1)!)
+    : upcoming.length ? dayLabel(upcoming[0]) : '';
   // Οι τίτλοι έρχονται με κεφαλαία (χωρίς τόνους, σωστά για ελληνικά κεφαλαία) και μένουν έτσι.
   const title = (f: OlympiaFilm) => f.title;
   const section = (d: string) => {
     const rows = films.flatMap(f => (f.shows[d] || []).map(t => ({ t, f }))).sort((a, b) => a.t.localeCompare(b.t));
     if (!rows.length) return '';
-    return `<section class="cnDay" data-date="${d}"${weekend.includes(d) ? '' : ' hidden'}><h3>${dayLabel(d)}</h3><ol>${rows.map(({ t, f }) => `<li><time>${t}</time><div><strong>${escape(title(f))}</strong><small>${escape([f.genre, f.duration].filter(Boolean).join(' · '))}</small></div></li>`).join('')}</ol></section>`;
+    return `<section class="cnDay" data-date="${d}"><h3>${dayLabel(d)}</h3><ol>${rows.map(({ t, f }) => `<li><time>${t}</time><div><strong>${escape(title(f))}</strong><small>${escape([f.genre, f.duration].filter(Boolean).join(' · '))}</small></div></li>`).join('')}</ol></section>`;
   };
   const odd = films.filter(f => f.unparsed).map(f => `<li>${escape(title(f))}: ${escape(f.schedule)}</li>`).join('');
-  return `<div class="cinemaNow" data-cinema data-start="${weekStart}" data-end="${weekEnd}"><div class="cnHead"><p class="cnKicker">Αυτό το Σαββατοκύριακο στο Ολύμπια</p><p class="cnRange">${dayLabel(weekend[0]).replace(/ [Α-Ωα-ωάέήίόύώϊϋΐΰ]+$/, '')} – ${dayLabel(weekend[2])}</p></div><div class="cnDays">${days.map(section).join('')}</div>${odd ? `<ul class="cnOdd">${odd}</ul>` : ''}<p class="cnStale" hidden>Το πρόγραμμα της νέας εβδομάδας ανεβαίνει κάθε Πέμπτη. Μέχρι να το δούμε εδώ, ρίξε μια ματιά στο <a href="${escape(source)}">freecinema.gr</a>.</p><p class="cnSource">Πηγή: <a href="${escape(source)}">freecinema.gr</a> · Τηλέφωνο Ολύμπια: <a href="tel:+30${OLYMPIA_PHONE.replace(/\s/g, '')}">${OLYMPIA_PHONE}</a>. Οι ώρες μπορεί να αλλάξουν, καλό είναι ένα τηλέφωνο πριν ξεκινήσεις.</p></div>`;
+  return `<div class="cinemaNow" data-cinema data-start="${weekStart}" data-end="${weekEnd}"><div class="cnHead"><p class="cnKicker">Τι παίζει στο Ολύμπια</p><p class="cnRange">${range}</p></div><div class="cnDays">${upcoming.map(section).join('')}</div>${odd && today <= weekEnd ? `<ul class="cnOdd">${odd}</ul>` : ''}<p class="cnStale"${upcoming.length || (odd && today <= weekEnd) ? ' hidden' : ''}>Για τις επόμενες προβολές, δες το πρόγραμμα στο <a href="${escape(source)}">freecinema.gr</a>.</p><p class="cnSource">Πηγή: <a href="${escape(source)}">freecinema.gr</a> · Τηλέφωνο Ολύμπια: <a href="tel:+30${OLYMPIA_PHONE.replace(/\s/g, '')}">${OLYMPIA_PHONE}</a>. Οι ώρες μπορεί να αλλάξουν, καλό είναι ένα τηλέφωνο πριν ξεκινήσεις.</p></div>`;
 }
-const CINEMA_SCRIPT = `<script>(()=>{const t=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Athens'});for(const box of document.querySelectorAll('[data-cinema]')){const days=[...box.querySelectorAll('.cnDay')];const k=box.querySelector('.cnKicker'),r=box.querySelector('.cnRange');if(t>box.dataset.end){days.forEach(s=>s.hidden=true);r.textContent='';k.textContent='Το σινεμά της εβδομάδας στο Ολύμπια';box.querySelector('.cnStale').hidden=false;continue}const wk=days.filter(s=>{const i=Math.round((new Date(s.dataset.date)-new Date(box.dataset.start))/864e5);return i>=1&&i<=3});let show=wk.filter(s=>s.dataset.date>=t);if(!show.length){show=days.filter(s=>s.dataset.date>=t);k.textContent='Μέχρι την Τετάρτη στο Ολύμπια';r.textContent=''}days.forEach(s=>s.hidden=!show.includes(s))}})()</script>`;
+const CINEMA_SCRIPT = `<script>
+  function refreshCinema() {
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Athens' });
+    for (const box of document.querySelectorAll('[data-cinema]')) {
+      const labels = [];
+      for (const day of box.querySelectorAll('.cnDay')) {
+        day.hidden = day.dataset.date < today;
+        if (!day.hidden) labels.push(day.querySelector('h3').textContent);
+      }
+      const extra = box.querySelector('.cnOdd');
+      if (extra) extra.hidden = today > box.dataset.end;
+      const range = box.querySelector('.cnRange');
+      range.textContent = labels.length > 1 ? labels[0] + ' – ' + labels.at(-1) : labels[0] || '';
+      range.hidden = !labels.length;
+      box.querySelector('.cnStale').hidden = labels.length > 0 || (extra && !extra.hidden);
+    }
+  }
+  refreshCinema();
+  window.addEventListener('pageshow', refreshCinema);
+  document.addEventListener('visibilitychange', refreshCinema);
+</script>`;
 // Στάση γραμμής χρόνου: στη μία πλευρά η χρονιά (πινελιά), η χειρόγραφη φράση και η εικόνα,
 // στην άλλη το κείμενο. Στο κινητό η γραμμή πάει στην αριστερή άκρη και όλα μπαίνουν σε μία στήλη.
 function timelineStopHtml(block: Story['blocks'][number], index: number) {
@@ -590,7 +613,9 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
     // «more to Explore»: βάλε ψηλά τα καινούρια και τα επίκαιρα άρθρα.
     // Κάθε δημοσίευση ή εποχική επικαιροποίηση ανανεώνει αυτή τη σειρά.
     const homePriority = [
+      ...(today <= '2027-01-01' ? ['protoxronia-drama'] : []),
       'mouseia-drama',
+      'vrochero-apogevma-sti-drama',
       'piges-agias-varvaras-drama',
       ...(today <= '2027-01-03' ? [
         'drama-choris-aftokinito',
