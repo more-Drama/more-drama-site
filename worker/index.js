@@ -62,6 +62,10 @@ export default {
       url.protocol = 'https:';
       return Response.redirect(url.href, 308);
     }
+    if (publicSite && read && /^\/culture\/xeimerina-ethima-drama\/?$/.test(url.pathname)) {
+      url.pathname = '/culture/xeimerina-ethima-dodekaimerou-xoria-dramas-mpampougera-arapides-mpampinten/';
+      return Response.redirect(url.href, 301);
+    }
     // A view filter belongs to the same calendar. Retain dated deep links.
     if (publicSite && read && url.pathname === '/events/' && /^\?view=(week|weekend|month)$/.test(url.search)) {
       return Response.redirect(SITE_ORIGIN + '/events/#' + url.search.slice(1), 301);

@@ -290,7 +290,7 @@ const MOOD_NAMES: Record<string, string> = Object.fromEntries([...GUIDE_MOODS, R
 // Παλιά links των οδηγών (πριν τις 16/12/2026) που οδηγούν πλέον σε νέα κατηγορία.
 const MOOD_ALIASES: Record<string, string> = { wine: 'nightlife', shops: 'food' };
 // Ποιο άρθρο είναι «Στο προσκήνιο» σε κάθε κόσμο. Χωρίς τιμή μπαίνει το πρώτο κατά `order`.
-const WORLD_LEADS: Partial<Record<World, string>> = { culture: 'xeimerina-ethima-drama' };
+const WORLD_LEADS: Partial<Record<World, string>> = { culture: 'xeimerina-ethima-dodekaimerou-xoria-dramas-mpampougera-arapides-mpampinten' };
 const COMING_SOON = 'Τα πρώτα άρθρα αυτού του κόσμου ετοιμάζονται.';
 
 // Το «MORE DRAMA, less drama», το άτυπο About: κεντρικό feature της αρχικής.
