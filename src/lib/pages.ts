@@ -444,7 +444,7 @@ export async function preparePage(key: string, story?: Story, event?: EventItem)
         $('.eventStory').last().after(`<p class="eventStory eventVenue"><a href="${venueStory}">Ο χώρος: η ιστορία του Καφενείου Ελευθερία ↗︎</a></p>`);
       }
       // Οι σελίδες εκδηλώσεων είναι ψηλά στο Google: στέλνουν τον αναγνώστη και στους οδηγούς της πόλης για πριν ή μετά.
-      const outOfTown = /Πύργ|Καλή Βρύση|Δοξάτ|Γρανίτη|Οινότρια|Κύργια|Oenops|Μυλοποτάμ|Προσοτσάν|Φαλακρ|Αγγίτη|Βώλακ|Καλλιφύτ|Μεγαλόκαμπ|Περιθώρι|Κεφαλάρι|Μοναστηράκι|Ξηροπόταμ|Πετρούσα|Λιβαδερ|Νευροκόπ|Choros Drama|Ρέμα/;
+      const outOfTown = /Πύργ|Καλή Βρύση|Δοξάτ|Γρανίτη|Οινότρια|Κύργια|Oenops|Μυλοποτάμ|Προσοτσάν|Φαλακρ|Αγγίτη|Βώλακ|Καλλιφύτ|Μεγαλόκαμπ|Περιθώρι|Κεφαλάρι|Μοναστηράκι|Ξηροπόταμ|Πετρούσα|Λιβαδερ|Νευροκόπ|Choros Drama|Ρέμα|Epavlis|Μικρόπολ|Πρωτοχώρ/;
       const hour = Number((event.time || '').split(':')[0]);
       const evening = hour >= 17;
       const nearby = evening
