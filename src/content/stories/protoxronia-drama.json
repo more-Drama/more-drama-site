@@ -95,6 +95,13 @@
             },
             {
               "date": "2026-12-31",
+              "time": "14:00",
+              "title": "New Year’s Countdown Eve Party",
+              "place": "Κοκκομπλόκο, Στοά Παρασκευαΐδη (ελεύθερη είσοδος)",
+              "href": "/events/new-years-countdown-eve-party-kokkomploko-2026-12-31/"
+            },
+            {
+              "date": "2026-12-31",
               "time": "17:30",
               "title": "Ο Άγιος Βασίλης στην Πετρούσα",
               "place": "Πλατεία Πετρούσας",
@@ -214,6 +221,10 @@
         {
           "type": "callout",
           "text": "**Tip:** Πήγαινε από τις 11. Στην αίθουσα αναμονής έχει την έκθεση [«Αποτυπώματα στις ράγες του χρόνου»](/events/apotypomata-rages-chronou-stathmos-dramas-2026-12-12/), με παλιές φωτογραφίες του σταθμού από το αρχείο του Φώτη Μπέγγα. Τις καθημερινές είναι ανοιχτή 10:00 με 12:00, οπότε τη βλέπεις και βγαίνεις στην αποβάθρα πριν φανεί το τρένο."
+        },
+        {
+          "type": "paragraph",
+          "text": "**Και μετά;** Η παρέα που δεν κρατιέται ως τα μεσάνυχτα ξεκινάει από τις 14:00, με [πάρτι στο Κοκκομπλόκο](/events/new-years-countdown-eve-party-kokkomploko-2026-12-31/) στη Στοά Παρασκευαΐδη. Μουσική, χορός και σουβλάκι, με ελεύθερη είσοδο. [📍 Στον χάρτη](https://www.google.com/maps/search/?api=1&query=%CE%9A%CE%BF%CE%BA%CE%BA%CE%BF%CE%BC%CF%80%CE%BB%CF%8C%CE%BA%CE%BF%2C%20%CE%A3%CF%84%CE%BF%CE%AC%20%CE%A0%CE%B1%CF%81%CE%B1%CF%83%CE%BA%CE%B5%CF%85%CE%B1%CE%90%CE%B4%CE%B7%2C%20%CE%94%CF%81%CE%AC%CE%BC%CE%B1)"
         }
       ]
     },
